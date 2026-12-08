@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg_17" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF9F4" />
+      <stop offset="100%" stop-color="#EDE9DE" />
+    </linearGradient>
+    <linearGradient id="org_17" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+    <linearGradient id="teal_17" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2DD4BF" />
+      <stop offset="100%" stop-color="#0F766E" />
+    </linearGradient>
+    <linearGradient id="blue_17" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <filter id="sh_17" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1E293B" flood-opacity="0.18" />
+    </filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg_17)" />
+  <g stroke="#1E293B" stroke-opacity="0.045" stroke-width="1">
+    <path d="M96 0v540M192 0v540M288 0v540M384 0v540M480 0v540M576 0v540M672 0v540M768 0v540M864 0v540" />
+    <path d="M0 90h960M0 180h960M0 270h960M0 360h960M0 450h960" />
+  </g>
+  
+    <line x1="480" y1="60" x2="480" y2="480" stroke="#C8C2B4" stroke-width="2" stroke-dasharray="10 10" />
+    <!-- Left: Mechanical Pencil zoomed in -->
+    <g filter="url(#sh_17)" transform="translate(80, 70)">
+      <rect x="120" y="20" width="76" height="210" rx="18" fill="url(#blue_17)" />
+      <rect x="120" y="160" width="76" height="44" fill="#1D4ED8" opacity="0.4" />
+      <polygon points="120,230 196,230 166,315 150,315" fill="#CBD5E1" stroke="#94A3B8" stroke-width="2" />
+      <rect x="155" y="315" width="6" height="36" fill="#475569" />
+      <!-- Super thin pencil line -->
+      <path d="M54 374 Q158 352 268 378" stroke="#334155" stroke-width="4" stroke-linecap="round" />
+      <circle cx="158" cy="354" r="34" stroke="#2563EB" stroke-width="4" stroke-dasharray="6 5" fill="#EFF6FF" fill-opacity="0.35" />
+    </g>
+    <!-- Right: Brass 3D Printer Nozzle zoomed in -->
+    <g filter="url(#sh_17)" transform="translate(560, 70)">
+      <rect x="92" y="24" width="132" height="128" rx="14" fill="#1F232B" />
+      <rect x="112" y="54" width="92" height="48" rx="6" fill="#EA580C" />
+      <polygon points="106,152 210,152 210,206 106,206" fill="#D97706" />
+      <polygon points="114,206 202,206 168,312 148,312" fill="#F59E0B" stroke="#B45309" stroke-width="2" />
+      <rect x="155" y="312" width="6" height="40" rx="3" fill="#EA580C" />
+      <!-- Super thin orange extruded strand -->
+      <path d="M54 374 Q158 352 268 378" stroke="#EA580C" stroke-width="4.5" stroke-linecap="round" />
+      <circle cx="158" cy="354" r="34" stroke="#EA580C" stroke-width="4" stroke-dasharray="6 5" fill="#FFF7ED" fill-opacity="0.35" />
+    </g>
+  
+</svg>

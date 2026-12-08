@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg_23" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF9F4" />
+      <stop offset="100%" stop-color="#EDE9DE" />
+    </linearGradient>
+    <linearGradient id="org_23" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+    <linearGradient id="teal_23" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2DD4BF" />
+      <stop offset="100%" stop-color="#0F766E" />
+    </linearGradient>
+    <linearGradient id="blue_23" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <filter id="sh_23" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1E293B" flood-opacity="0.18" />
+    </filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg_23)" />
+  <g stroke="#1E293B" stroke-opacity="0.045" stroke-width="1">
+    <path d="M96 0v540M192 0v540M288 0v540M384 0v540M480 0v540M576 0v540M672 0v540M768 0v540M864 0v540" />
+    <path d="M0 90h960M0 180h960M0 270h960M0 360h960M0 450h960" />
+  </g>
+  
+    <g filter="url(#sh_23)">
+      <!-- Panel 1: Dark night sky + glowing neon green star -->
+      <rect x="64" y="84" width="256" height="372" rx="24" fill="#0F172A" />
+      <circle cx="192" cy="256" r="88" fill="#4ADE80" opacity="0.22" />
+      <polygon points="192,162 216,222 280,226 230,268 246,332 192,296 138,332 154,268 104,226 168,222" fill="#4ADE80" />
+
+      <!-- Panel 2: Silky glossy metallic gold vase -->
+      <rect x="352" y="84" width="256" height="372" rx="24" fill="#FFFBEB" stroke="#FCD34D" stroke-width="4" />
+      <defs>
+        <linearGradient id="goldSilk" x1="390" y1="150" x2="570" y2="390" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FEF08A" />
+          <stop offset="35%" stop-color="#F59E0B" />
+          <stop offset="65%" stop-color="#FDE047" />
+          <stop offset="100%" stop-color="#B45309" />
+        </linearGradient>
+      </defs>
+      <path d="M442 150 H518 L508 214 C558 258, 558 340, 514 390 H446 C402 340, 402 258, 452 214 Z" fill="url(#goldSilk)" />
+      <path d="M456 232 Q440 292 458 358" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity="0.65" />
+
+      <!-- Panel 3: Rainbow gradient spool -->
+      <rect x="640" y="84" width="256" height="372" rx="24" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="4" />
+      <defs>
+        <linearGradient id="rb23" x1="690" y1="160" x2="846" y2="360" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#F43F5E" />
+          <stop offset="33%" stop-color="#F59E0B" />
+          <stop offset="66%" stop-color="#10B981" />
+          <stop offset="100%" stop-color="#3B82F6" />
+        </linearGradient>
+      </defs>
+      <circle cx="768" cy="270" r="94" fill="#1F232B" />
+      <circle cx="768" cy="270" r="72" stroke="url(#rb23)" stroke-width="26" fill="none" />
+      <circle cx="768" cy="270" r="30" fill="#FFFFFF" />
+    </g>
+  
+</svg>

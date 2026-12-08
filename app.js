@@ -4,14 +4,17 @@
   const STREAK_STEP_BONUS = 20;
   const MAX_STREAK_BONUS = 100;
   const LEADERBOARD_KEY = "mayin3d_quiz_leaderboard_v1";
+  const SEEN_IDS_KEY = "mayin3d_seen_qids_v1";
 
   const ALL_QUESTIONS = Array.isArray(window.QUIZ_QUESTIONS) ? window.QUIZ_QUESTIONS : [];
 
   const state = {
-    mode: "full", // "full" (15 câu) | "quick" (8 câu)
+    mode: "10", // "10" | "15" | "all"
     soundEnabled: true,
     hintVisible: true,
     activeHintTab: "image", // "image" | "video"
+    bankFilter: "all",
+    seenIds: loadSeenIds(),
     questions: [],
     currentIndex: 0,
     score: 0,
@@ -23,10 +26,30 @@
     scoreSaved: false
   };
 
+  function loadSeenIds() {
+    try {
+      const raw = sessionStorage.getItem(SEEN_IDS_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return new Set(Array.isArray(arr) ? arr : []);
+    } catch {
+      return new Set();
+    }
+  }
+
+  function saveSeenIds(set) {
+    try {
+      sessionStorage.setItem(SEEN_IDS_KEY, JSON.stringify([...set]));
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
   // DOM Elements
   const els = {
-    modeFullBtn: document.getElementById("modeFullBtn"),
-    modeQuickBtn: document.getElementById("modeQuickBtn"),
+    brandPoolTag: document.getElementById("brandPoolTag"),
+    mode10Btn: document.getElementById("mode10Btn"),
+    mode15Btn: document.getElementById("mode15Btn"),
+    modeAllBtn: document.getElementById("modeAllBtn"),
     openBankBtn: document.getElementById("openBankBtn"),
     openLeaderboardBtn: document.getElementById("openLeaderboardBtn"),
     soundToggleBtn: document.getElementById("soundToggleBtn"),
@@ -104,6 +127,7 @@
     playerNameInput: document.getElementById("playerNameInput"),
     saveScoreBtn: document.getElementById("saveScoreBtn"),
     saveScoreHint: document.getElementById("saveScoreHint"),
+    poolStatusBanner: document.getElementById("poolStatusBanner"),
     playAgainShuffleBtn: document.getElementById("playAgainShuffleBtn"),
     toggleReviewBtn: document.getElementById("toggleReviewBtn"),
     openLeaderboardFromResultBtn: document.getElementById("openLeaderboardFromResultBtn"),
@@ -114,6 +138,8 @@
     clearLeaderboardBtn: document.getElementById("clearLeaderboardBtn"),
 
     bankModal: document.getElementById("bankModal"),
+    bankTitle: document.getElementById("bankTitle"),
+    bankFilterGroup: document.getElementById("bankFilterGroup"),
     bankContent: document.getElementById("bankContent"),
     showBankAnswersToggle: document.getElementById("showBankAnswersToggle"),
     printBankBtn: document.getElementById("printBankBtn")
@@ -203,18 +229,66 @@
     };
   }
 
-  function buildSessionQuestions(mode, shouldShuffleQuestions) {
-    let pool = ALL_QUESTIONS.slice();
-    if (mode === "quick") {
-      // Chọn cân bằng 8 câu phù hợp học sinh cấp 2: 4 Dễ, 3 Vừa sức, 1 Thử thách
-      const easy = shuffleArray(pool.filter((q) => q.difficulty === "Dễ")).slice(0, 4);
-      const mid = shuffleArray(pool.filter((q) => q.difficulty === "Vừa sức")).slice(0, 3);
-      const challenge = shuffleArray(pool.filter((q) => q.difficulty === "Thử thách")).slice(0, 1);
-      pool = shuffleArray([...easy, ...mid, ...challenge]);
-    } else if (shouldShuffleQuestions) {
-      pool = shuffleArray(pool);
+  function pickBalancedRandom(pool, count) {
+    if (pool.length <= count) return shuffleArray(pool);
+    // Phân bổ cân bằng độ khó cho học sinh cấp 2 (~50% Dễ, ~35% Vừa sức, ~15% Thử thách)
+    const easyQuota = Math.round(count * 0.5);
+    const midQuota = Math.round(count * 0.35);
+    const challengeQuota = Math.max(1, count - easyQuota - midQuota);
+
+    const easy = shuffleArray(pool.filter((q) => q.difficulty === "Dễ")).slice(0, easyQuota);
+    const mid = shuffleArray(pool.filter((q) => q.difficulty === "Vừa sức")).slice(0, midQuota);
+    const challenge = shuffleArray(pool.filter((q) => q.difficulty === "Thử thách")).slice(0, challengeQuota);
+
+    const picked = [...easy, ...mid, ...challenge];
+    const pickedIds = new Set(picked.map((q) => q.id));
+
+    if (picked.length < count) {
+      const leftovers = shuffleArray(pool.filter((q) => !pickedIds.has(q.id)));
+      picked.push(...leftovers.slice(0, count - picked.length));
     }
-    return pool.map(prepareQuestion);
+
+    return shuffleArray(picked.slice(0, count));
+  }
+
+  function buildSessionQuestions(mode) {
+    const totalAvailable = ALL_QUESTIONS.length;
+    if (totalAvailable === 0) return [];
+
+    // Chế độ toàn bộ kho 40 câu: luôn xáo ngẫu nhiên toàn bộ
+    if (mode === "all") {
+      const fullShuffled = shuffleArray(ALL_QUESTIONS);
+      state.seenIds = new Set(fullShuffled.map((q) => q.id));
+      saveSeenIds(state.seenIds);
+      return fullShuffled.map(prepareQuestion);
+    }
+
+    const targetCount = Math.min(mode === "15" ? 15 : 10, totalAvailable);
+    const unseen = ALL_QUESTIONS.filter((q) => !state.seenIds.has(q.id));
+    let selected = [];
+
+    if (unseen.length >= targetCount) {
+      selected = pickBalancedRandom(unseen, targetCount);
+    } else {
+      // Lấy hết câu chưa gặp rồi quay vòng bộ câu còn lại (ưu tiên tránh trùng ngay lượt trước)
+      const prevRoundIds = new Set(state.questions.map((q) => q.id));
+      selected = shuffleArray(unseen);
+      const selectedIds = new Set(selected.map((q) => q.id));
+      const needed = targetCount - selected.length;
+
+      let refillPool = ALL_QUESTIONS.filter((q) => !selectedIds.has(q.id) && !prevRoundIds.has(q.id));
+      if (refillPool.length < needed) {
+        refillPool = ALL_QUESTIONS.filter((q) => !selectedIds.has(q.id));
+      }
+      const extras = pickBalancedRandom(refillPool, needed);
+      selected = shuffleArray([...selected, ...extras]);
+      // Làm mới bộ nhớ đã gặp sau khi xoay vòng hết kho
+      state.seenIds = new Set();
+    }
+
+    selected.forEach((q) => state.seenIds.add(q.id));
+    saveSeenIds(state.seenIds);
+    return selected.map(prepareQuestion);
   }
 
   function formatNumber(n) {
@@ -310,12 +384,12 @@
     activateHintTab(state.activeHintTab);
   }
 
-  // SVG 3D Printer Mini Layer Renderer
+  // SVG 3D Printer Mini Layer Renderer (tự co giãn chuẩn cho cả 10, 15 và 40 câu)
   function renderMiniPrinter() {
     const total = state.questions.length || 1;
     const completed = state.history.length;
     const maxStackHeight = 30;
-    const layerHeight = Math.max(2, Math.floor(maxStackHeight / total));
+    const layerHeight = Math.min(3.4, maxStackHeight / total);
     const baseY = 53;
 
     let layersMarkup = "";
@@ -324,14 +398,15 @@
       const ratio = i / Math.max(total - 1, 1);
       const width = Math.round(76 - ratio * 26);
       const x = Math.round(74 - width / 2);
-      const y = baseY - (i + 1) * layerHeight;
+      const y = (baseY - (i + 1) * layerHeight).toFixed(2);
+      const h = Math.max(layerHeight - 0.2, 0.55).toFixed(2);
       const fill = rec.isCorrect ? (i % 2 === 0 ? "#EA580C" : "#F97316") : "#C5C8D0";
-      layersMarkup += `<rect x="${x}" y="${y}" width="${width}" height="${Math.max(layerHeight - 0.5, 1.5)}" rx="0.9" fill="${fill}" />`;
+      layersMarkup += `<rect x="${x}" y="${y}" width="${width}" height="${h}" rx="0.6" fill="${fill}" />`;
     }
     els.printerLayersGroup.innerHTML = layersMarkup;
 
     const stackTopY = baseY - completed * layerHeight;
-    const gantryY = Math.max(11, stackTopY - 12);
+    const gantryY = Math.max(11, Math.round(stackTopY - 12));
     els.printerGantry.setAttribute("transform", `translate(0, ${gantryY})`);
 
     const nozzlePositions = [36, 94, 52, 80, 44, 88];
@@ -345,7 +420,7 @@
   function renderResultTowerSvg() {
     const total = state.history.length || 1;
     const maxHeight = 96;
-    const layerH = Math.max(4, Math.floor(maxHeight / total));
+    const layerH = Math.min(9.2, maxHeight / total);
     const baseY = 128;
 
     let svg = `
@@ -361,11 +436,12 @@
       const ratio = i / Math.max(total - 1, 1);
       const width = Math.round(92 - ratio * 38);
       const x = Math.round(90 - width / 2);
-      const y = baseY - (i + 1) * layerH;
+      const y = (baseY - (i + 1) * layerH).toFixed(2);
+      const h = Math.max(layerH - 0.4, 1.8).toFixed(2);
       const fill = rec.isCorrect
         ? (i % 2 === 0 ? "#EA580C" : "#FB923C")
         : "#CBD0D8";
-      svg += `<rect x="${x}" y="${y}" width="${width}" height="${Math.max(layerH - 1, 2.5)}" rx="1.8" fill="${fill}" />`;
+      svg += `<rect x="${x}" y="${y}" width="${width}" height="${h}" rx="1.2" fill="${fill}" />`;
     }
 
     const accuracy = state.correctCount / total;
@@ -608,6 +684,14 @@
     els.saveScoreBtn.textContent = "Lưu điểm";
     els.saveScoreHint.textContent = "Nhập tên của em để ghi danh trên máy này.";
 
+    const remainingNew = ALL_QUESTIONS.filter((q) => !state.seenIds.has(q.id)).length;
+    if (els.poolStatusBanner) {
+      els.poolStatusBanner.textContent =
+        remainingNew > 0
+          ? `Kho ${ALL_QUESTIONS.length} câu hỏi · Còn ${remainingNew} câu mới chưa gặp — bấm "Chơi lượt mới" để bốc ngẫu nhiên bộ câu hỏi khác!`
+          : `Em đã khám phá trọn bộ ${ALL_QUESTIONS.length}/${ALL_QUESTIONS.length} câu! Bấm "Chơi lượt mới" để hệ thống xáo trộn ngẫu nhiên lại toàn kho.`;
+    }
+
     els.reviewList.classList.add("hidden");
     els.toggleReviewBtn.textContent = "Xem lại chi tiết đáp án";
     renderReviewList();
@@ -688,11 +772,15 @@
     entries.forEach((entry, idx) => {
       const row = document.createElement("div");
       row.className = `lb-row ${idx === 0 ? "is-top-1" : ""}`;
+      const modeLabel =
+        entry.mode === "all"
+          ? `${entry.total} câu toàn kho`
+          : `${entry.total} câu ngẫu nhiên`;
       row.innerHTML = `
         <div class="lb-rank">${idx + 1}</div>
         <div>
           <div class="lb-name">${escapeHtml(entry.name)}</div>
-          <div class="lb-sub">${entry.mode === "quick" ? "8 câu nhanh" : "15 câu đầy đủ"} · ${escapeHtml(entry.time)}</div>
+          <div class="lb-sub">${modeLabel} · ${escapeHtml(entry.time)}</div>
         </div>
         <div class="lb-correct">${entry.correct}/${entry.total} đúng</div>
         <div class="lb-score">${formatNumber(entry.score)}đ</div>
@@ -707,9 +795,18 @@
   // Question Bank / Host Sheet Modal
   function renderBankModal() {
     const showAnswers = els.showBankAnswersToggle.checked;
+    const filtered =
+      state.bankFilter === "all"
+        ? ALL_QUESTIONS
+        : ALL_QUESTIONS.filter((q) => q.difficulty === state.bankFilter);
+
+    if (els.bankTitle) {
+      els.bankTitle.textContent = `Kho ${ALL_QUESTIONS.length} Câu Hỏi & Ví Dụ Máy In 3D (Đang xem ${filtered.length} câu)`;
+    }
+
     els.bankContent.innerHTML = "";
 
-    ALL_QUESTIONS.forEach((q, idx) => {
+    filtered.forEach((q) => {
       const item = document.createElement("article");
       item.className = "bank-item";
 
@@ -725,7 +822,7 @@
       const content = document.createElement("div");
       const title = document.createElement("p");
       title.className = "bank-q-title";
-      title.textContent = `Câu ${idx + 1} [${q.category} · ${q.difficulty}]: ${q.question}`;
+      title.textContent = `Câu ${q.id} [${q.category} · ${q.difficulty}]: ${q.question}`;
 
       const ul = document.createElement("ul");
       ul.className = "bank-options";
@@ -780,10 +877,10 @@
     );
   }
 
-  // Start / Restart Quiz
-  function startNewGame({ mode = state.mode, shuffleQuestions = false } = {}) {
+  // Start / Restart Quiz (luôn bốc & xáo ngẫu nhiên không lặp câu vừa làm)
+  function startNewGame({ mode = state.mode } = {}) {
     state.mode = mode;
-    state.questions = buildSessionQuestions(mode, shuffleQuestions);
+    state.questions = buildSessionQuestions(mode);
     state.currentIndex = 0;
     state.score = 0;
     state.correctCount = 0;
@@ -793,23 +890,26 @@
     state.history = [];
     state.scoreSaved = false;
 
-    els.modeFullBtn.classList.toggle("is-active", mode === "full");
-    els.modeQuickBtn.classList.toggle("is-active", mode === "quick");
+    if (els.brandPoolTag) {
+      els.brandPoolTag.textContent = `KHO ${ALL_QUESTIONS.length} CÂU NGẪU NHIÊN · CẤP 2`;
+    }
+    if (els.modeAllBtn) {
+      els.modeAllBtn.textContent = `${ALL_QUESTIONS.length} câu`;
+    }
+    els.mode10Btn.classList.toggle("is-active", mode === "10");
+    els.mode15Btn.classList.toggle("is-active", mode === "15");
+    els.modeAllBtn.classList.toggle("is-active", mode === "all");
 
     renderQuestion();
   }
 
   // Event Listeners
-  els.modeFullBtn.addEventListener("click", () => {
-    startNewGame({ mode: "full", shuffleQuestions: false });
-  });
-
-  els.modeQuickBtn.addEventListener("click", () => {
-    startNewGame({ mode: "quick", shuffleQuestions: true });
-  });
+  els.mode10Btn.addEventListener("click", () => startNewGame({ mode: "10" }));
+  els.mode15Btn.addEventListener("click", () => startNewGame({ mode: "15" }));
+  els.modeAllBtn.addEventListener("click", () => startNewGame({ mode: "all" }));
 
   els.restartTopBtn.addEventListener("click", () => {
-    startNewGame({ mode: state.mode, shuffleQuestions: true });
+    startNewGame({ mode: state.mode });
   });
 
   els.toggleHintMediaBtn.addEventListener("click", () => {
@@ -844,7 +944,7 @@
   els.nextQuestionBtn.addEventListener("click", goToNextStep);
 
   els.playAgainShuffleBtn.addEventListener("click", () => {
-    startNewGame({ mode: state.mode, shuffleQuestions: true });
+    startNewGame({ mode: state.mode });
   });
 
   els.toggleReviewBtn.addEventListener("click", () => {
@@ -922,6 +1022,17 @@
   });
 
   els.showBankAnswersToggle.addEventListener("change", renderBankModal);
+  if (els.bankFilterGroup) {
+    els.bankFilterGroup.addEventListener("click", (e) => {
+      const btn = e.target.closest ? e.target.closest(".bank-filter-btn") : null;
+      if (!btn) return;
+      state.bankFilter = btn.dataset.filter || "all";
+      els.bankFilterGroup.querySelectorAll(".bank-filter-btn").forEach((b) => {
+        b.classList.toggle("is-active", b === btn);
+      });
+      renderBankModal();
+    });
+  }
   els.printBankBtn.addEventListener("click", () => window.print());
 
   document.querySelectorAll("[data-close-modal]").forEach((btn) => {
@@ -965,6 +1076,6 @@
     }
   });
 
-  // Init
-  startNewGame({ mode: "full", shuffleQuestions: false });
+  // Init — Mặc định 10 câu ngẫu nhiên từ kho 40 câu (bấm Đổi câu mới hoặc Chơi lại sẽ bốc bộ mới!)
+  startNewGame({ mode: "10" });
 })();

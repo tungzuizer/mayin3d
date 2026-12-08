@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg_25" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF9F4" />
+      <stop offset="100%" stop-color="#EDE9DE" />
+    </linearGradient>
+    <linearGradient id="org_25" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+    <linearGradient id="teal_25" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2DD4BF" />
+      <stop offset="100%" stop-color="#0F766E" />
+    </linearGradient>
+    <linearGradient id="blue_25" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <filter id="sh_25" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1E293B" flood-opacity="0.18" />
+    </filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg_25)" />
+  <g stroke="#1E293B" stroke-opacity="0.045" stroke-width="1">
+    <path d="M96 0v540M192 0v540M288 0v540M384 0v540M480 0v540M576 0v540M672 0v540M768 0v540M864 0v540" />
+    <path d="M0 90h960M0 180h960M0 270h960M0 360h960M0 450h960" />
+  </g>
+  
+    <g filter="url(#sh_25)">
+      <!-- Left small 1x cube -->
+      <rect x="148" y="302" width="104" height="104" rx="14" fill="url(#teal_25)" />
+      <!-- Fast tiny clock above left cube -->
+      <circle cx="200" cy="194" r="40" fill="#ECFDF5" stroke="#0F766E" stroke-width="6" />
+      <path d="M200 172 v22 l16 10" stroke="#0F766E" stroke-width="6" stroke-linecap="round" />
+
+      <!-- Arrow showing scaling up -->
+      <path d="M312 316 h104" stroke="#EA580C" stroke-width="12" stroke-linecap="round" />
+      <polygon points="436,316 400,292 400,340" fill="#EA580C" />
+
+      <!-- Right: 2x2x2 big cube composed of stacked visible sub-blocks -->
+      <g transform="translate(500, 174)">
+        <rect x="28" y="0" width="112" height="112" rx="14" fill="#FDBA74" stroke="#FFFFFF" stroke-width="4" />
+        <rect x="140" y="0" width="112" height="112" rx="14" fill="#FB923C" stroke="#FFFFFF" stroke-width="4" />
+        <rect x="0" y="34" width="112" height="112" rx="14" fill="#F97316" stroke="#FFFFFF" stroke-width="4" />
+        <rect x="112" y="34" width="112" height="112" rx="14" fill="#EA580C" stroke="#FFFFFF" stroke-width="4" />
+        <rect x="0" y="146" width="112" height="112" rx="14" fill="#EA580C" stroke="#FFFFFF" stroke-width="4" />
+        <rect x="112" y="146" width="112" height="112" rx="14" fill="#C2410C" stroke="#FFFFFF" stroke-width="4" />
+      </g>
+      <!-- Three clocks / big hourglass next to big cube -->
+      <circle cx="836" cy="240" r="46" fill="#FFF7ED" stroke="#EA580C" stroke-width="7" />
+      <path d="M836 210 v30 l22 14" stroke="#EA580C" stroke-width="7" stroke-linecap="round" />
+      <circle cx="836" cy="356" r="32" fill="#FFF7ED" stroke="#F97316" stroke-width="5" />
+      <path d="M836 336 v20 l14 8" stroke="#F97316" stroke-width="5" stroke-linecap="round" />
+    </g>
+  
+</svg>

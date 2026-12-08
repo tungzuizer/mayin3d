@@ -918,6 +918,985 @@
       });
 
       drawBadge(ctx, "In 3D đang có mặt ở khắp nơi ngoài đời thật!", 16, 14, "#181B22");
+    },
+
+    // 16. Tệp .STL / .3MF gửi sang máy in 3D
+    file_stl(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const slide = Math.sin(p * Math.PI);
+      // Left file card
+      roundRect(ctx, 42, 68, 128, 128, 16);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+      ctx.strokeStyle = "#EA580C";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      // Rotating wireframe hexagon inside file
+      ctx.save();
+      ctx.translate(106, 132);
+      ctx.rotate(p * Math.PI * 2);
+      ctx.strokeStyle = "#EA580C";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = (i * Math.PI) / 3;
+        const rx = Math.cos(a) * 30;
+        const ry = Math.sin(a) * 30;
+        if (i === 0) ctx.moveTo(rx, ry);
+        else ctx.lineTo(rx, ry);
+      }
+      ctx.closePath();
+      ctx.stroke();
+      ctx.restore();
+
+      // Flying data packets from file -> printer
+      for (let k = 0; k < 4; k++) {
+        const prog = (p + k * 0.25) % 1;
+        const px = 180 + prog * 124;
+        ctx.beginPath();
+        ctx.arc(px, 132 + Math.sin(prog * Math.PI * 2) * 8, 5, 0, Math.PI * 2);
+        ctx.fillStyle = "#EA580C";
+        ctx.fill();
+      }
+
+      // Mini printer right
+      roundRect(ctx, 316, 66, 124, 132, 16);
+      ctx.fillStyle = "#1F232B";
+      ctx.fill();
+      roundRect(ctx, 332, 84, 92, 96, 10);
+      ctx.fillStyle = "#FAF9F5";
+      ctx.fill();
+      roundRect(ctx, 348, 152 - slide * 28, 60, 22 + slide * 28, 6);
+      ctx.fillStyle = "#EA580C";
+      ctx.fill();
+      drawBadge(ctx, "Tệp lưới khối 3D gửi thẳng sang máy in", 16, 14, "#181B22");
+    },
+
+    // 17. Đầu phun 0,4 mm mảnh như ngòi chì kim 0,5 mm
+    nozzle_size(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const drawX = 56 + p * 150;
+      const mid = w / 2;
+      ctx.strokeStyle = "#D6D3C9";
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      ctx.moveTo(mid, 24);
+      ctx.lineTo(mid, h - 24);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Left: Pencil drawing ultra-fine line
+      drawBadge(ctx, "Ngòi chì kim 0,5 mm", 22, 14, "#2563EB");
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(42, 188);
+      ctx.lineTo(drawX, 188);
+      ctx.stroke();
+      ctx.fillStyle = "#2563EB";
+      roundRect(ctx, drawX - 10, 88, 20, 70, 6);
+      ctx.fill();
+      ctx.fillStyle = "#94A3B8";
+      ctx.beginPath();
+      ctx.moveTo(drawX - 10, 158);
+      ctx.lineTo(drawX + 10, 158);
+      ctx.lineTo(drawX, 188);
+      ctx.closePath();
+      ctx.fill();
+
+      // Right: 0.4mm nozzle drawing matching fine strand
+      drawBadge(ctx, "Đầu phun 0,4 mm", mid + 22, 14, "#EA580C");
+      const rx = mid + 42 + p * 150;
+      ctx.strokeStyle = "#EA580C";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(mid + 42, 188);
+      ctx.lineTo(rx, 188);
+      ctx.stroke();
+      drawNozzle(ctx, rx, 185);
+    },
+
+    // 18. Bàn in ấm (phẳng) vs bàn lạnh (cong góc)
+    heated_bed(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const mid = w / 2;
+      const bedY = h - 46;
+      const curl = Math.sin(p * Math.PI) * 26;
+
+      // Left: Cold bed curling corners up
+      drawBadge(ctx, "Bàn lạnh: Dễ cong góc!", 18, 14, "#DC2626");
+      ctx.fillStyle = "#94A3B8";
+      roundRect(ctx, 28, bedY, mid - 56, 12, 4);
+      ctx.fill();
+      ctx.fillStyle = "#F97316";
+      ctx.beginPath();
+      ctx.moveTo(52, bedY - curl);
+      ctx.quadraticCurveTo(mid / 2, bedY + 2, mid - 52, bedY - curl);
+      ctx.lineTo(mid - 58, bedY - 56 - curl * 0.4);
+      ctx.lineTo(58, bedY - 56 - curl * 0.4);
+      ctx.closePath();
+      ctx.fill();
+
+      // Right: Warm heated bed glowing softly -> flat & stuck!
+      drawBadge(ctx, "Bàn ấm ~60°C: Bám phẳng lì", mid + 18, 14, "#0F766E");
+      ctx.fillStyle = "#1F232B";
+      roundRect(ctx, mid + 28, bedY, mid - 56, 12, 4);
+      ctx.fill();
+      ctx.fillStyle = "#EA580C";
+      roundRect(ctx, mid + 42, bedY + 13, mid - 84, 5, 2);
+      ctx.fill();
+      ctx.fillStyle = "#0D9488";
+      roundRect(ctx, mid + 52, bedY - 58, mid - 104, 57, 6);
+      ctx.fill();
+    },
+
+    // 19. Quạt nhỏ làm mát lớp nhựa vừa phun
+    cooling_fan(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const bedY = h - 36;
+      ctx.fillStyle = "#1F232B";
+      roundRect(ctx, 64, bedY, w - 128, 10, 4);
+      ctx.fill();
+      roundRect(ctx, 180, bedY - 46, 180, 45, 6);
+      ctx.fillStyle = "#EA580C";
+      ctx.fill();
+      drawNozzle(ctx, 270, bedY - 46);
+
+      // Spinning blue fan on left
+      ctx.save();
+      ctx.translate(128, 114);
+      roundRect(ctx, -38, -38, 76, 76, 14);
+      ctx.fillStyle = "#2563EB";
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(0, 0, 28, 0, Math.PI * 2);
+      ctx.fillStyle = "#EFF6FF";
+      ctx.fill();
+      ctx.rotate(p * Math.PI * 10);
+      ctx.fillStyle = "#3B82F6";
+      for (let i = 0; i < 4; i++) {
+        ctx.rotate(Math.PI / 2);
+        ctx.beginPath();
+        ctx.ellipse(0, -14, 6, 12, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Cool breeze particles flowing to freshly extruded point
+      for (let i = 0; i < 5; i++) {
+        const prog = (p * 2 + i * 0.2) % 1;
+        const bx = 166 + prog * 98;
+        const by = 132 + prog * 28 + Math.sin(prog * 8) * 5;
+        ctx.beginPath();
+        ctx.arc(bx, by, 4, 0, Math.PI * 2);
+        ctx.fillStyle = "#38BDF8";
+        ctx.fill();
+      }
+      drawBadge(ctx, "Quạt thổi mát giúp lớp nhựa đông cứng ngay!", 16, 14, "#2563EB");
+    },
+
+    // 20. 3 trục X, Y, Z (nhấn mạnh trục Z lên xuống như thang máy)
+    axes_xyz(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const cx = w / 2;
+      const baseY = h - 42;
+      const climb = (0.5 - 0.5 * Math.cos(p * Math.PI * 2)) * 96;
+
+      // Isometric plate
+      ctx.fillStyle = "#1F232B";
+      ctx.beginPath();
+      ctx.moveTo(cx, baseY - 34);
+      ctx.lineTo(cx + 126, baseY);
+      ctx.lineTo(cx, baseY + 34);
+      ctx.lineTo(cx - 126, baseY);
+      ctx.closePath();
+      ctx.fill();
+
+      // X & Y arrows
+      ctx.strokeStyle = "#F87171";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(cx - 94, baseY);
+      ctx.lineTo(cx + 94, baseY);
+      ctx.stroke();
+
+      // Tall blue Z elevator rail
+      ctx.strokeStyle = "#2563EB";
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(cx, baseY);
+      ctx.lineTo(cx, 54);
+      ctx.stroke();
+      ctx.fillStyle = "#2563EB";
+      ctx.beginPath();
+      ctx.moveTo(cx, 44);
+      ctx.lineTo(cx - 10, 62);
+      ctx.lineTo(cx + 10, 62);
+      ctx.closePath();
+      ctx.fill();
+
+      // Moving platform climbing along Z
+      roundRect(ctx, cx - 54, baseY - 22 - climb, 108, 16, 5);
+      ctx.fillStyle = "#EA580C";
+      ctx.fill();
+      drawBadge(ctx, "Trục Z chạy lên – xuống như thang máy từng tầng!", 16, 14, "#2563EB");
+    },
+
+    // 21. 4 cuộn nhựa nhiều màu tự đổi sợi
+    multicolor_ams(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const colors = ["#FACC15", "#EA580C", "#1F232B", "#06B6D4"];
+      const active = Math.floor(p * 4) % 4;
+
+      colors.forEach((c, idx) => {
+        const sx = 46 + idx * 46;
+        roundRect(ctx, sx, 58, 34, 62, 7);
+        ctx.fillStyle = c;
+        ctx.fill();
+        ctx.lineWidth = idx === active ? 3.5 : 1;
+        ctx.strokeStyle = idx === active ? "#0F766E" : "#94A3B8";
+        ctx.stroke();
+
+        // Tube to print head
+        ctx.strokeStyle = c;
+        ctx.lineWidth = idx === active ? 4.5 : 2;
+        ctx.globalAlpha = idx === active ? 1 : 0.35;
+        ctx.beginPath();
+        ctx.moveTo(sx + 17, 120);
+        ctx.bezierCurveTo(sx + 17, 166, 290, 96, 354, 114);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      });
+
+      // Print bed + multicolor stripes growing
+      const bedY = h - 34;
+      ctx.fillStyle = "#1F232B";
+      roundRect(ctx, 274, bedY, 164, 10, 4);
+      ctx.fill();
+      for (let i = 0; i <= active; i++) {
+        roundRect(ctx, 310, bedY - (i + 1) * 16, 92, 14, 4);
+        ctx.fillStyle = colors[i];
+        ctx.fill();
+      }
+      drawNozzle(ctx, 356, bedY - (active + 1) * 16 - 2);
+      drawBadge(ctx, "Tự đổi màu sợi nhựa giống bút bi 4 màu!", 16, 14, "#181B22");
+    },
+
+    // 22. Hộp kín chống ẩm bảo vệ sợi nhựa
+    dry_box(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      // Airtight dry box center
+      roundRect(ctx, 116, 56, 248, 152, 18);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+      ctx.strokeStyle = "#0F766E";
+      ctx.lineWidth = 4;
+      ctx.stroke();
+      roundRect(ctx, 116, 56, 248, 22, 10);
+      ctx.fillStyle = "#0F766E";
+      ctx.fill();
+
+      // Safe spool inside
+      ctx.beginPath();
+      ctx.arc(208, 142, 46, 0, Math.PI * 2);
+      ctx.fillStyle = "#1F232B";
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(208, 142, 34, 0, Math.PI * 2);
+      ctx.strokeStyle = "#EA580C";
+      ctx.lineWidth = 12;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(208, 142, 13, 0, Math.PI * 2);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+
+      // Silica gel pouch inside
+      roundRect(ctx, 276, 118, 66, 68, 10);
+      ctx.fillStyle = "#FEF3C7";
+      ctx.fill();
+      ctx.strokeStyle = "#D97706";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // Falling moisture drops bouncing safely outside
+      [48, 78, 398, 430].forEach((dx, i) => {
+        const dy = 48 + ((p * 180 + i * 52) % 160);
+        ctx.beginPath();
+        ctx.arc(dx, dy, 6, 0, Math.PI * 2);
+        ctx.fillStyle = "#38BDF8";
+        ctx.fill();
+      });
+      drawBadge(ctx, "Đóng hộp kín + gói hút ẩm giữ nhựa luôn khô giòn", 16, 14, "#0F766E");
+    },
+
+    // 23. 3 hiệu ứng nhựa đặc biệt: Dạ quang · Ánh lụa · Cầu vồng
+    special_filaments(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const pulse = 0.5 + 0.5 * Math.sin(p * Math.PI * 4);
+      const cw = (w - 76) / 3;
+      // 1. Glow in the dark
+      roundRect(ctx, 20, 56, cw, 154, 14);
+      ctx.fillStyle = "#0F172A";
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(20 + cw / 2, 128, 28 + pulse * 10, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(74, 222, 128, 0.28)";
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(20 + cw / 2, 128, 20, 0, Math.PI * 2);
+      ctx.fillStyle = "#4ADE80";
+      ctx.fill();
+
+      // 2. Silky Gold
+      const x2 = 38 + cw;
+      roundRect(ctx, x2, 56, cw, 154, 14);
+      ctx.fillStyle = "#FFFBEB";
+      ctx.fill();
+      ctx.strokeStyle = "#F59E0B";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      roundRect(ctx, x2 + cw / 2 - 26, 92, 52, 74, 18);
+      ctx.fillStyle = "#F59E0B";
+      ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,0.6)";
+      roundRect(ctx, x2 + cw / 2 - 16 + pulse * 14, 98, 10, 62, 5);
+      ctx.fill();
+
+      // 3. Rainbow color shifting
+      const x3 = 56 + cw * 2;
+      roundRect(ctx, x3, 56, cw, 154, 14);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+      ctx.strokeStyle = "#CBD5E1";
+      ctx.stroke();
+      const hue = Math.round(p * 360);
+      ctx.beginPath();
+      ctx.arc(x3 + cw / 2, 128, 32, 0, Math.PI * 2);
+      ctx.strokeStyle = `hsl(${hue}, 85%, 55%)`;
+      ctx.lineWidth = 14;
+      ctx.stroke();
+
+      drawBadge(ctx, "Dạ quang · Ánh lụa kim loại · Đổi màu cầu vồng!", 16, 14, "#181B22");
+    },
+
+    // 24. Gom nhựa thừa tái chế thành món đồ mới
+    recycle_3d(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const flow = (p * 1.4) % 1;
+      // Moving scrap piece falling into green bin
+      const sx = 54 + flow * 145;
+      const sy = 132 - Math.sin(flow * Math.PI) * 34;
+      roundRect(ctx, sx, sy, 32, 12, 4);
+      ctx.fillStyle = "#F97316";
+      ctx.fill();
+
+      // Green recycling bin center
+      roundRect(ctx, 196, 86, 88, 114, 12);
+      ctx.fillStyle = "#16A34A";
+      ctx.fill();
+      roundRect(ctx, 186, 74, 108, 16, 6);
+      ctx.fillStyle = "#15803D";
+      ctx.fill();
+
+      // New colorful recycled coaster popping out right
+      const cx = 304 + flow * 92;
+      ctx.beginPath();
+      ctx.arc(cx, 142, 34, 0, Math.PI * 2);
+      ctx.fillStyle = "#FFF7ED";
+      ctx.fill();
+      ctx.strokeStyle = "#EA580C";
+      ctx.lineWidth = 5;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx - 8, 134, 9, 0, Math.PI * 2);
+      ctx.fillStyle = "#38BDF8";
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(cx + 10, 148, 10, 0, Math.PI * 2);
+      ctx.fillStyle = "#22C55E";
+      ctx.fill();
+
+      drawBadge(ctx, "Phân loại nhựa thừa → Tái chế thành đồ mới xanh sạch", 16, 14, "#15803D");
+    },
+
+    // 25. Phóng to gấp đôi -> thể tích gấp 8 lần, thời gian tăng vọt
+    scale_time(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const grow = Math.min(1, p * 1.4);
+      // Small 1x cube left
+      roundRect(ctx, 64, 142, 48, 48, 8);
+      ctx.fillStyle = "#0D9488";
+      ctx.fill();
+      drawBadge(ctx, "1× (Nhanh)", 50, 198, "#0F766E");
+
+      // Arrow
+      ctx.fillStyle = "#EA580C";
+      ctx.font = "800 22px sans-serif";
+      ctx.fillText("×2 →", 136, 172);
+
+      // Growing 2x2x2 cube right (built from 8 small blocks!)
+      const blocks = Math.max(1, Math.ceil(grow * 8));
+      const coords = [
+        [232, 146], [282, 146], [248, 128], [298, 128],
+        [232, 96], [282, 96], [248, 78], [298, 78]
+      ];
+      for (let i = 0; i < blocks; i++) {
+        const [bx, by] = coords[i];
+        roundRect(ctx, bx, by, 46, 46, 6);
+        ctx.fillStyle = i % 2 === 0 ? "#EA580C" : "#FB923C";
+        ctx.fill();
+        ctx.strokeStyle = "#FFFFFF";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+      drawBadge(ctx, `To gấp đôi = ${blocks}/8 khối nhỏ!`, 216, 198, "#EA580C");
+      drawBadge(ctx, "Phóng to gấp 2 cạnh → Tốn nhựa & thời gian gấp ~8 lần!", 16, 14, "#181B22");
+    },
+
+    // 26. Máy in nhựa lỏng UV (Resin) siêu sắc nét
+    resin_uv(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const lift = p * 54;
+      // UV base
+      roundRect(ctx, 130, 174, 220, 40, 10);
+      ctx.fillStyle = "#1E1B4B";
+      ctx.fill();
+      // Glowing purple UV light beam
+      ctx.fillStyle = "rgba(139, 92, 246, 0.25)";
+      ctx.beginPath();
+      ctx.moveTo(168, 174);
+      ctx.lineTo(312, 174);
+      ctx.lineTo(286, 78);
+      ctx.lineTo(194, 78);
+      ctx.closePath();
+      ctx.fill();
+      // Liquid resin tray
+      roundRect(ctx, 150, 156, 180, 22, 6);
+      ctx.fillStyle = "#7C3AED";
+      ctx.fill();
+      // Rising platform + smooth glossy figurine
+      ctx.fillStyle = "#64748B";
+      ctx.fillRect(234, 44, 12, 62 - lift * 0.4);
+      roundRect(ctx, 190, 96 - lift * 0.4, 100, 10, 4);
+      ctx.fillStyle = "#334155";
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(240, 136 - lift * 0.4, 26, 0, Math.PI * 2);
+      ctx.fillStyle = "#C4B5FD";
+      ctx.fill();
+      ctx.strokeStyle = "#6D28D9";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      drawBadge(ctx, "Ánh sáng tím UV đóng rắn nhựa lỏng siêu sắc nét", 16, 14, "#6D28D9");
+    },
+
+    // 27. Ghép khối hình học đơn giản trên Tinkercad
+    tinkercad_cad(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const drop = Math.min(1, p * 1.5);
+      // Blue workplane
+      ctx.fillStyle = "#DBEAFE";
+      ctx.strokeStyle = "#60A5FA";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(240, 114);
+      ctx.lineTo(410, 164);
+      ctx.lineTo(240, 214);
+      ctx.lineTo(70, 164);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Base orange keychain plate
+      roundRect(ctx, 154, 138, 130, 42, 12);
+      ctx.fillStyle = "#EA580C";
+      ctx.fill();
+      // Cylinder dropping smoothly onto keychain
+      const cy = 62 + drop * 66;
+      roundRect(ctx, 250, cy, 52, 46, 10);
+      ctx.fillStyle = "#10B981";
+      ctx.fill();
+
+      drawBadge(ctx, "Kéo thả khối vuông, trụ, chữ trên web miễn phí Tinkercad", 16, 14, "#2563EB");
+    },
+
+    // 28. Print-in-place: Các đốt khớp lồng vào nhau lắc lư mềm mại
+    print_in_place(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const bedY = h - 38;
+      ctx.fillStyle = "#1F232B";
+      roundRect(ctx, 48, bedY, w - 96, 10, 4);
+      ctx.fill();
+
+      for (let i = 0; i < 6; i++) {
+        const wave = Math.sin(p * Math.PI * 4 + i * 0.9) * 14;
+        const cx = 86 + i * 62;
+        const cy = 128 + wave;
+        ctx.strokeStyle = i % 2 === 0 ? "#EA580C" : "#0D9488";
+        ctx.lineWidth = 12;
+        roundRect(ctx, cx - 28, cy - 20, 56, 40, 18);
+        ctx.stroke();
+      }
+      drawBadge(ctx, "Các khớp lồng nhau có khe hở nhỏ — In xong cử động ngay!", 16, 14, "#0F766E");
+    },
+
+    // 29. Bàn rung lắc gây gợn sóng vs bàn chắc chắn
+    table_wobble(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const mid = w / 2;
+      const shake = Math.sin(p * Math.PI * 16) * 5;
+
+      // Left wobbling table + rippled layers
+      drawBadge(ctx, "Bàn rung: Bị gợn sóng!", 18, 14, "#DC2626");
+      ctx.save();
+      ctx.translate(shake, 0);
+      roundRect(ctx, 32, h - 46, mid - 64, 12, 4);
+      ctx.fillStyle = "#B45309";
+      ctx.fill();
+      for (let i = 0; i < 9; i++) {
+        const jitter = Math.sin(i * 1.7) * 8;
+        roundRect(ctx, 74 + jitter, h - 58 - i * 12, 92, 10, 3);
+        ctx.fillStyle = "#F97316";
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Right sturdy table + super straight neat layers
+      drawBadge(ctx, "Bàn chắc: Nét thẳng đẹp", mid + 18, 14, "#0F766E");
+      roundRect(ctx, mid + 32, h - 46, mid - 64, 14, 4);
+      ctx.fillStyle = "#334155";
+      ctx.fill();
+      for (let i = 0; i < 9; i++) {
+        roundRect(ctx, mid + 74, h - 58 - i * 12, 92, 10, 3);
+        ctx.fillStyle = "#0D9488";
+        ctx.fill();
+      }
+    },
+
+    // 30. Uốn nhẹ tấm lót từ tính cho mẫu tự bật lên
+    flex_plate(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const flex = Math.sin(p * Math.PI);
+      const popY = flex * 46;
+
+      // Curved magnetic flex plate
+      ctx.strokeStyle = "#1F232B";
+      ctx.lineWidth = 12;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(86, 174 - flex * 28);
+      ctx.quadraticCurveTo(w / 2, 174 + flex * 22, w - 86, 174 - flex * 28);
+      ctx.stroke();
+
+      // Orange print popping off smoothly upward
+      roundRect(ctx, w / 2 - 54, 114 - popY, 108, 52, 10);
+      ctx.fillStyle = "#EA580C";
+      ctx.fill();
+
+      drawBadge(ctx, "Uốn nhẹ tấm lót dẻo giống khay đá — Mẫu tự bật ra!", 16, 14, "#0F766E");
+    },
+
+    // 31. Máy in 3D sô-cô-la ăn được!
+    chocolate_3d(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const cx = w / 2;
+      // White plate
+      ctx.beginPath();
+      ctx.ellipse(cx, 194, 134, 24, 0, 0, Math.PI * 2);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+      ctx.strokeStyle = "#CBD5E1";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      const layers = Math.max(1, Math.min(6, Math.ceil(p * 7)));
+      for (let i = 0; i < layers; i++) {
+        ctx.beginPath();
+        ctx.ellipse(cx, 184 - i * 13, 66 - i * 8, 12, 0, 0, Math.PI * 2);
+        ctx.fillStyle = i % 2 === 0 ? "#78350F" : "#92400E";
+        ctx.fill();
+      }
+      // Syringe nozzle above top chocolate layer
+      const nx = cx + Math.sin(p * Math.PI * 10) * (54 - layers * 6);
+      const ny = 184 - layers * 13;
+      roundRect(ctx, nx - 14, ny - 64, 28, 48, 6);
+      ctx.fillStyle = "#E2E8F0";
+      ctx.fill();
+      ctx.fillStyle = "#78350F";
+      ctx.fillRect(nx - 8, ny - 54, 16, 30);
+      ctx.fillRect(nx - 3, ny - 16, 6, 16);
+
+      drawBadge(ctx, "In 3D thực phẩm: Bơm sô-cô-la từng tầng ăn được!", 16, 14, "#78350F");
+    },
+
+    // 32. Viền Brim giữ tháp cao đứng vững
+    brim_base(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const bedY = h - 36;
+      ctx.fillStyle = "#1F232B";
+      roundRect(ctx, 50, bedY, w - 100, 10, 4);
+      ctx.fill();
+
+      // Left tall tower tipping over
+      const tip = Math.min(0.42, p * 0.65);
+      ctx.save();
+      ctx.translate(140, bedY);
+      ctx.rotate(tip);
+      roundRect(ctx, -14, -124, 28, 124, 5);
+      ctx.fillStyle = "#94A3B8";
+      ctx.fill();
+      ctx.restore();
+
+      // Right tall tower standing firm with wide glowing Brim collar
+      ctx.beginPath();
+      ctx.ellipse(340, bedY - 2, 74, 10, 0, 0, Math.PI * 2);
+      ctx.fillStyle = "#FDBA74";
+      ctx.fill();
+      ctx.strokeStyle = "#EA580C";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      roundRect(ctx, 326, bedY - 126, 28, 124, 5);
+      ctx.fillStyle = "#EA580C";
+      ctx.fill();
+
+      drawBadge(ctx, "Viền Brim mở rộng chân đế giúp mẫu cao đứng cực vững", 16, 14, "#EA580C");
+    },
+
+    // 33. Bút 3D vẽ tự do vs Máy in 3D chính xác
+    pen_vs_printer(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const mid = w / 2;
+      ctx.strokeStyle = "#D6D3C9";
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      ctx.moveTo(mid, 24);
+      ctx.lineTo(mid, h - 24);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Left: 3D pen drawing wavy freehand loop
+      drawBadge(ctx, "Bút 3D: Tay vẽ tự do", 18, 14, "#2563EB");
+      ctx.strokeStyle = "#EA580C";
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      const steps = Math.max(2, Math.floor(p * 40));
+      let px = 44;
+      let py = 148;
+      for (let i = 0; i < steps; i++) {
+        const t = i / 40;
+        px = 44 + t * 150;
+        py = 148 + Math.sin(t * Math.PI * 4) * 32;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      // Pen tip
+      roundRect(ctx, px - 6, py - 52, 16, 44, 6);
+      ctx.fillStyle = "#2563EB";
+      ctx.fill();
+
+      // Right: Automated printer rotating crisp gear
+      drawBadge(ctx, "Máy in 3D: Máy tính tự vẽ", mid + 18, 14, "#0F766E");
+      ctx.save();
+      ctx.translate(mid + mid / 2, 136);
+      ctx.rotate(p * Math.PI * 2);
+      ctx.beginPath();
+      ctx.arc(0, 0, 42, 0, Math.PI * 2);
+      ctx.fillStyle = "#0D9488";
+      ctx.fill();
+      for (let k = 0; k < 6; k++) {
+        ctx.rotate(Math.PI / 3);
+        roundRect(ctx, -8, -52, 16, 16, 3);
+        ctx.fillStyle = "#0F766E";
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, 16, 0, Math.PI * 2);
+      ctx.fillStyle = "#FAF9F5";
+      ctx.fill();
+      ctx.restore();
+    },
+
+    // 34. Máy quét 3D chiếu tia xanh sao chép vật thật sang iPad
+    scanner_3d(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const sweepY = 82 + Math.sin(p * Math.PI * 4) * 44;
+      // Real orange vase left
+      roundRect(ctx, 76, 94, 64, 102, 24);
+      ctx.fillStyle = "#EA580C";
+      ctx.fill();
+      // Scanning laser triangle
+      ctx.fillStyle = "rgba(56, 189, 248, 0.28)";
+      ctx.beginPath();
+      ctx.moveTo(232, 134);
+      ctx.lineTo(140, 86);
+      ctx.lineTo(140, 196);
+      ctx.closePath();
+      ctx.fill();
+      // Moving horizontal scan line
+      ctx.strokeStyle = "#0EA5E9";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(232, 134);
+      ctx.lineTo(76, sweepY + 42);
+      ctx.stroke();
+
+      // Scanner center
+      roundRect(ctx, 224, 108, 26, 54, 8);
+      ctx.fillStyle = "#1F232B";
+      ctx.fill();
+
+      // iPad screen right building 3D wireframe copy
+      roundRect(ctx, 294, 72, 146, 132, 14);
+      ctx.fillStyle = "#0F172A";
+      ctx.fill();
+      roundRect(ctx, 336, 94, 62, 90, 20);
+      ctx.strokeStyle = "#22D3EE";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      drawBadge(ctx, "Máy quét 3D sao chép nguyên hình khối vào iPad/máy tính", 16, 14, "#0284C7");
+    },
+
+    // 35. Đồ dùng học tập tiện ích in 3D
+    desk_gadgets(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const bob = Math.sin(p * Math.PI * 4) * 5;
+      const items = [
+        { label: "Giá đỡ máy", color: "#EA580C", x: 90 },
+        { label: "Hộp đựng bút", color: "#0D9488", x: 240 },
+        { label: "Móc tai nghe", color: "#2563EB", x: 390 }
+      ];
+      items.forEach((it, idx) => {
+        const yOff = idx === Math.floor(p * 3) % 3 ? -8 + bob : 0;
+        roundRect(ctx, it.x - 54, 78 + yOff, 108, 104, 14);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fill();
+        ctx.strokeStyle = it.color;
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        roundRect(ctx, it.x - 24, 96 + yOff, 48, 44, 10);
+        ctx.fillStyle = it.color;
+        ctx.fill();
+        ctx.fillStyle = "#17191E";
+        ctx.font = "700 12px 'Be Vietnam Pro', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(it.label, it.x, 166 + yOff);
+        ctx.textAlign = "left";
+      });
+      drawBadge(ctx, "Tự in đồ dùng góc học tập & sửa chi tiết bị gãy!", 16, 14, "#181B22");
+    },
+
+    // 36. Nhựa PETG bền ngoài nắng mưa (cùng họ chai nước PET)
+    petg_outdoor(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      // Sun pulsing left
+      ctx.beginPath();
+      ctx.arc(82, 86, 26 + Math.sin(p * Math.PI * 4) * 3, 0, Math.PI * 2);
+      ctx.fillStyle = "#FACC15";
+      ctx.fill();
+
+      // Falling raindrops right
+      for (let i = 0; i < 4; i++) {
+        const rx = 356 + i * 24;
+        const ry = 66 + ((p * 140 + i * 35) % 120);
+        ctx.beginPath();
+        ctx.arc(rx, ry, 5, 0, Math.PI * 2);
+        ctx.fillStyle = "#38BDF8";
+        ctx.fill();
+      }
+
+      // Glossy teal PETG pot center with growing green leaves
+      ctx.fillStyle = "#0D9488";
+      ctx.beginPath();
+      ctx.moveTo(192, 134);
+      ctx.lineTo(288, 134);
+      ctx.lineTo(272, 206);
+      ctx.lineTo(208, 206);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = "#22C55E";
+      ctx.beginPath();
+      ctx.ellipse(226, 114, 24, 12, -0.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(256, 112, 24, 12, 0.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      drawBadge(ctx, "Nhựa PETG chịu nước & nắng — cùng họ vỏ chai nước PET!", 16, 14, "#0F766E");
+    },
+
+    // 37. Mô hình học STEM (Bánh răng ăn khớp xoay đều)
+    stem_models(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const angle = p * Math.PI * 2;
+      // Big gear left
+      ctx.save();
+      ctx.translate(184, 138);
+      ctx.rotate(angle);
+      ctx.beginPath();
+      ctx.arc(0, 0, 52, 0, Math.PI * 2);
+      ctx.fillStyle = "#0D9488";
+      ctx.fill();
+      for (let i = 0; i < 8; i++) {
+        ctx.rotate(Math.PI / 4);
+        roundRect(ctx, -8, -64, 16, 18, 3);
+        ctx.fillStyle = "#0F766E";
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, 18, 0, Math.PI * 2);
+      ctx.fillStyle = "#FAF9F5";
+      ctx.fill();
+      ctx.restore();
+
+      // Smaller gear right spinning faster in opposite direction!
+      ctx.save();
+      ctx.translate(292, 118);
+      ctx.rotate(-angle * 1.5);
+      ctx.beginPath();
+      ctx.arc(0, 0, 34, 0, Math.PI * 2);
+      ctx.fillStyle = "#EA580C";
+      ctx.fill();
+      for (let i = 0; i < 6; i++) {
+        ctx.rotate(Math.PI / 3);
+        roundRect(ctx, -7, -45, 14, 16, 3);
+        ctx.fillStyle = "#C2410C";
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, 12, 0, Math.PI * 2);
+      ctx.fillStyle = "#FAF9F5";
+      ctx.fill();
+      ctx.restore();
+
+      drawBadge(ctx, "Học STEM sinh động: Cầm tận tay bánh răng, tế bào, núi lửa!", 16, 14, "#181B22");
+    },
+
+    // 38. Độ cao đầu phun: Quá xa (rơi rời) vs Vừa khít (bám phẳng)
+    z_offset(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const mid = w / 2;
+      const bedY = h - 34;
+
+      // Left: Nozzle too high dropping rolling beads
+      drawBadge(ctx, "Quá cao: Nhựa rơi rời!", 18, 14, "#DC2626");
+      ctx.fillStyle = "#1F232B";
+      roundRect(ctx, 24, bedY, mid - 48, 10, 4);
+      ctx.fill();
+      const lx = 48 + p * 140;
+      drawNozzle(ctx, lx, 112);
+      for (let x = 52; x < lx; x += 22) {
+        ctx.beginPath();
+        ctx.arc(x, bedY - 7, 6, 0, Math.PI * 2);
+        ctx.fillStyle = "#EA580C";
+        ctx.fill();
+      }
+
+      // Right: Just right paper-thin gap pressing flat clean line
+      drawBadge(ctx, "Sát cỡ tờ giấy: Bám siêu đẹp!", mid + 18, 14, "#0F766E");
+      ctx.fillStyle = "#1F232B";
+      roundRect(ctx, mid + 24, bedY, mid - 48, 10, 4);
+      ctx.fill();
+      const rx = mid + 48 + p * 140;
+      roundRect(ctx, mid + 44, bedY - 8, Math.max(8, rx - (mid + 44)), 8, 4);
+      ctx.fillStyle = "#0F766E";
+      ctx.fill();
+      drawNozzle(ctx, rx, bedY - 9);
+    },
+
+    // 39. Kỹ thuật bắc cầu (Bridging) + quạt làm mát hết công suất
+    bridging_cool(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const bedY = h - 32;
+      ctx.fillStyle = "#1F232B";
+      roundRect(ctx, 50, bedY, w - 100, 10, 4);
+      ctx.fill();
+
+      // Two pillars
+      roundRect(ctx, 96, 116, 52, bedY - 116, 6);
+      ctx.fillStyle = "#EA580C";
+      ctx.fill();
+      roundRect(ctx, 332, 116, 52, bedY - 116, 6);
+      ctx.fillStyle = "#EA580C";
+      ctx.fill();
+
+      // Nozzle pulling taut straight bridge across gap
+      const bridgeX = 148 + Math.min(1, p * 1.2) * 184;
+      roundRect(ctx, 142, 116, Math.max(8, bridgeX - 142), 10, 4);
+      ctx.fillStyle = "#0D9488";
+      ctx.fill();
+      drawNozzle(ctx, bridgeX, 115);
+
+      // Strong cool blue airflow freezing the bridge straight
+      ctx.strokeStyle = "#38BDF8";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(bridgeX - 32, 92);
+      ctx.lineTo(bridgeX - 6, 114);
+      ctx.moveTo(bridgeX + 32, 92);
+      ctx.lineTo(bridgeX + 6, 114);
+      ctx.stroke();
+
+      drawBadge(ctx, "Bắc cầu trên không: Quạt thổi mạnh để sợi cứng thẳng ngay!", 16, 14, "#0F766E");
+    },
+
+    // 40. Nhà máy thu nhỏ trên bàn học (xoay vòng các sản phẩm khác nhau)
+    mini_factory(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const phase = Math.floor(p * 4) % 4;
+      const items = ["Tên lửa", "Bánh răng", "Móc khóa", "Robot mini"];
+      const colors = ["#2563EB", "#0D9488", "#EA580C", "#D97706"];
+
+      // Mini desktop printer center
+      roundRect(ctx, w / 2 - 74, 60, 148, 148, 16);
+      ctx.fillStyle = "#1F232B";
+      ctx.fill();
+      roundRect(ctx, w / 2 - 58, 78, 116, 108, 10);
+      ctx.fillStyle = "#FAF9F5";
+      ctx.fill();
+      roundRect(ctx, w / 2 - 50, 170, 100, 10, 4);
+      ctx.fillStyle = "#334155";
+      ctx.fill();
+
+      // Morphing product inside printer
+      const pop = 0.8 + 0.2 * Math.sin(p * Math.PI * 8);
+      ctx.save();
+      ctx.translate(w / 2, 134);
+      ctx.scale(pop, pop);
+      ctx.fillStyle = colors[phase];
+      if (phase === 0) {
+        ctx.beginPath();
+        ctx.moveTo(0, -30);
+        ctx.lineTo(22, 24);
+        ctx.lineTo(-22, 24);
+        ctx.closePath();
+        ctx.fill();
+      } else if (phase === 1) {
+        ctx.beginPath();
+        ctx.arc(0, 0, 26, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(0, 0, 10, 0, Math.PI * 2);
+        ctx.fillStyle = "#FAF9F5";
+        ctx.fill();
+      } else if (phase === 2) {
+        roundRect(ctx, -28, -16, 56, 32, 14);
+        ctx.fill();
+      } else {
+        roundRect(ctx, -24, -22, 48, 44, 10);
+        ctx.fill();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.beginPath();
+        ctx.arc(-9, -4, 5, 0, Math.PI * 2);
+        ctx.arc(9, -4, 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      drawBadge(ctx, `1 chiếc máy nhỏ · Đổi bản vẽ → In ngay: ${items[phase]}!`, 16, 14, colors[phase]);
     }
   };
 

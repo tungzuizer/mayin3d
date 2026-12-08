@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg_28" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF9F4" />
+      <stop offset="100%" stop-color="#EDE9DE" />
+    </linearGradient>
+    <linearGradient id="org_28" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+    <linearGradient id="teal_28" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2DD4BF" />
+      <stop offset="100%" stop-color="#0F766E" />
+    </linearGradient>
+    <linearGradient id="blue_28" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <filter id="sh_28" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1E293B" flood-opacity="0.18" />
+    </filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg_28)" />
+  <g stroke="#1E293B" stroke-opacity="0.045" stroke-width="1">
+    <path d="M96 0v540M192 0v540M288 0v540M384 0v540M480 0v540M576 0v540M672 0v540M768 0v540M864 0v540" />
+    <path d="M0 90h960M0 180h960M0 270h960M0 360h960M0 450h960" />
+  </g>
+  
+    <g filter="url(#sh_28)">
+      <rect x="96" y="388" width="768" height="28" rx="10" fill="#1F232B" />
+      <!-- Interlocking rounded orange/teal segments flexing in S-wave with clear tiny gaps -->
+      <rect x="136" y="220" width="136" height="92" rx="44" fill="none" stroke="#EA580C" stroke-width="26" transform="rotate(-12 204 266)" />
+      <rect x="252" y="238" width="136" height="92" rx="44" fill="none" stroke="#0D9488" stroke-width="26" transform="rotate(14 320 284)" />
+      <rect x="368" y="222" width="136" height="92" rx="44" fill="none" stroke="#F97316" stroke-width="26" transform="rotate(-14 436 268)" />
+      <rect x="484" y="240" width="136" height="92" rx="44" fill="none" stroke="#0D9488" stroke-width="26" transform="rotate(12 552 286)" />
+      <rect x="600" y="220" width="136" height="92" rx="44" fill="none" stroke="#EA580C" stroke-width="26" transform="rotate(-10 668 266)" />
+      <!-- Motion wiggle arcs showing it flexes freely without glue -->
+      <path d="M210 156 Q270 130 330 156" stroke="#2563EB" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 8" />
+      <path d="M590 156 Q650 130 710 156" stroke="#2563EB" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 8" />
+    </g>
+  
+</svg>

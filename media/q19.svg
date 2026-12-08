@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg_19" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF9F4" />
+      <stop offset="100%" stop-color="#EDE9DE" />
+    </linearGradient>
+    <linearGradient id="org_19" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+    <linearGradient id="teal_19" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2DD4BF" />
+      <stop offset="100%" stop-color="#0F766E" />
+    </linearGradient>
+    <linearGradient id="blue_19" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <filter id="sh_19" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1E293B" flood-opacity="0.18" />
+    </filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg_19)" />
+  <g stroke="#1E293B" stroke-opacity="0.045" stroke-width="1">
+    <path d="M96 0v540M192 0v540M288 0v540M384 0v540M480 0v540M576 0v540M672 0v540M768 0v540M864 0v540" />
+    <path d="M0 90h960M0 180h960M0 270h960M0 360h960M0 450h960" />
+  </g>
+  
+    <g filter="url(#sh_19)">
+      <!-- Build plate -->
+      <rect x="140" y="424" width="680" height="24" rx="8" fill="#1F232B" />
+      <!-- Printed neat orange block -->
+      <rect x="330" y="316" width="310" height="106" rx="10" fill="url(#org_19)" />
+      <g stroke="#FED7AA" stroke-width="2" opacity="0.45">
+        <line x1="336" y1="338" x2="634" y2="338" />
+        <line x1="336" y1="360" x2="634" y2="360" />
+        <line x1="336" y1="382" x2="634" y2="382" />
+        <line x1="336" y1="404" x2="634" y2="404" />
+      </g>
+      <!-- Hotend nozzle right center -->
+      <rect x="444" y="102" width="96" height="128" rx="14" fill="#1F232B" />
+      <rect x="462" y="130" width="60" height="44" rx="6" fill="#EA580C" />
+      <polygon points="462,230 522,230 500,308 484,308" fill="#D97706" />
+      <circle cx="492" cy="312" r="9" fill="#F97316" />
+
+      <!-- Mini cooling fan mounted on left blowing cool breeze -->
+      <rect x="234" y="138" width="132" height="132" rx="22" fill="#2563EB" />
+      <circle cx="300" cy="204" r="50" fill="#EFF6FF" />
+      <g fill="#3B82F6">
+        <ellipse cx="300" cy="176" rx="12" ry="22" />
+        <ellipse cx="300" cy="232" rx="12" ry="22" />
+        <ellipse cx="272" cy="204" rx="22" ry="12" />
+        <ellipse cx="328" cy="204" rx="22" ry="12" />
+      </g>
+      <circle cx="300" cy="204" r="14" fill="#1E3A8A" />
+      <!-- Cool air nozzle duct + cyan airflow streams -->
+      <path d="M366 244 L436 292 L422 308 L352 264 Z" fill="#1D4ED8" />
+      <g stroke="#38BDF8" stroke-width="7" stroke-linecap="round" opacity="0.9">
+        <path d="M418 308 Q455 322 480 318" />
+        <path d="M402 326 Q448 342 486 334" />
+        <path d="M424 290 Q458 304 480 304" />
+      </g>
+      <!-- Snowflake spark indicating solid cooling -->
+      <g transform="translate(690, 220)" stroke="#0EA5E9" stroke-width="6" stroke-linecap="round">
+        <line x1="0" y1="-34" x2="0" y2="34" />
+        <line x1="-30" y1="-17" x2="30" y2="17" />
+        <line x1="-30" y1="17" x2="30" y2="-17" />
+      </g>
+    </g>
+  
+</svg>

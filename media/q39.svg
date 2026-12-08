@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg_39" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF9F4" />
+      <stop offset="100%" stop-color="#EDE9DE" />
+    </linearGradient>
+    <linearGradient id="org_39" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+    <linearGradient id="teal_39" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2DD4BF" />
+      <stop offset="100%" stop-color="#0F766E" />
+    </linearGradient>
+    <linearGradient id="blue_39" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <filter id="sh_39" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1E293B" flood-opacity="0.18" />
+    </filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg_39)" />
+  <g stroke="#1E293B" stroke-opacity="0.045" stroke-width="1">
+    <path d="M96 0v540M192 0v540M288 0v540M384 0v540M480 0v540M576 0v540M672 0v540M768 0v540M864 0v540" />
+    <path d="M0 90h960M0 180h960M0 270h960M0 360h960M0 450h960" />
+  </g>
+  
+    <g filter="url(#sh_39)">
+      <rect x="116" y="424" width="728" height="24" rx="8" fill="#1F232B" />
+      <!-- Two tall vertical pillars -->
+      <rect x="196" y="218" width="112" height="206" rx="10" fill="url(#org_39)" />
+      <rect x="652" y="218" width="112" height="206" rx="10" fill="url(#org_39)" />
+      <!-- Straight taut bridge span connecting top of both pillars -->
+      <rect x="296" y="218" width="368" height="24" rx="6" fill="#0D9488" />
+      <!-- Nozzle crossing middle of bridge -->
+      <rect x="444" y="96" width="72" height="68" rx="10" fill="#1F232B" />
+      <polygon points="462,164 498,164 486,214 474,214" fill="#D97706" />
+      <!-- Cooling fan breeze streaks freezing the bridge straight -->
+      <g stroke="#38BDF8" stroke-width="8" stroke-linecap="round">
+        <path d="M360 156 Q414 196 462 204" />
+        <path d="M600 156 Q546 196 498 204" />
+      </g>
+      <!-- Dotted arrow showing clear open air under bridge -->
+      <path d="M342 326 H618" stroke="#94A3B8" stroke-width="5" stroke-dasharray="10 10" />
+    </g>
+  
+</svg>

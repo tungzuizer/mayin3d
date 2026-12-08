@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg_32" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF9F4" />
+      <stop offset="100%" stop-color="#EDE9DE" />
+    </linearGradient>
+    <linearGradient id="org_32" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+    <linearGradient id="teal_32" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2DD4BF" />
+      <stop offset="100%" stop-color="#0F766E" />
+    </linearGradient>
+    <linearGradient id="blue_32" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <filter id="sh_32" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1E293B" flood-opacity="0.18" />
+    </filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg_32)" />
+  <g stroke="#1E293B" stroke-opacity="0.045" stroke-width="1">
+    <path d="M96 0v540M192 0v540M288 0v540M384 0v540M480 0v540M576 0v540M672 0v540M768 0v540M864 0v540" />
+    <path d="M0 90h960M0 180h960M0 270h960M0 360h960M0 450h960" />
+  </g>
+  
+    <g filter="url(#sh_32)">
+      <rect x="130" y="422" width="700" height="24" rx="8" fill="#1F232B" />
+      <!-- Left: Tall tower without brim tipping over -->
+      <g transform="rotate(14 270 422)">
+        <rect x="242" y="138" width="56" height="284" rx="10" fill="#94A3B8" />
+      </g>
+      <circle cx="270" cy="96" r="28" fill="#FEE2E2" stroke="#DC2626" stroke-width="5" />
+      <path d="M258 84 l24 24m0-24 l-24 24" stroke="#DC2626" stroke-width="5" stroke-linecap="round" />
+
+      <!-- Right: Tall tower with wide bright orange BRIM flat collar holding firmly -->
+      <ellipse cx="670" cy="418" rx="154" ry="20" fill="#FDBA74" stroke="#EA580C" stroke-width="5" />
+      <ellipse cx="670" cy="418" rx="114" ry="14" fill="none" stroke="#EA580C" stroke-width="3" stroke-dasharray="8 6" />
+      <rect x="642" y="134" width="56" height="284" rx="10" fill="url(#org_32)" />
+      <circle cx="670" cy="84" r="28" fill="#ECFDF5" stroke="#0F766E" stroke-width="5" />
+      <path d="M658 84 l9 9 16-18" stroke="#0F766E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  
+</svg>

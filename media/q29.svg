@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg_29" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF9F4" />
+      <stop offset="100%" stop-color="#EDE9DE" />
+    </linearGradient>
+    <linearGradient id="org_29" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+    <linearGradient id="teal_29" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2DD4BF" />
+      <stop offset="100%" stop-color="#0F766E" />
+    </linearGradient>
+    <linearGradient id="blue_29" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <filter id="sh_29" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1E293B" flood-opacity="0.18" />
+    </filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg_29)" />
+  <g stroke="#1E293B" stroke-opacity="0.045" stroke-width="1">
+    <path d="M96 0v540M192 0v540M288 0v540M384 0v540M480 0v540M576 0v540M672 0v540M768 0v540M864 0v540" />
+    <path d="M0 90h960M0 180h960M0 270h960M0 360h960M0 450h960" />
+  </g>
+  
+    <line x1="480" y1="60" x2="480" y2="480" stroke="#C8C2B4" stroke-width="2" stroke-dasharray="10 10" />
+    <!-- Left: Shaking tilted table & rippled wall -->
+    <g filter="url(#sh_29)" transform="rotate(-4 240 340)">
+      <rect x="76" y="346" width="328" height="24" rx="8" fill="#B45309" />
+      <rect x="108" y="370" width="22" height="108" rx="6" fill="#92400E" />
+      <rect x="350" y="370" width="22" height="108" rx="6" fill="#92400E" />
+      <!-- Wavy distorted orange print -->
+      <path d="M164 346 Q146 300 174 260 T164 174 H316 Q334 220 306 260 T316 346 Z" fill="#F97316" />
+      <!-- Shake lines -->
+      <path d="M116 206 q-12 22 0 44M364 206 q12 22 0 44" stroke="#DC2626" stroke-width="6" stroke-linecap="round" />
+    </g>
+    <!-- Right: Sturdy flat desk & ultra-crisp straight print -->
+    <g filter="url(#sh_29)">
+      <rect x="556" y="346" width="328" height="26" rx="8" fill="#334155" />
+      <rect x="588" y="372" width="32" height="108" rx="6" fill="#1E293B" />
+      <rect x="820" y="372" width="32" height="108" rx="6" fill="#1E293B" />
+      <rect x="644" y="174" width="152" height="172" rx="10" fill="url(#teal_29)" />
+      <circle cx="720" cy="112" r="30" fill="#ECFDF5" stroke="#0F766E" stroke-width="5" />
+      <path d="M706 112 l10 10 18-20" stroke="#0F766E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  
+</svg>

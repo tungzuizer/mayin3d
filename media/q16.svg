@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg_16" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF9F4" />
+      <stop offset="100%" stop-color="#EDE9DE" />
+    </linearGradient>
+    <linearGradient id="org_16" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+    <linearGradient id="teal_16" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2DD4BF" />
+      <stop offset="100%" stop-color="#0F766E" />
+    </linearGradient>
+    <linearGradient id="blue_16" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <filter id="sh_16" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1E293B" flood-opacity="0.18" />
+    </filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg_16)" />
+  <g stroke="#1E293B" stroke-opacity="0.045" stroke-width="1">
+    <path d="M96 0v540M192 0v540M288 0v540M384 0v540M480 0v540M576 0v540M672 0v540M768 0v540M864 0v540" />
+    <path d="M0 90h960M0 180h960M0 270h960M0 360h960M0 450h960" />
+  </g>
+  
+    <g filter="url(#sh_16)">
+      <!-- Left dim file: Music note -->
+      <rect x="86" y="136" width="164" height="214" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3" />
+      <circle cx="152" cy="272" r="22" fill="#94A3B8" />
+      <path d="M170 272V194l44-12v62" stroke="#94A3B8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="196" cy="252" r="20" fill="#94A3B8" />
+
+      <!-- Center highlighted glowing 3D wireframe mesh file -->
+      <rect x="310" y="96" width="214" height="278" rx="22" fill="#FFFFFF" stroke="#EA580C" stroke-width="6" />
+      <polygon points="417,148 486,188 486,268 417,308 348,268 348,188" fill="#FFF7ED" stroke="#EA580C" stroke-width="5" />
+      <path d="M417 148v160M348 188l69 40 69-40M348 268l69-40 69 40" stroke="#F97316" stroke-width="3.5" />
+      <circle cx="417" cy="228" r="10" fill="#EA580C" />
+
+      <!-- Flow arrow to compact 3D printer on right -->
+      <path d="M556 235h74" stroke="#EA580C" stroke-width="10" stroke-linecap="round" />
+      <polygon points="646,235 616,214 616,256" fill="#EA580C" />
+
+      <!-- Mini printer on right -->
+      <rect x="676" y="128" width="204" height="240" rx="20" fill="#1F232B" />
+      <rect x="700" y="154" width="156" height="162" rx="12" fill="#F8FAFC" />
+      <rect x="706" y="294" width="144" height="14" rx="4" fill="#334155" />
+      <polygon points="778,220 818,242 818,284 778,294 738,284 738,242" fill="url(#org_16)" />
+      <rect x="700" y="196" width="156" height="8" fill="#64748B" />
+      <rect x="760" y="184" width="36" height="26" rx="5" fill="#1F232B" />
+      <polygon points="770,210 786,210 780,222 776,222" fill="#D97706" />
+    </g>
+    <circle cx="417" cy="430" r="18" fill="#10B981" />
+    <path d="M408 430l6 6 12-13" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  
+</svg>

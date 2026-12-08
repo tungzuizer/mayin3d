@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg_22" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF9F4" />
+      <stop offset="100%" stop-color="#EDE9DE" />
+    </linearGradient>
+    <linearGradient id="org_22" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+    <linearGradient id="teal_22" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2DD4BF" />
+      <stop offset="100%" stop-color="#0F766E" />
+    </linearGradient>
+    <linearGradient id="blue_22" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <filter id="sh_22" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1E293B" flood-opacity="0.18" />
+    </filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg_22)" />
+  <g stroke="#1E293B" stroke-opacity="0.045" stroke-width="1">
+    <path d="M96 0v540M192 0v540M288 0v540M384 0v540M480 0v540M576 0v540M672 0v540M768 0v540M864 0v540" />
+    <path d="M0 90h960M0 180h960M0 270h960M0 360h960M0 450h960" />
+  </g>
+  
+    <g filter="url(#sh_22)">
+      <!-- Airtight translucent dry storage box -->
+      <rect x="210" y="96" width="540" height="354" rx="34" fill="#FFFFFF" fill-opacity="0.85" stroke="#0F766E" stroke-width="8" />
+      <rect x="210" y="96" width="540" height="46" rx="20" fill="#0F766E" />
+      <!-- Spool safe inside -->
+      <circle cx="430" cy="286" r="112" fill="#1F232B" />
+      <circle cx="430" cy="286" r="88" stroke="#EA580C" stroke-width="26" fill="none" />
+      <circle cx="430" cy="286" r="36" fill="#FAF9F4" />
+      <!-- Silica desiccant pouches inside -->
+      <rect x="582" y="256" width="122" height="148" rx="16" fill="#FEF3C7" stroke="#D97706" stroke-width="4" />
+      <g fill="#D97706" opacity="0.65">
+        <circle cx="614" cy="294" r="9" /><circle cx="644" cy="294" r="9" /><circle cx="674" cy="294" r="9" />
+        <circle cx="614" cy="328" r="9" /><circle cx="644" cy="328" r="9" /><circle cx="674" cy="328" r="9" />
+        <circle cx="614" cy="362" r="9" /><circle cx="644" cy="362" r="9" /><circle cx="674" cy="362" r="9" />
+      </g>
+      <!-- Raindrops bouncing off outside left & right -->
+      <g fill="#38BDF8">
+        <path d="M112 160 C112 160 88 194 88 210 a24 24 0 0 0 48 0 c0-16-24-50-24-50Z" />
+        <path d="M142 300 C142 300 124 326 124 338 a18 18 0 0 0 36 0 c0-12-18-38-18-38Z" />
+        <path d="M846 184 C846 184 822 218 822 234 a24 24 0 0 0 48 0 c0-16-24-50-24-50Z" />
+        <path d="M816 324 C816 324 798 350 798 362 a18 18 0 0 0 36 0 c0-12-18-38-18-38Z" />
+      </g>
+    </g>
+  
+</svg>

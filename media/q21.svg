@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg_21" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF9F4" />
+      <stop offset="100%" stop-color="#EDE9DE" />
+    </linearGradient>
+    <linearGradient id="org_21" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+    <linearGradient id="teal_21" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2DD4BF" />
+      <stop offset="100%" stop-color="#0F766E" />
+    </linearGradient>
+    <linearGradient id="blue_21" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <filter id="sh_21" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1E293B" flood-opacity="0.18" />
+    </filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg_21)" />
+  <g stroke="#1E293B" stroke-opacity="0.045" stroke-width="1">
+    <path d="M96 0v540M192 0v540M288 0v540M384 0v540M480 0v540M576 0v540M672 0v540M768 0v540M864 0v540" />
+    <path d="M0 90h960M0 180h960M0 270h960M0 360h960M0 450h960" />
+  </g>
+  
+    <g filter="url(#sh_21)">
+      <!-- 4 colorful spools lined up at top left -->
+      <rect x="64" y="88" width="384" height="164" rx="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="4" />
+      <g>
+        <rect x="92" y="114" width="68" height="112" rx="14" fill="#FACC15" stroke="#CA8A04" stroke-width="3" />
+        <rect x="178" y="114" width="68" height="112" rx="14" fill="#EA580C" stroke="#C2410C" stroke-width="3" />
+        <rect x="264" y="114" width="68" height="112" rx="14" fill="#1F232B" stroke="#0F172A" stroke-width="3" />
+        <rect x="350" y="114" width="68" height="112" rx="14" fill="#06B6D4" stroke="#0E7490" stroke-width="3" />
+      </g>
+      <!-- 4 curved PTFE filament tubes merging into print head -->
+      <path d="M126 226 C126 320, 480 180, 670 212" stroke="#FACC15" stroke-width="8" fill="none" />
+      <path d="M212 226 C212 310, 490 194, 670 218" stroke="#EA580C" stroke-width="8" fill="none" />
+      <path d="M298 226 C298 296, 500 208, 670 224" stroke="#1F232B" stroke-width="8" fill="none" />
+      <path d="M384 226 C384 282, 510 222, 670 230" stroke="#06B6D4" stroke-width="8" fill="none" />
+
+      <!-- Print head + multi-color cute duck on bed -->
+      <rect x="576" y="420" width="310" height="22" rx="8" fill="#1F232B" />
+      <rect x="652" y="196" width="68" height="58" rx="12" fill="#1F232B" />
+      <polygon points="674,254 698,254 690,274 682,274" fill="#D97706" />
+      <!-- Cute multicolor duck body -->
+      <ellipse cx="732" cy="382" rx="82" ry="44" fill="#FACC15" />
+      <circle cx="786" cy="316" r="44" fill="#FACC15" />
+      <ellipse cx="838" cy="322" rx="24" ry="11" fill="#EA580C" />
+      <circle cx="802" cy="306" r="8" fill="#1F232B" />
+      <ellipse cx="722" cy="382" rx="42" ry="20" fill="#06B6D4" opacity="0.85" />
+    </g>
+  
+</svg>

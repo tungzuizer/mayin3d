@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg_36" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF9F4" />
+      <stop offset="100%" stop-color="#EDE9DE" />
+    </linearGradient>
+    <linearGradient id="org_36" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+    <linearGradient id="teal_36" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2DD4BF" />
+      <stop offset="100%" stop-color="#0F766E" />
+    </linearGradient>
+    <linearGradient id="blue_36" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <filter id="sh_36" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1E293B" flood-opacity="0.18" />
+    </filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg_36)" />
+  <g stroke="#1E293B" stroke-opacity="0.045" stroke-width="1">
+    <path d="M96 0v540M192 0v540M288 0v540M384 0v540M480 0v540M576 0v540M672 0v540M768 0v540M864 0v540" />
+    <path d="M0 90h960M0 180h960M0 270h960M0 360h960M0 450h960" />
+  </g>
+  
+    <g filter="url(#sh_36)">
+      <!-- Sun top left -->
+      <circle cx="164" cy="126" r="52" fill="#FACC15" />
+      <g stroke="#F59E0B" stroke-width="8" stroke-linecap="round">
+        <line x1="164" y1="42" x2="164" y2="62" />
+        <line x1="164" y1="190" x2="164" y2="210" />
+        <line x1="80" y1="126" x2="100" y2="126" />
+        <line x1="228" y1="126" x2="248" y2="126" />
+      </g>
+      <!-- Rain cloud top right -->
+      <path d="M710 156 H834 A36 36 0 0 0 826 86 A46 46 0 0 0 740 78 A34 34 0 0 0 710 156 Z" fill="#94A3B8" />
+      <g fill="#38BDF8">
+        <circle cx="732" cy="196" r="8" /><circle cx="772" cy="212" r="8" /><circle cx="812" cy="192" r="8" />
+      </g>
+      <!-- Glossy durable teal 3D-printed plant pot + green plant -->
+      <path d="M368 278 H592 L560 444 H400 Z" fill="url(#teal_36)" />
+      <rect x="352" y="252" width="256" height="32" rx="12" fill="#0F766E" />
+      <!-- Green leaves sprouting happily -->
+      <path d="M480 252 C474 188 416 140 364 164 C394 218 446 244 480 252 Z" fill="#22C55E" />
+      <path d="M480 252 C486 176 548 128 604 156 C572 214 516 242 480 252 Z" fill="#16A34A" />
+      <path d="M480 252 C464 172 480 112 508 98 C522 154 504 214 480 252 Z" fill="#4ADE80" />
+      <!-- Clear water bottle silhouette on side as material clue -->
+      <rect x="692" y="314" width="66" height="128" rx="18" fill="#E0F2FE" stroke="#0284C7" stroke-width="4" />
+      <rect x="708" y="290" width="34" height="24" rx="6" fill="#0284C7" />
+    </g>
+  
+</svg>

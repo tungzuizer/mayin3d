@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg_18" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF9F4" />
+      <stop offset="100%" stop-color="#EDE9DE" />
+    </linearGradient>
+    <linearGradient id="org_18" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+    <linearGradient id="teal_18" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2DD4BF" />
+      <stop offset="100%" stop-color="#0F766E" />
+    </linearGradient>
+    <linearGradient id="blue_18" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <filter id="sh_18" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1E293B" flood-opacity="0.18" />
+    </filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg_18)" />
+  <g stroke="#1E293B" stroke-opacity="0.045" stroke-width="1">
+    <path d="M96 0v540M192 0v540M288 0v540M384 0v540M480 0v540M576 0v540M672 0v540M768 0v540M864 0v540" />
+    <path d="M0 90h960M0 180h960M0 270h960M0 360h960M0 450h960" />
+  </g>
+  
+    <line x1="480" y1="60" x2="480" y2="480" stroke="#C8C2B4" stroke-width="2" stroke-dasharray="10 10" />
+    <!-- Left: Cold icy bed -> warped corners -->
+    <g filter="url(#sh_18)">
+      <rect x="70" y="366" width="340" height="28" rx="8" fill="#64748B" />
+      <rect x="96" y="394" width="288" height="14" rx="5" fill="#93C5FD" />
+      <!-- Curled up warped orange box -->
+      <path d="M120 330 Q240 374 360 330 L348 238 Q240 264 132 238 Z" fill="url(#org_18)" />
+      <!-- Red warning X circle -->
+      <circle cx="240" cy="136" r="34" fill="#FEE2E2" stroke="#DC2626" stroke-width="5" />
+      <path d="M226 122l28 28m0-28l-28 28" stroke="#DC2626" stroke-width="6" stroke-linecap="round" />
+    </g>
+    <!-- Right: Warm glowing heated bed -> perfectly flat stuck print -->
+    <g filter="url(#sh_18)">
+      <rect x="550" y="366" width="340" height="28" rx="8" fill="#1F232B" />
+      <rect x="576" y="394" width="288" height="14" rx="5" fill="#F97316" />
+      <!-- Soft warm glow waves under bed -->
+      <g stroke="#FB923C" stroke-width="5" stroke-linecap="round" opacity="0.8">
+        <path d="M620 446 q10-16 0-30" />
+        <path d="M680 446 q10-16 0-30" />
+        <path d="M740 446 q10-16 0-30" />
+        <path d="M800 446 q10-16 0-30" />
+      </g>
+      <!-- Perfectly flat stuck box -->
+      <rect x="606" y="262" width="228" height="104" rx="10" fill="url(#teal_18)" />
+      <circle cx="720" cy="136" r="34" fill="#ECFDF5" stroke="#0F766E" stroke-width="5" />
+      <path d="M705 136l11 11 20-22" stroke="#0F766E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  
+</svg>

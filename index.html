@@ -41,17 +41,20 @@
         </div>
         <div class="brand-text">
           <h1>Trải Nghiệm Máy In 3D</h1>
-          <span class="brand-tag">TRẠM HỎI ĐÁP · HỌC SINH CẤP 2</span>
+          <span class="brand-tag" id="brandPoolTag">KHO 40 CÂU NGẪU NHIÊN · CẤP 2</span>
         </div>
       </div>
 
       <nav class="topbar-actions" aria-label="Điều khiển trò chơi">
-        <div class="mode-switch" role="group" aria-label="Chọn số lượng câu hỏi">
-          <button type="button" class="mode-btn is-active" data-mode="full" id="modeFullBtn">
+        <div class="mode-switch" role="group" aria-label="Chọn số lượng câu hỏi ngẫu nhiên">
+          <button type="button" class="mode-btn is-active" data-mode="10" id="mode10Btn">
+            10 câu
+          </button>
+          <button type="button" class="mode-btn" data-mode="15" id="mode15Btn">
             15 câu
           </button>
-          <button type="button" class="mode-btn" data-mode="quick" id="modeQuickBtn">
-            8 câu nhanh
+          <button type="button" class="mode-btn" data-mode="all" id="modeAllBtn">
+            40 câu
           </button>
         </div>
 
@@ -89,12 +92,12 @@
           </svg>
         </button>
 
-        <button type="button" class="icon-btn" id="restartTopBtn" title="Bắt đầu lượt mới">
+        <button type="button" class="icon-btn" id="restartTopBtn" title="Bốc bộ câu hỏi ngẫu nhiên mới">
           <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
             <path d="M15.8 10a5.8 5.8 0 1 1-1.7-4.1L16 7.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
             <path d="M16 4v3.8h-3.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
-          <span>Chơi lại</span>
+          <span>Đổi câu mới</span>
         </button>
       </nav>
     </header>
@@ -320,9 +323,11 @@
           </div>
         </form>
 
+        <div class="pool-status-banner" id="poolStatusBanner"></div>
+
         <div class="result-actions">
           <button type="button" class="primary-btn" id="playAgainShuffleBtn">
-            Chơi lượt mới (Xáo câu hỏi)
+            Chơi lượt mới (Đổi câu ngẫu nhiên)
           </button>
           <button type="button" class="secondary-btn" id="toggleReviewBtn">
             Xem lại chi tiết đáp án
@@ -376,16 +381,24 @@
     <div class="modal-card modal-wide">
       <div class="modal-header">
         <div>
-          <h3 id="bankTitle">Bộ 15 Câu Hỏi &amp; Ví Dụ Máy In 3D (Cấp 2)</h3>
+          <h3 id="bankTitle">Kho 40 Câu Hỏi &amp; Ví Dụ Máy In 3D (Cấp 2)</h3>
           <p class="modal-desc">Câu hỏi đơn giản kèm hình ảnh, video mô phỏng &amp; ví dụ gần gũi cho học sinh THCS. Sửa trong <code>questions.js</code> hoặc bấm in phiếu.</p>
         </div>
         <button type="button" class="close-btn" data-close-modal="bankModal" aria-label="Đóng">✕</button>
       </div>
       <div class="bank-toolbar">
-        <label class="toggle-check">
-          <input type="checkbox" id="showBankAnswersToggle" checked />
-          <span>Hiển thị đáp án đúng &amp; ví dụ</span>
-        </label>
+        <div class="bank-toolbar-left">
+          <label class="toggle-check">
+            <input type="checkbox" id="showBankAnswersToggle" checked />
+            <span>Hiện đáp án &amp; ví dụ</span>
+          </label>
+          <div class="bank-filter-group" id="bankFilterGroup" role="group" aria-label="Lọc độ khó">
+            <button type="button" class="bank-filter-btn is-active" data-filter="all">Tất cả</button>
+            <button type="button" class="bank-filter-btn" data-filter="Dễ">Dễ</button>
+            <button type="button" class="bank-filter-btn" data-filter="Vừa sức">Vừa sức</button>
+            <button type="button" class="bank-filter-btn" data-filter="Thử thách">Thử thách</button>
+          </div>
+        </div>
         <button type="button" class="secondary-btn small-btn" id="printBankBtn">In bộ câu hỏi</button>
       </div>
       <div class="modal-body" id="bankContent"></div>

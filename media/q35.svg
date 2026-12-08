@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg_35" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF9F4" />
+      <stop offset="100%" stop-color="#EDE9DE" />
+    </linearGradient>
+    <linearGradient id="org_35" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+    <linearGradient id="teal_35" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2DD4BF" />
+      <stop offset="100%" stop-color="#0F766E" />
+    </linearGradient>
+    <linearGradient id="blue_35" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <filter id="sh_35" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1E293B" flood-opacity="0.18" />
+    </filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg_35)" />
+  <g stroke="#1E293B" stroke-opacity="0.045" stroke-width="1">
+    <path d="M96 0v540M192 0v540M288 0v540M384 0v540M480 0v540M576 0v540M672 0v540M768 0v540M864 0v540" />
+    <path d="M0 90h960M0 180h960M0 270h960M0 360h960M0 450h960" />
+  </g>
+  
+    <g filter="url(#sh_35)">
+      <rect x="56" y="418" width="848" height="28" rx="10" fill="#DED9CC" />
+      <!-- 1. Phone Stand holding phone -->
+      <path d="M126 418 L156 268 L226 268 L286 418 Z" fill="url(#org_35)" />
+      <rect x="150" y="156" width="114" height="196" rx="18" fill="#1F232B" transform="rotate(-14 207 254)" />
+      <rect x="162" y="172" width="90" height="162" rx="10" fill="#38BDF8" transform="rotate(-14 207 254)" />
+
+      <!-- 2. Hexagonal Pencil Cup with pencils -->
+      <rect x="444" y="128" width="20" height="146" rx="4" fill="#FACC15" transform="rotate(-10 454 200)" />
+      <rect x="486" y="116" width="20" height="158" rx="4" fill="#3B82F6" transform="rotate(8 496 196)" />
+      <rect x="412" y="232" width="144" height="186" rx="18" fill="url(#teal_35)" />
+      <g stroke="#CCFBF1" stroke-width="3" opacity="0.55">
+        <polygon points="484,264 514,282 514,318 484,336 454,318 454,282" fill="none" />
+      </g>
+
+      <!-- 3. Headphone stand with colorful headphones -->
+      <rect x="686" y="394" width="154" height="24" rx="10" fill="#EA580C" />
+      <rect x="750" y="174" width="26" height="224" rx="10" fill="#F97316" />
+      <path d="M686 244 A76 76 0 0 1 840 244" stroke="#1F232B" stroke-width="18" fill="none" stroke-linecap="round" />
+      <rect x="668" y="236" width="36" height="72" rx="16" fill="#2563EB" />
+      <rect x="822" y="236" width="36" height="72" rx="16" fill="#2563EB" />
+    </g>
+  
+</svg>

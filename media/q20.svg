@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg_20" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF9F4" />
+      <stop offset="100%" stop-color="#EDE9DE" />
+    </linearGradient>
+    <linearGradient id="org_20" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+    <linearGradient id="teal_20" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2DD4BF" />
+      <stop offset="100%" stop-color="#0F766E" />
+    </linearGradient>
+    <linearGradient id="blue_20" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <filter id="sh_20" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1E293B" flood-opacity="0.18" />
+    </filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg_20)" />
+  <g stroke="#1E293B" stroke-opacity="0.045" stroke-width="1">
+    <path d="M96 0v540M192 0v540M288 0v540M384 0v540M480 0v540M576 0v540M672 0v540M768 0v540M864 0v540" />
+    <path d="M0 90h960M0 180h960M0 270h960M0 360h960M0 450h960" />
+  </g>
+  
+    <g filter="url(#sh_20)">
+      <!-- Isometric build plate -->
+      <polygon points="480,260 760,360 480,460 200,360" fill="#1F232B" stroke="#475569" stroke-width="3" />
+      <!-- Left-right axis (coral) -->
+      <line x1="250" y1="360" x2="710" y2="360" stroke="#F87171" stroke-width="8" stroke-linecap="round" />
+      <polygon points="732,360 700,344 700,376" fill="#F87171" />
+      <polygon points="228,360 260,344 260,376" fill="#F87171" />
+      <!-- Front-back axis (emerald) -->
+      <line x1="350" y1="304" x2="610" y2="416" stroke="#34D399" stroke-width="8" stroke-linecap="round" />
+      <polygon points="628,424 606,396 592,424" fill="#34D399" />
+      <polygon points="332,296 354,324 368,296" fill="#34D399" />
+
+      <!-- Highlighted tall VERTICAL Z axis with glowing up/down arrows & mini cube climbing -->
+      <line x1="480" y1="356" x2="480" y2="86" stroke="#2563EB" stroke-width="14" stroke-linecap="round" />
+      <polygon points="480,54 452,102 508,102" fill="#2563EB" />
+      <polygon points="480,382 456,342 504,342" fill="#2563EB" />
+
+      <!-- Stacked translucent floors showing vertical climb -->
+      <rect x="404" y="274" width="152" height="22" rx="8" fill="#EA580C" opacity="0.95" />
+      <rect x="404" y="232" width="152" height="22" rx="8" fill="#F97316" opacity="0.82" />
+      <rect x="404" y="190" width="152" height="22" rx="8" fill="#FB923C" opacity="0.65" />
+      <rect x="404" y="148" width="152" height="22" rx="8" fill="#FDBA74" opacity="0.48" />
+    </g>
+  
+</svg>
