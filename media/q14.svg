@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg14" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7F5EF" />
+      <stop offset="100%" stop-color="#E7E2D5" />
+    </linearGradient>
+    <linearGradient id="plate14" x1="160" y1="360" x2="800" y2="490" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2B303B" />
+      <stop offset="100%" stop-color="#171A21" />
+    </linearGradient>
+    <linearGradient id="hull14" x1="280" y1="260" x2="680" y2="395" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FB923C" />
+      <stop offset="55%" stop-color="#EA580C" />
+      <stop offset="100%" stop-color="#C2410C" />
+    </linearGradient>
+    <linearGradient id="cabin14" x1="360" y1="150" x2="540" y2="290" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDBA74" />
+      <stop offset="45%" stop-color="#F97316" />
+      <stop offset="100%" stop-color="#DC4A0A" />
+    </linearGradient>
+    <filter id="boatShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="14" flood-color="#0F172A" flood-opacity="0.34" />
+    </filter>
+  </defs>
+
+  <rect width="960" height="540" fill="url(#bg14)" />
+  <!-- Subtle maker bokeh circles -->
+  <circle cx="150" cy="110" r="95" fill="#FDBA74" opacity="0.18" />
+  <circle cx="820" cy="120" r="115" fill="#5EEAD4" opacity="0.16" />
+
+  <!-- Textured PEI Build Plate in perspective -->
+  <polygon points="150,368 810,368 890,486 70,486" fill="url(#plate14)" stroke="#475569" stroke-width="3" />
+  <!-- PEI Grid Lines -->
+  <g stroke="#EA580C" stroke-opacity="0.28" stroke-width="1.5">
+    <line x1="210" y1="368" x2="155" y2="486" />
+    <line x1="318" y1="368" x2="290" y2="486" />
+    <line x1="426" y1="368" x2="420" y2="486" />
+    <line x1="534" y1="368" x2="545" y2="486" />
+    <line x1="642" y1="368" x2="675" y2="486" />
+    <line x1="750" y1="368" x2="805" y2="486" />
+    <line x1="126" y1="406" x2="834" y2="406" />
+    <line x1="100" y1="446" x2="860" y2="446" />
+  </g>
+
+  <!-- Classic Miniature Calibration Tugboat (3DBenchy style, zero text) -->
+  <g filter="url(#boatShadow)">
+    <!-- Smokestack / Chimney -->
+    <rect x="492" y="96" width="46" height="82" rx="9" fill="#EA580C" />
+    <rect x="486" y="88" width="58" height="18" rx="6" fill="#C2410C" />
+    <ellipse cx="515" cy="94" rx="18" ry="5" fill="#7C2D12" />
+
+    <!-- Cabin + Slanted Roof -->
+    <path d="M358 176 L568 168 L560 302 L366 302 Z" fill="url(#cabin14)" />
+    <!-- Overhanging Roof -->
+    <path d="M336 164 Q464 144 590 158 L586 182 Q464 170 340 184 Z" fill="#C2410C" />
+
+    <!-- Open Cabin Doorway & Front Window -->
+    <path d="M398 202 Q434 190 468 202 L468 294 L398 294 Z" fill="#F1EFE9" />
+    <rect x="494" y="200" width="46" height="62" rx="10" fill="#F1EFE9" />
+    <!-- Steering wheel silhouette inside cabin -->
+    <circle cx="442" cy="264" r="14" stroke="#9A3412" stroke-width="4" fill="none" />
+
+    <!-- Curved Tugboat Hull -->
+    <path d="M254 294 Q465 316 706 276 C688 342 652 388 614 406 L316 406 C280 384 260 344 254 294 Z" fill="url(#hull14)" />
+    <!-- Upper gunwale trim -->
+    <path d="M252 288 Q465 310 710 268 L706 286 Q465 326 256 304 Z" fill="#FB923C" />
+
+    <!-- Round Hawsehole / Porthole near bow -->
+    <circle cx="628" cy="322" r="16" fill="#7C2D12" />
+    <circle cx="628" cy="322" r="10" fill="#F1EFE9" />
+
+    <!-- Subtle 3D-printed horizontal layer texture lines on hull -->
+    <g stroke="#FED7AA" stroke-opacity="0.32" stroke-width="1.4">
+      <path d="M266 322 Q465 340 688 308" />
+      <path d="M276 344 Q465 360 668 334" />
+      <path d="M290 366 Q465 378 648 358" />
+      <path d="M304 388 Q465 396 628 382" />
+    </g>
+  </g>
+
+  <!-- Friendly Inspection Magnifying Glass Highlighting Precision Details -->
+  <g transform="translate(658, 174)">
+    <circle cx="0" cy="0" r="56" fill="#FFFFFF" fill-opacity="0.32" stroke="#0F766E" stroke-width="8" />
+    <path d="M-24-22 A32 32 0 0 1 18-24" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.8" />
+    <line x1="40" y1="40" x2="78" y2="78" stroke="#0F766E" stroke-width="14" stroke-linecap="round" />
+  </g>
+</svg>
