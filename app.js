@@ -5,6 +5,19 @@
   const MAX_STREAK_BONUS = 100;
   const LEADERBOARD_KEY = "mayin3d_quiz_leaderboard_v1";
   const SEEN_IDS_KEY = "mayin3d_seen_qids_v1";
+  const RAINBOW_FILAMENTS = ["#FF5E1F", "#F59E0B", "#10B981", "#0EA5E9", "#8B5CF6", "#EC4899"];
+  const RIGHT_CHEERS = [
+    "🎉 Đỉnh quá bạn ơi!",
+    "🌟 Chuẩn không cần chỉnh!",
+    "🚀 Quá xịn luôn!",
+    "✨ Siêu đỉnh!",
+    "👏 Tuyệt vời ông mặt trời!"
+  ];
+  const WRONG_CHEERS = [
+    "😅 Suýt đúng rồi! Đáp án chuẩn là",
+    "💡 Bỏ túi thêm bí kíp mới nhé! Đáp án là",
+    "🌈 Không sao đâu, thử câu sau nào! Đáp án là"
+  ];
 
   const ALL_QUESTIONS = Array.isArray(window.QUIZ_QUESTIONS) ? window.QUIZ_QUESTIONS : [];
 
@@ -46,6 +59,7 @@
 
   // DOM Elements
   const els = {
+    confettiCanvas: document.getElementById("confettiCanvas"),
     brandPoolTag: document.getElementById("brandPoolTag"),
     mode10Btn: document.getElementById("mode10Btn"),
     mode15Btn: document.getElementById("mode15Btn"),
@@ -384,7 +398,78 @@
     activateHintTab(state.activeHintTab);
   }
 
-  // SVG 3D Printer Mini Layer Renderer (tự co giãn chuẩn cho cả 10, 15 và 40 câu)
+  // Lightweight Confetti Celebration Engine (60fps, iPad-friendly)
+  const confettiParticles = [];
+  let confettiRaf = null;
+
+  function launchConfetti(count = 26) {
+    if (!els.confettiCanvas || typeof els.confettiCanvas.getContext !== "function" || typeof requestAnimationFrame !== "function") {
+      return;
+    }
+    const ctx = els.confettiCanvas.getContext("2d");
+    if (!ctx) return;
+    const w = window.innerWidth || 1024;
+    const h = window.innerHeight || 768;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    els.confettiCanvas.width = w * dpr;
+    els.confettiCanvas.height = h * dpr;
+
+    for (let i = 0; i < count; i++) {
+      confettiParticles.push({
+        x: w * (0.2 + Math.random() * 0.6),
+        y: h * (0.12 + Math.random() * 0.16),
+        vx: (Math.random() - 0.5) * 11,
+        vy: -4 - Math.random() * 7,
+        size: 6 + Math.random() * 6,
+        color: RAINBOW_FILAMENTS[i % RAINBOW_FILAMENTS.length],
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.28,
+        life: 1
+      });
+    }
+
+    if (confettiRaf) return;
+    const step = () => {
+      const cw = window.innerWidth || 1024;
+      const ch = window.innerHeight || 768;
+      const cdpr = Math.min(window.devicePixelRatio || 1, 2);
+      ctx.save();
+      ctx.setTransform(cdpr, 0, 0, cdpr, 0, 0);
+      ctx.clearRect(0, 0, cw, ch);
+
+      for (let i = confettiParticles.length - 1; i >= 0; i--) {
+        const pt = confettiParticles[i];
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.vy += 0.32;
+        pt.vx *= 0.99;
+        pt.rot += pt.vrot;
+        pt.life -= 0.015;
+
+        if (pt.life <= 0 || pt.y > ch + 30) {
+          confettiParticles.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, pt.life);
+        ctx.translate(pt.x, pt.y);
+        ctx.rotate(pt.rot);
+        ctx.fillStyle = pt.color;
+        ctx.fillRect(-pt.size / 2, -pt.size / 3, pt.size, pt.size * 0.66);
+        ctx.restore();
+      }
+      ctx.restore();
+
+      if (confettiParticles.length > 0) {
+        confettiRaf = requestAnimationFrame(step);
+      } else {
+        confettiRaf = null;
+      }
+    };
+    confettiRaf = requestAnimationFrame(step);
+  }
+
+  // SVG 3D Printer Mini Layer Renderer (Tháp nhựa cầu vồng tự co giãn cho 10, 15 và 40 câu)
   function renderMiniPrinter() {
     const total = state.questions.length || 1;
     const completed = state.history.length;
@@ -400,7 +485,9 @@
       const x = Math.round(74 - width / 2);
       const y = (baseY - (i + 1) * layerHeight).toFixed(2);
       const h = Math.max(layerHeight - 0.2, 0.55).toFixed(2);
-      const fill = rec.isCorrect ? (i % 2 === 0 ? "#EA580C" : "#F97316") : "#C5C8D0";
+      const fill = rec.isCorrect
+        ? RAINBOW_FILAMENTS[i % RAINBOW_FILAMENTS.length]
+        : "#CBD5E1";
       layersMarkup += `<rect x="${x}" y="${y}" width="${width}" height="${h}" rx="0.6" fill="${fill}" />`;
     }
     els.printerLayersGroup.innerHTML = layersMarkup;
@@ -424,11 +511,11 @@
     const baseY = 128;
 
     let svg = `
-      <rect x="14" y="12" width="8" height="122" rx="3" fill="#D5D2C8" />
-      <rect x="158" y="12" width="8" height="122" rx="3" fill="#D5D2C8" />
-      <rect x="14" y="12" width="152" height="7" rx="3" fill="#C4C0B4" />
-      <rect x="28" y="128" width="124" height="8" rx="2.5" fill="#23262F" />
-      <line x1="36" y1="132" x2="144" y2="132" stroke="#EA580C" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.7" />
+      <rect x="14" y="12" width="8" height="122" rx="3" fill="#CBD5E1" />
+      <rect x="158" y="12" width="8" height="122" rx="3" fill="#CBD5E1" />
+      <rect x="14" y="12" width="152" height="7" rx="3" fill="#94A3B8" />
+      <rect x="28" y="128" width="124" height="8" rx="2.5" fill="#1D2440" />
+      <line x1="36" y1="132" x2="144" y2="132" stroke="#FACC15" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.85" />
     `;
 
     for (let i = 0; i < total; i++) {
@@ -439,15 +526,15 @@
       const y = (baseY - (i + 1) * layerH).toFixed(2);
       const h = Math.max(layerH - 0.4, 1.8).toFixed(2);
       const fill = rec.isCorrect
-        ? (i % 2 === 0 ? "#EA580C" : "#FB923C")
-        : "#CBD0D8";
-      svg += `<rect x="${x}" y="${y}" width="${width}" height="${h}" rx="1.2" fill="${fill}" />`;
+        ? RAINBOW_FILAMENTS[i % RAINBOW_FILAMENTS.length]
+        : "#CBD5E1";
+      svg += `<rect x="${x}" y="${y}" width="${width}" height="${h}" rx="1.5" fill="${fill}" />`;
     }
 
     const accuracy = state.correctCount / total;
-    if (accuracy >= 0.7) {
-      const topY = baseY - total * layerH - 12;
-      svg += `<polygon points="90,${topY - 6} 97,${topY + 3} 90,${topY + 10} 83,${topY + 3}" fill="#0F766E" />`;
+    if (accuracy >= 0.6) {
+      const topY = Math.max(24, baseY - total * layerH - 12);
+      svg += `<polygon points="90,${topY - 9} 93,${topY - 2} 101,${topY - 1} 95,${topY + 4} 97,${topY + 11} 90,${topY + 7} 83,${topY + 11} 85,${topY + 4} 79,${topY - 1} 87,${topY - 2}" fill="#FACC15" stroke="#EA580C" stroke-width="1.4" />`;
     }
 
     els.resultTowerSvg.innerHTML = svg;
@@ -594,15 +681,18 @@
     els.feedbackPanel.classList.remove("hidden", "is-correct", "is-wrong");
     if (isCorrect) {
       els.feedbackPanel.classList.add("is-correct");
+      const cheer = RIGHT_CHEERS[state.currentIndex % RIGHT_CHEERS.length];
       els.feedbackBadge.textContent = streakBonus > 0
-        ? `Chính xác! Chuỗi ${state.streak} câu liên tiếp!`
-        : "Chính xác!";
+        ? `🔥 COMBO ${state.streak} câu liên tiếp! Quá cháy!`
+        : cheer;
       els.feedbackPoints.textContent = streakBonus > 0
-        ? `+${earnedPoints} điểm (+${streakBonus} chuỗi)`
+        ? `+${earnedPoints} điểm (+${streakBonus} combo)`
         : `+${earnedPoints} điểm`;
+      launchConfetti(streakBonus > 0 ? 36 : 22);
     } else {
       els.feedbackPanel.classList.add("is-wrong");
-      els.feedbackBadge.textContent = `Chưa đúng — Đáp án đúng là ${LETTERS[q.correctIndex]}`;
+      const oops = WRONG_CHEERS[state.currentIndex % WRONG_CHEERS.length];
+      els.feedbackBadge.textContent = `${oops} ${LETTERS[q.correctIndex]}`;
       els.feedbackPoints.textContent = "+0 điểm";
     }
     els.feedbackExplanation.textContent = q.explanation;
@@ -697,6 +787,9 @@
     renderReviewList();
     renderResultTowerSvg();
     playFinishSound();
+    if (accuracy >= 0.4) {
+      launchConfetti(75);
+    }
   }
 
   function renderReviewList() {
@@ -772,12 +865,13 @@
     entries.forEach((entry, idx) => {
       const row = document.createElement("div");
       row.className = `lb-row ${idx === 0 ? "is-top-1" : ""}`;
+      const rankDisplay = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : String(idx + 1);
       const modeLabel =
         entry.mode === "all"
           ? `${entry.total} câu toàn kho`
           : `${entry.total} câu ngẫu nhiên`;
       row.innerHTML = `
-        <div class="lb-rank">${idx + 1}</div>
+        <div class="lb-rank">${rankDisplay}</div>
         <div>
           <div class="lb-name">${escapeHtml(entry.name)}</div>
           <div class="lb-sub">${modeLabel} · ${escapeHtml(entry.time)}</div>
