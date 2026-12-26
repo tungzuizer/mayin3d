@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg_54" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FAF9F4" /><stop offset="100%" stop-color="#EDE9DE" /></linearGradient>
+    <linearGradient id="org_54" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FB923C" /><stop offset="100%" stop-color="#EA580C" /></linearGradient>
+    <linearGradient id="teal_54" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2DD4BF" /><stop offset="100%" stop-color="#0F766E" /></linearGradient>
+    <linearGradient id="blue_54" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60A5FA" /><stop offset="100%" stop-color="#2563EB" /></linearGradient>
+    <filter id="sh_54" x="-15%" y="-15%" width="130%" height="135%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1E293B" flood-opacity="0.18" /></filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg_54)" />
+  <g stroke="#1E293B" stroke-opacity="0.045" stroke-width="1">
+    <path d="M96 0v540M192 0v540M288 0v540M384 0v540M480 0v540M576 0v540M672 0v540M768 0v540M864 0v540" />
+    <path d="M0 90h960M0 180h960M0 270h960M0 360h960M0 450h960" />
+  </g>
+  <g filter="url(#sh_54)">
+    <circle cx="190" cy="110" r="38" stroke="#94A3B8" stroke-width="10" fill="none"/><path d="M190 148v30" stroke="#94A3B8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none" /><rect x="80" y="180" width="220" height="150" rx="40" fill="url(#org_54)" /><circle cx="190" cy="204" r="13" fill="#FAF9F4" /><text x="190" y="296" font-family="'Be Vietnam Pro','Segoe UI',Arial,sans-serif" font-size="50" font-weight="800" fill="#FFFFFF" text-anchor="middle">AN</text><circle cx="480" cy="110" r="38" stroke="#94A3B8" stroke-width="10" fill="none"/><path d="M480 148v30" stroke="#94A3B8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none" /><circle cx="480" cy="280" r="112" fill="url(#teal_54)" /><circle cx="480" cy="204" r="13" fill="#FAF9F4" /><text x="480" y="296" font-family="'Be Vietnam Pro','Segoe UI',Arial,sans-serif" font-size="50" font-weight="800" fill="#FFFFFF" text-anchor="middle">BÌNH</text><circle cx="770" cy="110" r="38" stroke="#94A3B8" stroke-width="10" fill="none"/><path d="M770 148v30" stroke="#94A3B8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none" /><polygon points="770,150 902,264 852,400 688,400 638,264" fill="url(#blue_54)" /><circle cx="770" cy="204" r="13" fill="#FAF9F4" /><text x="770" y="322" font-family="'Be Vietnam Pro','Segoe UI',Arial,sans-serif" font-size="50" font-weight="800" fill="#FFFFFF" text-anchor="middle">CHI</text>
+  </g>
+</svg>

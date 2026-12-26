@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg_77" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FAF9F4" /><stop offset="100%" stop-color="#EDE9DE" /></linearGradient>
+    <linearGradient id="org_77" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FB923C" /><stop offset="100%" stop-color="#EA580C" /></linearGradient>
+    <linearGradient id="teal_77" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2DD4BF" /><stop offset="100%" stop-color="#0F766E" /></linearGradient>
+    <linearGradient id="blue_77" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60A5FA" /><stop offset="100%" stop-color="#2563EB" /></linearGradient>
+    <filter id="sh_77" x="-15%" y="-15%" width="130%" height="135%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1E293B" flood-opacity="0.18" /></filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg_77)" />
+  <g stroke="#1E293B" stroke-opacity="0.045" stroke-width="1">
+    <path d="M96 0v540M192 0v540M288 0v540M384 0v540M480 0v540M576 0v540M672 0v540M768 0v540M864 0v540" />
+    <path d="M0 90h960M0 180h960M0 270h960M0 360h960M0 450h960" />
+  </g>
+  <g filter="url(#sh_77)">
+    <rect x="170" y="90" width="24" height="330" rx="8" fill="#94A3B8" /><rect x="766" y="90" width="24" height="330" rx="8" fill="#94A3B8" /><rect x="170" y="150" width="620" height="20" rx="8" fill="#64748B" /><g transform="translate(480,280) scale(1)"><rect x="-38" y="-104" width="76" height="58" rx="12" fill="#1F232B" /><rect x="-22" y="-90" width="44" height="26" rx="6" fill="#EA580C" /><polygon points="-20,-46 20,-46 6,0 -6,0" fill="#D97706" /></g><polygon points="300,330 660,330 760,460 200,460" fill="#1F232B" /><polygon points="430,356 530,356 550,410 410,410" fill="url(#org_77)" /><path d="M560 110L671.3 110.0" stroke="#DC2626" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none" /><polygon points="690,110 662.6,95.0 662.6,125.0" fill="#DC2626" /><path d="M400 110L288.7 110.0" stroke="#DC2626" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none" /><polygon points="270,110 297.4,125.0 297.4,95.0" fill="#DC2626" /><text x="740" y="124" font-family="'Be Vietnam Pro','Segoe UI',Arial,sans-serif" font-size="48" font-weight="800" fill="#DC2626" text-anchor="middle">X</text><path d="M846 390L873.4 462.5" stroke="#2563EB" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none" /><polygon points="880,480 884.3,449.1 856.3,459.7" fill="#2563EB" /><path d="M846 390L819.3 327.2" stroke="#2563EB" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none" /><polygon points="812,310 808.9,341.0 836.5,329.3" fill="#2563EB" /><text x="900" y="400" font-family="'Be Vietnam Pro','Segoe UI',Arial,sans-serif" font-size="64" font-weight="800" fill="#2563EB" text-anchor="middle">?</text>
+  </g>
+</svg>

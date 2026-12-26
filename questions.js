@@ -1,6 +1,10 @@
 /**
- * Kho 40 câu hỏi trắc nghiệm trải nghiệm Máy in 3D dành cho Học sinh Cấp 2 (THCS)
- * Ngôn ngữ đơn giản, kèm ví dụ dễ hiểu, 40 hình ảnh gợi ý (media/q01..q40) và 40 cảnh video mô phỏng 60fps.
+ * Kho 100 câu hỏi trắc nghiệm trải nghiệm Máy in 3D dành cho Học sinh Cấp 2 (THCS)
+ * Ngôn ngữ đơn giản, kèm ví dụ dễ hiểu, 100 hình ảnh gợi ý (media/q01..q100) và video mô phỏng 60fps.
+ *
+ * Trường `difficulty` quyết định câu hỏi thuộc nhiệm vụ nào:
+ * - "Dễ"                     → Nhiệm vụ Dễ  (mỗi lượt 10 câu, kho 40 câu)
+ * - "Vừa sức" / "Thử thách"  → Nhiệm vụ Khó (mỗi lượt 20 câu, kho 60 câu)
  *
  * Mỗi lượt chơi hoặc mỗi lần bấm "Chơi lại" sẽ tự động chọn & xáo ngẫu nhiên,
  * ưu tiên các câu học sinh CHƯA gặp để chơi nhiều lượt liên tiếp không bị lặp!
@@ -932,5 +936,1385 @@ window.QUIZ_QUESTIONS = [
     hintAnim: "mini_factory",
     videoSrc: "",
     youtubeSearch: "coolest things to 3d print for beginners"
+  },
+  {
+    id: 41,
+    category: "Cấu tạo máy",
+    difficulty: "Dễ",
+    question: "Mặt phẳng nằm dưới đầu phun, nơi sản phẩm in 3D được dựng lên từng lớp, có tên là gì?",
+    options: [
+      "Bộ nguồn",
+      "Bàn in",
+      "Cuộn nhựa",
+      "Màn hình điều khiển"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Bàn in là 'mặt đất' để lớp nhựa đầu tiên bám vào. Sau đó các lớp tiếp theo cứ thế chồng lên trên.",
+    example:
+      "Giống như chiếc đế xoay của thợ làm bánh kem: bánh được dựng lên từ mặt đế đó!",
+    hintImage: "media/q41.svg",
+    hintAlt: "Máy in 3D với mũi tên chỉ vào mặt phẳng nằm dưới sản phẩm",
+    hintCaption: "Mũi tên đang chỉ vào mặt phẳng đỡ sản phẩm. Theo em nó tên là gì?",
+    hintAnim: "layers",
+    videoSrc: "",
+    youtubeSearch: "3d printer parts explained for beginners"
+  },
+  {
+    id: 42,
+    category: "Cấu tạo máy",
+    difficulty: "Dễ",
+    question: "Trong lúc máy in 3D chạy, cuộn sợi nhựa được đặt ở đâu để sợi được kéo ra trơn tru?",
+    options: [
+      "Nằm sát trên mặt bàn in đang nóng",
+      "Bên trong quạt làm mát của đầu phun",
+      "Trong khe cắm thẻ nhớ của máy",
+      "Trên giá treo để cuộn nhựa quay được"
+    ],
+    correctIndex: 3,
+    explanation:
+      "Cuộn nhựa được treo trên giá có trục quay. Máy kéo sợi tới đâu thì cuộn nhả ra tới đó, không bị rối hay kẹt.",
+    example:
+      "Giống cuộn giấy vệ sinh trên giá treo: kéo nhẹ là cuộn quay và giấy ra đều!",
+    hintImage: "media/q42.svg",
+    hintAlt: "Cuộn sợi nhựa màu cam treo trên giá, sợi được kéo sang đầu phun",
+    hintCaption: "Để ý cách cuộn nhựa được treo và chiều mũi tên quay của nó.",
+    hintAnim: "spool",
+    videoSrc: "",
+    youtubeSearch: "how to load 3d printer filament spool"
+  },
+  {
+    id: 43,
+    category: "Nguyên liệu",
+    difficulty: "Dễ",
+    question: "Sợi nhựa in 3D phổ biến nhất hiện nay có đường kính (độ to của sợi) khoảng bao nhiêu?",
+    options: [
+      "1,75 mm",
+      "1,75 cm",
+      "17,5 cm",
+      "0,01 mm"
+    ],
+    correctIndex: 0,
+    explanation:
+      "Đa số máy in 3D để bàn dùng sợi nhựa 1,75 mm. Một số máy khác dùng sợi to hơn, cỡ 2,85 mm.",
+    example:
+      "Sợi nhựa này mảnh hơn que tăm (khoảng 2 mm) một chút xíu thôi!",
+    hintImage: "media/q43.svg",
+    hintAlt: "Sợi nhựa in 3D màu cam đặt cạnh một chiếc que tăm dày khoảng 2 mm",
+    hintCaption: "Que tăm dày khoảng 2 mm. Sợi nhựa màu cam mảnh hơn que tăm một chút.",
+    hintAnim: "filament_size",
+    videoSrc: "",
+    youtubeSearch: "3d printer filament 1.75mm explained"
+  },
+  {
+    id: 44,
+    category: "Quy trình in",
+    difficulty: "Dễ",
+    question: "Sau khi chuẩn bị xong file in trên máy tính, em đưa file đó sang máy in 3D bằng cách nào?",
+    options: [
+      "Đọc to tên file cho máy in nghe",
+      "Chụp màn hình rồi dán lên máy in",
+      "Dùng thẻ nhớ, USB hoặc gửi qua Wi-Fi",
+      "Đặt máy tính lên trên bàn in"
+    ],
+    correctIndex: 2,
+    explanation:
+      "Tùy từng loại máy, file in được chép qua thẻ nhớ, USB hoặc gửi không dây qua Wi-Fi.",
+    example:
+      "Giống như em chép bài thuyết trình vào USB, hoặc gửi ảnh cho bạn qua mạng!",
+    hintImage: "media/q44.svg",
+    hintAlt: "Máy tính xách tay gửi file sang máy in 3D qua sóng Wi-Fi và USB",
+    hintCaption: "Nhìn hai con đường nối từ máy tính sang máy in 3D.",
+    hintAnim: "send_file",
+    videoSrc: "",
+    youtubeSearch: "how to send file to 3d printer sd card wifi"
+  },
+  {
+    id: 45,
+    category: "An toàn",
+    difficulty: "Dễ",
+    question: "Khi in 3D trong lớp học, vì sao nên mở cửa sổ hoặc bật quạt thông gió?",
+    options: [
+      "Để sản phẩm in ra có màu sắc tươi sáng hơn",
+      "Để máy in 3D chạy mà không tốn nhiều điện",
+      "Để mùi và khí từ nhựa nóng thoát ra ngoài",
+      "Để gió giúp cuộn nhựa quay nhanh hơn"
+    ],
+    correctIndex: 2,
+    explanation:
+      "Nhựa khi nung nóng có thể tỏa mùi và các hạt rất nhỏ. Phòng thoáng khí giúp mọi người hít thở dễ chịu và an toàn hơn.",
+    example:
+      "Giống như khi mẹ chiên cá, mình bật máy hút mùi và mở cửa bếp cho thoáng!",
+    hintImage: "media/q45.svg",
+    hintAlt: "Máy in 3D đặt cạnh cửa sổ mở, làn khói nhẹ bay ra ngoài",
+    hintCaption: "Quan sát làn hơi bay từ máy in ra phía nào nhé!",
+    hintAnim: "vent_air",
+    videoSrc: "",
+    youtubeSearch: "3d printing ventilation safety classroom"
+  },
+  {
+    id: 46,
+    category: "An toàn",
+    difficulty: "Dễ",
+    question: "Nếu thấy máy in 3D bốc khói hoặc có mùi khét lạ, em nên làm gì trước tiên?",
+    options: [
+      "Đứng xa máy, báo ngay thầy cô ngắt điện",
+      "Đổ ngay một cốc nước vào máy cho hết khói",
+      "Thò tay kéo sợi nhựa ra khỏi đầu phun",
+      "Cứ chờ cho máy in xong rồi mới báo thầy cô"
+    ],
+    correctIndex: 0,
+    explanation:
+      "Máy in 3D dùng điện và có bộ phận rất nóng. Em cần giữ khoảng cách, báo người lớn ngắt điện và tuyệt đối không đổ nước vào thiết bị điện.",
+    example:
+      "Giống khi ổ cắm ở nhà tóe lửa: không tự chạm vào, gọi ngay người lớn!",
+    hintImage: "media/q46.svg",
+    hintAlt: "Máy in 3D bốc khói, bên cạnh là phích cắm điện được rút ra và biển cảnh báo",
+    hintCaption: "Nhìn làn khói xám và chiếc phích cắm điện trong hình.",
+    hintAnim: "stop_unplug",
+    videoSrc: "",
+    youtubeSearch: "3d printer fire safety tips"
+  },
+  {
+    id: 47,
+    category: "An toàn",
+    difficulty: "Dễ",
+    question: "Vì sao bạn có tóc dài nên buộc gọn tóc khi đứng gần máy in 3D đang chạy?",
+    options: [
+      "Vì tóc dài làm máy in 3D chạy chậm lại",
+      "Vì tóc rơi vào làm sợi nhựa bị đổi màu",
+      "Vì máy in 3D chỉ nhận ra người tóc ngắn",
+      "Vì tóc dễ bị cuốn vào dây đai đang chạy"
+    ],
+    correctIndex: 3,
+    explanation:
+      "Đầu phun, dây đai và bánh xe của máy di chuyển liên tục. Tóc, dây áo hoặc khăn quàng có thể bị kẹt vào các bộ phận đó.",
+    example:
+      "Giống như khi đi xe máy, mình phải vén gọn tà áo để không bị cuốn vào bánh xe!",
+    hintImage: "media/q47.svg",
+    hintAlt: "Dây đai và hai bánh răng của máy in 3D đang quay cùng biển cảnh báo",
+    hintCaption: "Các bánh răng và dây đai này quay liên tục khi máy in chạy.",
+    hintAnim: "belt_drive",
+    videoSrc: "",
+    youtubeSearch: "3d printer belt and pulley movement"
+  },
+  {
+    id: 48,
+    category: "Ứng dụng đời thật",
+    difficulty: "Dễ",
+    question: "Trước một ca mổ khó, bác sĩ có thể in 3D mô hình trái tim hoặc xương của bệnh nhân để làm gì?",
+    options: [
+      "Làm quà lưu niệm tặng cho bệnh nhân",
+      "Quan sát kỹ và tập dượt trước khi mổ",
+      "Thay cho việc phải khám và chụp phim",
+      "Trang trí phòng khám cho thêm sinh động"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Từ ảnh chụp cắt lớp, máy tính dựng lại mô hình 3D rồi in ra. Bác sĩ cầm trên tay để tìm cách mổ tốt nhất.",
+    example:
+      "Giống như xem trước sơ đồ mê cung rồi mới bước vào, mình sẽ ít bị lạc hơn!",
+    hintImage: "media/q48.svg",
+    hintAlt: "Mô hình trái tim màu đỏ và khúc xương in 3D đặt trên bàn khám",
+    hintCaption: "Hai mô hình này được in giống hệt bộ phận thật của bệnh nhân.",
+    hintAnim: "real_world_3d",
+    videoSrc: "",
+    youtubeSearch: "3d printed heart model surgery planning"
+  },
+  {
+    id: 49,
+    category: "Sửa đồ trong nhà",
+    difficulty: "Dễ",
+    question: "Núm vặn của chiếc quạt cũ ở nhà bị vỡ và cửa hàng không còn bán. Máy in 3D giúp được gì?",
+    options: [
+      "Dán các mảnh vỡ lại bằng ánh sáng cực tím",
+      "Biến chiếc quạt cũ thành một chiếc quạt mới",
+      "Tự lên mạng đặt mua chiếc núm giống hệt",
+      "Đo kích thước rồi vẽ và in chiếc núm mới"
+    ],
+    correctIndex: 3,
+    explanation:
+      "Chỉ cần đo đúng kích thước và vẽ lại trên máy tính, em có thể in một chi tiết thay thế để dùng tiếp đồ cũ, không phải vứt đi.",
+    example:
+      "Nắp hộp pin điều khiển tivi bị mất cũng có thể in lại được đó!",
+    hintImage: "media/q49.svg",
+    hintAlt: "Chiếc núm vặn cũ bị vỡ bên trái và núm vặn mới in 3D màu xanh bên phải",
+    hintCaption: "So sánh chiếc núm bị nứt bên trái với chiếc núm mới bên phải.",
+    hintAnim: "workflow_3step",
+    videoSrc: "",
+    youtubeSearch: "3d print replacement knob repair"
+  },
+  {
+    id: 50,
+    category: "Tự thiết kế 3D",
+    difficulty: "Dễ",
+    question: "Trên Tinkercad, muốn ghép nhanh một ngôi nhà đơn giản, em dùng hai khối nào?",
+    options: [
+      "Hai khối cầu to đặt cạnh nhau",
+      "Khối nón úp ngược lên một khối cầu",
+      "Khối hộp làm thân, khối mái làm nóc",
+      "Khối trụ tròn lồng vào khối vòng xuyến"
+    ],
+    correctIndex: 2,
+    explanation:
+      "Thiết kế 3D cho người mới thường là ghép các khối cơ bản. Khối hộp đặt dưới, khối mái (hình lăng trụ tam giác) đặt lên trên là có ngay ngôi nhà.",
+    example:
+      "Giống như chơi xếp gỗ hồi nhỏ, chỉ khác là em kéo thả khối trên màn hình!",
+    hintImage: "media/q50.svg",
+    hintAlt: "Khối hộp màu xanh và khối lăng trụ tam giác màu cam ghép thành ngôi nhà",
+    hintCaption: "Nhìn hai khối rời bên trái rồi xem hình ghép bên phải.",
+    hintAnim: "tinkercad_cad",
+    videoSrc: "",
+    youtubeSearch: "tinkercad house tutorial for beginners"
+  },
+  {
+    id: 51,
+    category: "Tự thiết kế 3D",
+    difficulty: "Dễ",
+    question: "Khi thiết kế đồ vật để in 3D, người ta thường dùng đơn vị đo nào?",
+    options: [
+      "Ki-lô-mét (km)",
+      "Mi-li-mét (mm)",
+      "Ki-lô-gam (kg)",
+      "Lít (l)"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Đồ in 3D thường nhỏ và cần chính xác, nên các phần mềm thiết kế và cắt lớp hay dùng mi-li-mét.",
+    example:
+      "Trên thước kẻ của em, mỗi vạch nhỏ nhất chính là 1 mm!",
+    hintImage: "media/q51.svg",
+    hintAlt: "Thước kẻ đặt dưới một khối nhựa màu cam để đo chiều dài",
+    hintCaption: "Quan sát các vạch chia nhỏ nhất trên cây thước.",
+    hintAnim: "ruler_mm",
+    videoSrc: "",
+    youtubeSearch: "how to measure with calipers for 3d printing"
+  },
+  {
+    id: 52,
+    category: "Kích thước bàn in",
+    difficulty: "Dễ",
+    question: "Bàn in của máy là hình vuông, mỗi cạnh dài 22 cm. Vật nào dưới đây in vừa trong một lần?",
+    options: [
+      "Hộp bút dài 20 cm",
+      "Thước dài 50 cm",
+      "Cây chổi dài 1 m",
+      "Mặt bàn học dài 1,2 m"
+    ],
+    correctIndex: 0,
+    explanation:
+      "Vật in phải nằm gọn trong bàn in. Hộp bút dài 20 cm ngắn hơn cạnh 22 cm nên vừa, còn các vật kia phải chia nhỏ rồi ghép lại.",
+    example:
+      "Giống như bánh pizza phải nhỏ hơn khay nướng thì mới cho vào lò được!",
+    hintImage: "media/q52.svg",
+    hintAlt: "Bàn in vuông cạnh 22 cm nhìn từ trên xuống",
+    hintCaption: "Bàn in chỉ rộng 22 cm mỗi cạnh. Em so sánh với từng vật nhé!",
+    hintAnim: "bed_fit",
+    videoSrc: "",
+    youtubeSearch: "3d printer build volume explained"
+  },
+  {
+    id: 53,
+    category: "Quan sát sản phẩm",
+    difficulty: "Dễ",
+    question: "Nhìn gần một món đồ in 3D, em thấy có nhiều đường vân ngang nhỏ xíu. Các đường đó là gì?",
+    options: [
+      "Vết xước do món đồ đã dùng lâu ngày",
+      "Dấu nối giữa các lớp nhựa chồng nhau",
+      "Dấu vân tay của người bấm máy in",
+      "Dòng chữ ẩn của nhà sản xuất để lại"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Máy in đắp từng lớp một, nên chỗ hai lớp gặp nhau để lại đường vân mờ. Lớp càng mỏng thì vân càng khó thấy.",
+    example:
+      "Giống như nhìn cạnh bên của một xấp giấy, em thấy rất nhiều đường kẻ ngang!",
+    hintImage: "media/q53.svg",
+    hintAlt: "Kính lúp soi vào thành chiếc cốc in 3D, thấy rõ các đường vân ngang",
+    hintCaption: "Chiếc kính lúp đang phóng to thành cốc. Em thấy gì nào?",
+    hintAnim: "layers",
+    videoSrc: "",
+    youtubeSearch: "3d print layer lines close up"
+  },
+  {
+    id: 54,
+    category: "Sáng tạo hằng ngày",
+    difficulty: "Dễ",
+    question: "So với mua móc khóa làm sẵn ngoài cửa hàng, tự in 3D móc khóa có điểm gì hay?",
+    options: [
+      "Móc khóa in ra có thể tự phát nhạc",
+      "Móc khóa in ra thì không bao giờ bị mất",
+      "Làm được mà không cần tới nhựa hay điện",
+      "Tự chọn được tên, hình dáng và màu sắc"
+    ],
+    correctIndex: 3,
+    explanation:
+      "Chỉ cần sửa bản vẽ trên máy tính là mỗi chiếc móc khóa có thể mang một cái tên hoặc hình dáng khác nhau.",
+    example:
+      "Cả lớp có thể in 40 chiếc móc khóa, mỗi chiếc mang tên một bạn!",
+    hintImage: "media/q54.svg",
+    hintAlt: "Ba chiếc móc khóa in 3D khác màu, mỗi chiếc có hình và tên khác nhau",
+    hintCaption: "Ba chiếc móc khóa này có giống hệt nhau không?",
+    hintAnim: "desk_gadgets",
+    videoSrc: "",
+    youtubeSearch: "3d printed custom name keychain"
+  },
+  {
+    id: 55,
+    category: "Dụng cụ in 3D",
+    difficulty: "Dễ",
+    question: "Sản phẩm nhỏ dính chặt trên bàn in đã nguội. Thầy cô thường dùng dụng cụ nào để lấy ra nhẹ nhàng?",
+    options: [
+      "Dao gạt mỏng, lưỡi phẳng",
+      "Chiếc búa sắt đầu tròn",
+      "Cây bút chì gỗ vót nhọn",
+      "Cục nam châm loại lớn"
+    ],
+    correctIndex: 0,
+    explanation:
+      "Lưỡi dao gạt mỏng luồn được vào khe giữa sản phẩm và bàn in rồi nâng nhẹ lên. Hãy để người lớn làm và luôn đẩy lưỡi dao ra xa tay.",
+    example:
+      "Giống như dùng xẻng lật để nhấc chiếc bánh rán ra khỏi chảo!",
+    hintImage: "media/q55.svg",
+    hintAlt: "Dụng cụ có cán cam và lưỡi thép mỏng đang luồn dưới một ngôi sao nhựa",
+    hintCaption: "Để ý phần lưỡi mỏng đang luồn dưới sản phẩm.",
+    hintAnim: "flex_plate",
+    videoSrc: "",
+    youtubeSearch: "how to remove 3d print from bed scraper"
+  },
+  {
+    id: 56,
+    category: "Màu sắc",
+    difficulty: "Dễ",
+    question: "Máy in 3D của lớp chỉ gắn được một cuộn nhựa. Muốn in con cá màu xanh, em làm thế nào?",
+    options: [
+      "Đổ mực nước màu xanh vào đầu phun",
+      "Đổi hình nền máy tính sang màu xanh",
+      "Lắp cuộn sợi nhựa màu xanh vào máy",
+      "Chiếu đèn xanh vào máy khi đang in"
+    ],
+    correctIndex: 2,
+    explanation:
+      "Màu của sản phẩm chính là màu của sợi nhựa. Muốn đổi màu, em thay cuộn nhựa khác.",
+    example:
+      "Giống như muốn vẽ trời xanh thì phải cầm cây bút màu xanh!",
+    hintImage: "media/q56.svg",
+    hintAlt: "Cuộn nhựa màu xanh dương cạnh chú cá in 3D cùng màu",
+    hintCaption: "So sánh màu của cuộn nhựa với màu của chú cá.",
+    hintAnim: "multicolor_ams",
+    videoSrc: "",
+    youtubeSearch: "how to change filament color 3d printer"
+  },
+  {
+    id: 57,
+    category: "Mẹo in 3D",
+    difficulty: "Dễ",
+    question: "Vì sao nên đứng xem kỹ máy in 3D trong vài phút đầu tiên?",
+    options: [
+      "Vì sau vài phút máy sẽ tự động tắt điện",
+      "Vì chỉ có lớp đầu tiên mới được in màu",
+      "Vì lớp đầu bám chắc thì cả mẫu mới vững",
+      "Vì máy cần có người đứng cạnh mới chạy"
+    ],
+    correctIndex: 2,
+    explanation:
+      "Lớp đầu tiên là nền móng. Nếu nó bị bong hoặc lệch, em có thể dừng máy sớm để khỏi phí nhựa và thời gian.",
+    example:
+      "Giống như xây nhà: móng có chắc thì các tầng trên mới không đổ!",
+    hintImage: "media/q57.svg",
+    hintAlt: "Lớp nhựa đầu tiên màu cam đang được vẽ phẳng trên bàn in, bên cạnh là đôi mắt quan sát",
+    hintCaption: "Lớp nhựa sát bàn in đóng vai trò giống phần nào của ngôi nhà?",
+    hintAnim: "spaghetti_fail",
+    videoSrc: "",
+    youtubeSearch: "3d printing perfect first layer"
+  },
+  {
+    id: 58,
+    category: "Ứng dụng đời thật",
+    difficulty: "Dễ",
+    question: "Kiến trúc sư thường dùng máy in 3D để làm việc gì?",
+    options: [
+      "In mô hình thu nhỏ của tòa nhà để xem trước",
+      "In tiền giấy để mua vật liệu xây dựng",
+      "Đo chiều cao của những tòa nhà đã xây xong",
+      "Quét sơn tự động cho tường nhà mới xây"
+    ],
+    correctIndex: 0,
+    explanation:
+      "Mô hình thu nhỏ giúp khách hàng nhìn thấy ngôi nhà từ mọi phía trước khi xây thật, nên dễ góp ý và sửa sớm.",
+    example:
+      "Giống như ngắm thử mô hình trường mình đặt gọn trên bàn trước khi trường được xây!",
+    hintImage: "media/q58.svg",
+    hintAlt: "Mô hình tòa nhà thu nhỏ màu trắng cam đặt trên tấm bản vẽ",
+    hintCaption: "Tòa nhà này nhỏ đến mức đặt vừa trên tấm bản vẽ.",
+    hintAnim: "mini_factory",
+    videoSrc: "",
+    youtubeSearch: "3d printed architecture model"
+  },
+  {
+    id: 59,
+    category: "Làm đẹp sản phẩm",
+    difficulty: "Dễ",
+    question: "In xong, em muốn món đồ mịn hơn và nhiều màu hơn. Cách nào phù hợp nhất?",
+    options: [
+      "Cho vào nồi nước sôi luộc qua đêm",
+      "Ném mạnh xuống sàn vài lần",
+      "Để vào ngăn đá tủ lạnh một tuần",
+      "Chà nhẹ bằng giấy nhám rồi tô sơn"
+    ],
+    correctIndex: 3,
+    explanation:
+      "Giấy nhám làm mòn bớt các đường vân lớp. Sau đó em tô màu acrylic hoặc sơn mô hình để món đồ đẹp như ngoài tiệm.",
+    example:
+      "Giống như bác thợ mộc chà nhám chiếc ghế gỗ rồi mới quét sơn!",
+    hintImage: "media/q59.svg",
+    hintAlt: "Miếng giấy nhám chà lên khối nhựa gồ ghề, bên cạnh là cọ và lọ màu",
+    hintCaption: "Có hai dụng cụ trong hình: một để làm mịn, một để tô màu.",
+    hintAnim: "sanding",
+    videoSrc: "",
+    youtubeSearch: "how to sand and paint 3d prints"
+  },
+  {
+    id: 60,
+    category: "Tự thiết kế 3D",
+    difficulty: "Vừa sức",
+    question: "Trên Tinkercad, em muốn khoét một lỗ tròn trên móc khóa để xỏ dây. Cách làm đúng là gì?",
+    options: [
+      "Tô một chấm tròn màu đen lên mặt chiếc móc khóa",
+      "Đặt khối trụ chế độ 'Lỗ' xuyên qua rồi bấm Nhóm",
+      "Xóa cả chiếc móc khóa đi rồi vẽ lại từ đầu",
+      "Đặt khối cầu ngay bên cạnh móc khóa rồi lưu file"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Trong Tinkercad, khối ở chế độ Lỗ sẽ 'ăn mất' phần nó đè lên khi em bấm Nhóm. Nhờ vậy ta khoét được lỗ, rãnh hay chữ chìm.",
+    example:
+      "Giống như dùng khuôn tròn ấn vào bột bánh quy, nhấc ra là có một lỗ tròn!",
+    hintImage: "media/q60.svg",
+    hintAlt: "Khối trụ kẻ sọc xuyên qua tấm móc khóa màu cam và kết quả là một lỗ tròn",
+    hintCaption: "Khối trụ kẻ sọc đi xuyên qua móc khóa, rồi chỗ đó trở thành gì?",
+    hintAnim: "hole_tool",
+    videoSrc: "",
+    youtubeSearch: "tinkercad hole tool group tutorial"
+  },
+  {
+    id: 61,
+    category: "Phần mềm",
+    difficulty: "Vừa sức",
+    question: "Phần mềm cắt lớp tạo ra một file gồm hàng nghìn dòng lệnh chỉ đường cho máy in. File đó gọi là gì?",
+    options: [
+      "JPEG",
+      "MP3",
+      "PowerPoint",
+      "G-code"
+    ],
+    correctIndex: 3,
+    explanation:
+      "G-code là danh sách lệnh như: đi tới đâu, chạy nhanh bao nhiêu, đẩy bao nhiêu nhựa, nung nóng mấy độ. Máy in đọc và làm theo từng dòng.",
+    example:
+      "Giống như tờ hướng dẫn 'đi thẳng 5 bước, rẽ trái 2 bước' trong trò chơi tìm kho báu!",
+    hintImage: "media/q61.svg",
+    hintAlt: "Các dòng lệnh trên màn hình bên trái và đường đi tương ứng của đầu phun bên phải",
+    hintCaption: "Mỗi dòng lệnh ở bên trái ứng với một đoạn đường ở bên phải.",
+    hintAnim: "gcode_path",
+    videoSrc: "",
+    youtubeSearch: "what is gcode 3d printing explained"
+  },
+  {
+    id: 62,
+    category: "Bí mật bên trong",
+    difficulty: "Vừa sức",
+    question: "Trong phần mềm cắt lớp, em chỉnh độ đặc ruột (Infill) là 20%. Con số đó nghĩa là gì?",
+    options: [
+      "Máy chỉ chạy bằng 20% tốc độ bình thường",
+      "Sản phẩm bị thu nhỏ còn 20% kích thước",
+      "Khoảng 20% phần ruột được lấp bằng nhựa",
+      "Sản phẩm đã in xong được 20% số lớp"
+    ],
+    correctIndex: 2,
+    explanation:
+      "Infill 0% là rỗng hoàn toàn, 100% là đặc kín. Đồ trang trí thường chỉ cần khoảng 10–20% là đủ cứng.",
+    example:
+      "Giống như tổ ong: toàn vách mỏng và khoảng trống mà vẫn rất chắc!",
+    hintImage: "media/q62.svg",
+    hintAlt: "Ba khối vuông có ruột lưới thưa, vừa và đặc dần",
+    hintCaption: "Ba khối này có vỏ giống nhau, chỉ khác ở phần ruột bên trong.",
+    hintAnim: "infill_percent",
+    videoSrc: "",
+    youtubeSearch: "infill percentage explained 3d printing"
+  },
+  {
+    id: 63,
+    category: "Độ bền",
+    difficulty: "Vừa sức",
+    question: "Em in móc treo ba lô và muốn nó chịu lực tốt hơn. Nên chỉnh gì trong phần mềm cắt lớp?",
+    options: [
+      "Giảm độ đặc ruột về mức 0% cho nhẹ",
+      "Tăng số lớp vỏ (thành) và độ đặc ruột",
+      "Đổi sang cuộn nhựa có màu đậm hơn",
+      "Tăng tốc độ in lên mức cao nhất"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Lớp vỏ dày và ruột đặc hơn giúp vật chịu lực tốt hơn. Đổi lại máy in lâu hơn và tốn nhựa hơn.",
+    example:
+      "Giống như chiếc hộp bìa cứng hai lớp luôn khó bẹp hơn hộp bìa mỏng một lớp!",
+    hintImage: "media/q63.svg",
+    hintAlt: "Hai chiếc móc treo cắt ngang, một chiếc vỏ mỏng ruột thưa và một chiếc vỏ dày ruột đặc",
+    hintCaption: "So sánh độ dày của vỏ và ruột ở hai chiếc móc.",
+    hintAnim: "infill_percent",
+    videoSrc: "",
+    youtubeSearch: "stronger 3d prints walls vs infill"
+  },
+  {
+    id: 64,
+    category: "Cấu tạo máy",
+    difficulty: "Vừa sức",
+    question: "Bộ phận có bánh răng kẹp lấy sợi nhựa rồi đẩy đều xuống đầu phun gọi là gì?",
+    options: [
+      "Bộ đùn (Extruder)",
+      "Quạt tản nhiệt",
+      "Bàn in",
+      "Công tắc hành trình"
+    ],
+    correctIndex: 0,
+    explanation:
+      "Bánh răng của bộ đùn cắn nhẹ vào sợi nhựa và quay từng chút, nhờ đó lượng nhựa chảy ra luôn vừa đủ.",
+    example:
+      "Giống như hai ngón tay em bóp đều tuýp kem đánh răng để kem ra liên tục!",
+    hintImage: "media/q64.svg",
+    hintAlt: "Hai bánh răng kẹp sợi nhựa màu cam và đẩy xuống dưới",
+    hintCaption: "Hai bánh răng đang làm gì với sợi nhựa màu cam?",
+    hintAnim: "extruder_gear",
+    videoSrc: "",
+    youtubeSearch: "3d printer extruder gears how it works"
+  },
+  {
+    id: 65,
+    category: "Cấu tạo máy",
+    difficulty: "Vừa sức",
+    question: "Loại động cơ nào giúp máy in 3D di chuyển chính xác từng bước nhỏ?",
+    options: [
+      "Động cơ xăng",
+      "Động cơ bước",
+      "Động cơ hơi nước",
+      "Động cơ phản lực"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Động cơ bước quay theo từng nấc rất nhỏ, thường là 200 nấc cho một vòng. Nhờ vậy máy biết chính xác đầu phun đang ở đâu.",
+    example:
+      "Giống như kim giây đồng hồ nhích từng nấc, chứ không quay vù vù như cánh quạt!",
+    hintImage: "media/q65.svg",
+    hintAlt: "Động cơ hình vuông có trục bánh răng kéo dây đai, quanh trục có các vạch chia nấc",
+    hintCaption: "Để ý các vạch chia quanh trục: động cơ quay từng nấc một.",
+    hintAnim: "belt_drive",
+    videoSrc: "",
+    youtubeSearch: "stepper motor how it works 3d printer"
+  },
+  {
+    id: 66,
+    category: "Cấu tạo máy",
+    difficulty: "Vừa sức",
+    question: "Ở đầu phun có một cảm biến nhiệt nhỏ xíu. Nhiệm vụ của nó là gì?",
+    options: [
+      "Đếm xem máy đã in được bao nhiêu lớp",
+      "Báo cho máy biết cuộn nhựa màu gì",
+      "Cân xem sản phẩm nặng bao nhiêu",
+      "Đo nhiệt độ để máy giữ đúng mức đã cài"
+    ],
+    correctIndex: 3,
+    explanation:
+      "Cảm biến liên tục báo nhiệt độ. Thấy nguội thì máy tăng nhiệt, thấy nóng quá thì giảm bớt, nên nhựa luôn chảy đều.",
+    example:
+      "Giống như tủ lạnh hoặc nồi cơm điện tự biết lúc nào cần bật, lúc nào cần ngắt!",
+    hintImage: "media/q66.svg",
+    hintAlt: "Đầu phun gắn cảm biến nối với đồng hồ nhiệt độ",
+    hintCaption: "Dây cảm biến từ đầu phun nối tới chiếc đồng hồ gì?",
+    hintAnim: "thermo_sensor",
+    videoSrc: "",
+    youtubeSearch: "3d printer thermistor explained"
+  },
+  {
+    id: 67,
+    category: "Lỗi hay gặp",
+    difficulty: "Vừa sức",
+    question: "Dấu hiệu nào cho thấy đầu phun của máy in 3D đang bị tắc?",
+    options: [
+      "Nhựa ra rất ít hoặc đứt quãng khi đang in",
+      "Nhựa chảy ra nhanh và nhiều gấp đôi",
+      "Bàn in tự nâng lên cao hơn mức bình thường",
+      "Sản phẩm in ra bóng và mịn hơn mọi khi"
+    ],
+    correctIndex: 0,
+    explanation:
+      "Bụi hoặc nhựa cháy khét có thể kẹt trong lỗ phun chỉ rộng 0,4 mm. Khi đó cần nhờ thầy cô thông hoặc thay đầu phun.",
+    example:
+      "Giống như ống hút trà sữa bị viên trân châu to chặn lại, hút mãi mà không ra!",
+    hintImage: "media/q67.svg",
+    hintAlt: "Đầu phun có cục cặn màu đen kẹt bên trong, đường nhựa in ra bị đứt quãng",
+    hintCaption: "Nhìn vệt nhựa trên bàn in: nó liền mạch hay đứt đoạn?",
+    hintAnim: "nozzle_clog",
+    videoSrc: "",
+    youtubeSearch: "3d printer clogged nozzle symptoms fix"
+  },
+  {
+    id: 68,
+    category: "Lỗi hay gặp",
+    difficulty: "Vừa sức",
+    question: "In xong hai tòa tháp cạnh nhau, em thấy giữa chúng có nhiều sợi nhựa mảnh như mạng nhện. Vì sao?",
+    options: [
+      "Bàn in được lau quá sạch trước khi in",
+      "Có một con nhện nhỏ làm tổ trong máy in",
+      "Nhựa rỉ ra khi đầu phun đi qua khoảng trống",
+      "Hai tòa tháp được in với chiều cao quá thấp"
+    ],
+    correctIndex: 2,
+    explanation:
+      "Lỗi này gọi là 'kéo tơ' (Stringing). Nhựa trong đầu phun còn nóng nên rỉ ra thành sợi khi di chuyển giữa hai chỗ.",
+    example:
+      "Giống như khi em nhấc miếng pizza lên, phô mai nóng kéo thành sợi dài!",
+    hintImage: "media/q68.svg",
+    hintAlt: "Hai tòa tháp màu cam với nhiều sợi tơ nhựa mảnh vắt ngang ở giữa",
+    hintCaption: "Các sợi tơ nằm đúng đoạn đường đầu phun bay qua lại.",
+    hintAnim: "stringing",
+    videoSrc: "",
+    youtubeSearch: "3d print stringing problem explained"
+  },
+  {
+    id: 69,
+    category: "Lỗi hay gặp",
+    difficulty: "Vừa sức",
+    question: "Đang in dở, phần trên của mẫu bỗng lệch hẳn sang một bên so với phần dưới. Nguyên nhân nào hay gặp nhất?",
+    options: [
+      "Cuộn nhựa đang dùng có màu quá nhạt",
+      "Mẫu in có quá nhiều góc được bo tròn",
+      "Dây đai lỏng hoặc đầu phun va vào mẫu",
+      "Quạt làm mát chạy êm hơn bình thường"
+    ],
+    correctIndex: 2,
+    explanation:
+      "Lỗi này gọi là 'lệch lớp' (Layer shift). Khi dây đai trượt răng hoặc đầu phun bị va, máy vẽ tiếp ở vị trí sai mà không hề biết.",
+    example:
+      "Giống như đang viết thì bạn bên cạnh huých tay, nửa sau dòng chữ bị lệch đi!",
+    hintImage: "media/q69.svg",
+    hintAlt: "Tòa tháp in 3D có nửa trên lệch hẳn sang phải so với nửa dưới",
+    hintCaption: "Phần trên của tòa tháp không còn nằm thẳng với phần dưới.",
+    hintAnim: "layer_shift",
+    videoSrc: "",
+    youtubeSearch: "3d print layer shift causes"
+  },
+  {
+    id: 70,
+    category: "Vật liệu",
+    difficulty: "Vừa sức",
+    question: "Vì sao không nên để món đồ in bằng nhựa PLA trong ô tô đỗ ngoài nắng trưa hè?",
+    options: [
+      "Vì PLA mềm ở khoảng 60°C nên dễ bị cong",
+      "Vì PLA gặp ánh nắng sẽ tan thành nước",
+      "Vì PLA gặp nóng sẽ cứng lại và nặng hơn",
+      "Vì PLA sẽ hút hết hơi mát ở trong xe"
+    ],
+    correctIndex: 0,
+    explanation:
+      "Trong ô tô đóng kín phơi nắng, nhiệt độ có thể lên rất cao. PLA bắt đầu mềm ở khoảng 60°C nên dễ bị méo.",
+    example:
+      "Giống như thanh sô-cô-la để quên trong cặp ngày nắng, lấy ra đã cong queo!",
+    hintImage: "media/q70.svg",
+    hintAlt: "Chiếc ô tô dưới mặt trời gay gắt và món đồ nhựa bị cong mềm trên bảng điều khiển",
+    hintCaption: "Mặt trời làm bên trong xe nóng lên. Chuyện gì xảy ra với món đồ màu cam?",
+    hintAnim: "heat_bend",
+    videoSrc: "",
+    youtubeSearch: "PLA melting in hot car 3d print"
+  },
+  {
+    id: 71,
+    category: "Vật liệu",
+    difficulty: "Vừa sức",
+    question: "Nhựa ABS (loại dùng làm viên gạch LEGO) có ưu điểm gì so với nhựa PLA?",
+    options: [
+      "Dễ in hơn và không có mùi",
+      "Làm từ tinh bột ngô nên ăn được",
+      "Hòa tan nhanh trong nước lạnh",
+      "Chịu nóng và chịu va đập tốt hơn"
+    ],
+    correctIndex: 3,
+    explanation:
+      "ABS bền và chịu nhiệt tốt hơn PLA, nhưng khó in hơn vì dễ cong vênh và có mùi khi nung nóng, nên cần chỗ thoáng khí.",
+    example:
+      "Viên gạch LEGO bị giẫm lên bao nhiêu lần mà vẫn lắp khít là nhờ nhựa ABS đó!",
+    hintImage: "media/q71.svg",
+    hintAlt: "Viên gạch đồ chơi màu đỏ làm bằng ABS cạnh búa cao su và nhiệt kế",
+    hintCaption: "Viên gạch đồ chơi này rơi hoài mà vẫn chưa vỡ!",
+    hintAnim: "brick_drop",
+    videoSrc: "",
+    youtubeSearch: "PLA vs ABS strength test"
+  },
+  {
+    id: 72,
+    category: "Toán & In 3D",
+    difficulty: "Vừa sức",
+    question: "Một mô hình cao 20 mm, mỗi lớp nhựa dày 0,2 mm. Máy cần in bao nhiêu lớp?",
+    options: [
+      "40 lớp",
+      "100 lớp",
+      "10 lớp",
+      "200 lớp"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Lấy chiều cao chia cho độ dày mỗi lớp: 20 : 0,2 = 100 lớp.",
+    example:
+      "Cứ 1 mm cần 5 lớp, vậy 20 mm cần 20 × 5 = 100 lớp!",
+    hintImage: "media/q72.svg",
+    hintAlt: "Khối nhựa cao 20 mm với hình phóng to một lớp dày 0,2 mm",
+    hintCaption: "Chiều cao cả khối là 20 mm, một lớp dày 0,2 mm. Em làm phép chia nhé!",
+    hintAnim: "layer_count",
+    videoSrc: "",
+    youtubeSearch: "3d printing layer height explained"
+  },
+  {
+    id: 73,
+    category: "Toán & In 3D",
+    difficulty: "Vừa sức",
+    question: "Mỗi chiếc móc khóa cần 10 g nhựa. Một cuộn nhựa 1 kg in được tối đa bao nhiêu chiếc (coi như không hao hụt)?",
+    options: [
+      "10 chiếc",
+      "50 chiếc",
+      "1000 chiếc",
+      "100 chiếc"
+    ],
+    correctIndex: 3,
+    explanation:
+      "1 kg = 1000 g. Lấy 1000 : 10 = 100 chiếc. Trên thực tế sẽ ít hơn một chút vì có nhựa thừa và mẫu in lỗi.",
+    example:
+      "Một cuộn nhựa đủ cho hơn 2 lớp học, mỗi bạn một chiếc móc khóa!",
+    hintImage: "media/q73.svg",
+    hintAlt: "Cuộn nhựa ghi 1 kg và chiếc móc khóa ghi 10 g",
+    hintCaption: "Nhớ đổi 1 kg ra gam trước khi chia.",
+    hintAnim: "weigh_math",
+    videoSrc: "",
+    youtubeSearch: "how many prints from 1kg filament"
+  },
+  {
+    id: 74,
+    category: "Toán & In 3D",
+    difficulty: "Vừa sức",
+    question: "Một tòa tháp thật cao 100 m. Em in mô hình theo tỉ lệ 1 : 1000 thì mô hình cao bao nhiêu?",
+    options: [
+      "1 cm",
+      "50 cm",
+      "10 cm",
+      "1 m"
+    ],
+    correctIndex: 2,
+    explanation:
+      "Đổi 100 m = 10 000 cm, rồi chia cho 1000 được 10 cm.",
+    example:
+      "Giống như tỉ lệ bản đồ trong môn Địa lý: vật thật được thu nhỏ đi 1000 lần!",
+    hintImage: "media/q74.svg",
+    hintAlt: "Tòa tháp thật cao 100 m bên trái và mô hình thu nhỏ có dấu hỏi bên phải",
+    hintCaption: "Đổi mét ra xăng-ti-mét trước, rồi chia cho 1000.",
+    hintAnim: "scale_ratio",
+    videoSrc: "",
+    youtubeSearch: "scale model 3d printing explained"
+  },
+  {
+    id: 75,
+    category: "Tự thiết kế 3D",
+    difficulty: "Vừa sức",
+    question: "Em thiết kế một chiếc hộp có nắp đậy. Giữa nắp và hộp nên chừa khe hở khoảng bao nhiêu để đậy vừa khít?",
+    options: [
+      "Không chừa khe nào, bằng nhau tuyệt đối",
+      "Khoảng 0,2 – 0,4 mm",
+      "Khoảng 5 – 10 mm",
+      "Khoảng 2 – 3 cm"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Nhựa in ra thường hơi phình hơn bản vẽ một chút. Nếu vẽ bằng nhau tuyệt đối thì nắp sẽ kẹt, còn chừa quá rộng thì nắp lỏng lẻo.",
+    example:
+      "Giống như mua giày: phải rộng hơn bàn chân một chút xíu mới xỏ vào được!",
+    hintImage: "media/q75.svg",
+    hintAlt: "Hình cắt ngang nắp hộp màu xanh đậy lên thân hộp màu cam với khe hở nhỏ",
+    hintCaption: "Khe hở giữa phần xanh và phần cam rất nhỏ, nhưng không phải bằng 0.",
+    hintAnim: "fit_gap",
+    videoSrc: "",
+    youtubeSearch: "3d printing tolerance clearance lid box"
+  },
+  {
+    id: 76,
+    category: "Mẹo in 3D",
+    difficulty: "Vừa sức",
+    question: "Khi in mô hình kim tự tháp, em nên đặt nó thế nào trên bàn in?",
+    options: [
+      "Đáy vuông rộng nằm úp xuống bàn in",
+      "Đỉnh nhọn chúc thẳng xuống bàn in",
+      "Đứng nghiêng tựa trên một cạnh đáy",
+      "Treo lơ lửng cách bàn in khoảng 1 cm"
+    ],
+    correctIndex: 0,
+    explanation:
+      "Đặt mặt phẳng rộng nhất xuống dưới giúp mẫu bám chắc và không cần cột chống đỡ, vừa đẹp vừa tiết kiệm nhựa.",
+    example:
+      "Em thử dựng chiếc nón lá bằng chóp nhọn xem, nó đổ ngay!",
+    hintImage: "media/q76.svg",
+    hintAlt: "Kim tự tháp đặt úp đáy xuống bàn in và một kim tự tháp khác chúc đỉnh xuống",
+    hintCaption: "Hình nào đứng vững hơn trên bàn in?",
+    hintAnim: "orient_pyramid",
+    videoSrc: "",
+    youtubeSearch: "best orientation for 3d printing"
+  },
+  {
+    id: 77,
+    category: "3 Trục X · Y · Z",
+    difficulty: "Vừa sức",
+    question: "Ở loại máy in 3D có đầu phun chạy trái – phải và bàn in chạy tới – lui, bàn in di chuyển theo trục nào?",
+    options: [
+      "Trục X",
+      "Trục Y",
+      "Trục Z",
+      "Cả ba trục cùng lúc"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Ở loại máy này, đầu phun chạy trái – phải theo trục X, bàn in chạy tới – lui theo trục Y, còn trục Z là lên – xuống.",
+    example:
+      "Giống như vẽ trên tờ giấy: tay em đưa bút sang ngang, còn tay kia kéo tờ giấy tới lui!",
+    hintImage: "media/q77.svg",
+    hintAlt: "Bàn in có mũi tên tới lui, đầu phun có mũi tên trái phải ghi chữ X",
+    hintCaption: "Trái – phải đã là trục X, lên – xuống là trục Z. Vậy còn tới – lui?",
+    hintAnim: "bed_slinger",
+    videoSrc: "",
+    youtubeSearch: "bed slinger 3d printer xyz axis explained"
+  },
+  {
+    id: 78,
+    category: "Mẹo in 3D",
+    difficulty: "Vừa sức",
+    question: "Trước khi in, nên lau bàn in bằng gì để lớp nhựa đầu tiên bám tốt?",
+    options: [
+      "Khăn thấm dầu ăn",
+      "Kem dưỡng da tay",
+      "Giấy vụn dính keo sữa",
+      "Khăn sạch thấm cồn"
+    ],
+    correctIndex: 3,
+    explanation:
+      "Dấu vân tay để lại dầu trên bàn in làm nhựa khó bám. Cồn (loại IPA) lau sạch dầu và bay hơi rất nhanh.",
+    example:
+      "Giống như phải lau khô, sạch bụi ở tường thì miếng dán mới dính chắc được!",
+    hintImage: "media/q78.svg",
+    hintAlt: "Bàn tay cầm khăn trắng lau bàn in, bên cạnh là chai xịt trong suốt",
+    hintCaption: "Các vết dầu tay trên bàn in cần được lau sạch.",
+    hintAnim: "wipe_bed",
+    videoSrc: "",
+    youtubeSearch: "clean 3d printer bed isopropyl alcohol"
+  },
+  {
+    id: 79,
+    category: "Chuẩn bị máy",
+    difficulty: "Vừa sức",
+    question: "Việc 'cân bàn in' trước khi in nhằm mục đích gì?",
+    options: [
+      "Để đầu phun cách mặt bàn đều ở mọi chỗ",
+      "Để biết sản phẩm in ra nặng bao nhiêu gam",
+      "Để hai bên chân máy in nặng bằng nhau",
+      "Để bàn in nóng lên nhanh hơn khi bật máy"
+    ],
+    correctIndex: 0,
+    explanation:
+      "Nếu bàn in bị nghiêng, một góc nhựa sẽ bị ép quá sát còn góc kia lại hở. Nhiều máy đời mới tự dò và cân bàn được.",
+    example:
+      "Giống như kê chiếc bàn học cho khỏi bập bênh, viết chữ mới đều!",
+    hintImage: "media/q79.svg",
+    hintAlt: "Bàn in bị nghiêng có khe hở hai bên khác nhau, bên cạnh là bàn in đã cân đều",
+    hintCaption: "So sánh khe hở ở hai đầu bàn in trong mỗi hình.",
+    hintAnim: "bed_level",
+    videoSrc: "",
+    youtubeSearch: "3d printer bed leveling explained"
+  },
+  {
+    id: 80,
+    category: "Ứng dụng đời thật",
+    difficulty: "Vừa sức",
+    question: "Vì sao các phi hành gia mang máy in 3D lên Trạm Vũ trụ Quốc tế (ISS)?",
+    options: [
+      "Để in thêm không khí cho phi hành gia thở",
+      "Để in giấy ghi chép công việc hằng ngày",
+      "Để tự in dụng cụ, khỏi chờ chở từ Trái Đất",
+      "Để sưởi ấm cho toàn bộ trạm vũ trụ"
+    ],
+    correctIndex: 2,
+    explanation:
+      "Chở đồ lên vũ trụ rất tốn kém và phải chờ lâu. Năm 2014, trạm ISS đã in được một chiếc cờ lê từ file gửi lên từ Trái Đất.",
+    example:
+      "Giống như thầy cô gửi file bài tập qua mạng, em tự in ra ở nhà chứ không cần chờ bưu điện!",
+    hintImage: "media/q80.svg",
+    hintAlt: "Trạm vũ trụ bay trên Trái Đất và chiếc cờ lê màu cam in 3D lơ lửng",
+    hintCaption: "Từ Trái Đất chỉ gửi lên một file, còn chiếc cờ lê được tạo ra ở đâu?",
+    hintAnim: "space_iss",
+    videoSrc: "",
+    youtubeSearch: "3d printer international space station wrench"
+  },
+  {
+    id: 81,
+    category: "Bản quyền số",
+    difficulty: "Vừa sức",
+    question: "Em tải mô hình 3D của người khác trên mạng về in để dự triển lãm ở trường. Việc nào là đúng?",
+    options: [
+      "Nói với mọi người là do em tự thiết kế",
+      "Xóa tên tác giả rồi đăng lại lên mạng",
+      "Đọc quy định sử dụng và ghi tên tác giả",
+      "In ra bán thật nhiều mà không cần hỏi"
+    ],
+    correctIndex: 2,
+    explanation:
+      "Mỗi mô hình trên mạng thường có giấy phép: có loại cho dùng tự do, có loại cấm bán. Ghi tên tác giả là cách tôn trọng công sức của họ.",
+    example:
+      "Giống như khi trích một bài thơ vào bài văn, em phải ghi tên nhà thơ!",
+    hintImage: "media/q81.svg",
+    hintAlt: "Trang tải mô hình 3D có tên tác giả và biểu tượng giấy phép được khoanh tròn",
+    hintCaption: "Trên trang tải mô hình, em nên để ý phần nào?",
+    hintAnim: "license_card",
+    videoSrc: "",
+    youtubeSearch: "creative commons license 3d models explained"
+  },
+  {
+    id: 82,
+    category: "Sống xanh 3D",
+    difficulty: "Vừa sức",
+    question: "So với cách đục đẽo từ một khối đặc, cách làm của máy in 3D có lợi gì về vật liệu?",
+    options: [
+      "Ít vụn thừa hơn vì chỉ đắp vào chỗ cần",
+      "Không bao giờ tạo ra một chút rác nào",
+      "Sản phẩm làm ra luôn cứng hơn cả thép",
+      "Dùng được mọi loại rác để làm nguyên liệu"
+    ],
+    correctIndex: 0,
+    explanation:
+      "Đục đẽo là bỏ bớt vật liệu, còn in 3D là đắp thêm vật liệu. Tuy vậy in 3D vẫn có nhựa thừa từ cột chống và mẫu lỗi.",
+    example:
+      "Giống như nặn tượng đất sét từng chút một, thay vì mua tảng đá to rồi đục bỏ gần hết!",
+    hintImage: "media/q82.svg",
+    hintAlt: "Bên trái là khối gỗ bị đục với nhiều vụn, bên phải là sản phẩm được đắp từng lớp",
+    hintCaption: "Đếm thử vụn thừa ở hai bên xem bên nào nhiều hơn.",
+    hintAnim: "add_vs_cut",
+    videoSrc: "",
+    youtubeSearch: "additive vs subtractive manufacturing for kids"
+  },
+  {
+    id: 83,
+    category: "Lịch sử in 3D",
+    difficulty: "Thử thách",
+    question: "Ai được cấp bằng sáng chế công nghệ in 3D bằng nhựa lỏng (SLA) năm 1986 và lập ra công ty in 3D đầu tiên?",
+    options: [
+      "Thomas Edison",
+      "Steve Jobs",
+      "Alexander Graham Bell",
+      "Chuck Hull"
+    ],
+    correctIndex: 3,
+    explanation:
+      "Kỹ sư người Mỹ Chuck Hull dùng tia cực tím làm cứng từng lớp nhựa lỏng. Ông cũng góp phần tạo ra định dạng file .STL mà ta dùng đến ngày nay.",
+    example:
+      "Công nghệ in 3D ra đời từ những năm 1980, tức là có thể còn nhiều tuổi hơn ba mẹ em!",
+    hintImage: "media/q83.svg",
+    hintAlt: "Dòng thời gian với chiếc máy in 3D cổ dùng nhựa lỏng năm 1986",
+    hintCaption: "Ông là một kỹ sư người Mỹ. Ba người còn lại nổi tiếng với bóng đèn, máy tính và điện thoại.",
+    hintAnim: "resin_uv",
+    videoSrc: "",
+    youtubeSearch: "Chuck Hull inventor of 3d printing"
+  },
+  {
+    id: 84,
+    category: "Công nghệ in",
+    difficulty: "Thử thách",
+    question: "Máy in 3D trong trường học thường nung chảy sợi nhựa rồi đùn ra từng lớp. Công nghệ này viết tắt là gì?",
+    options: [
+      "SLA",
+      "FDM",
+      "SLS",
+      "CNC"
+    ],
+    correctIndex: 1,
+    explanation:
+      "FDM (còn gọi là FFF) là đắp lớp bằng sợi nhựa nóng chảy. SLA dùng nhựa lỏng, SLS dùng bột, còn CNC là máy cắt gọt chứ không phải in 3D.",
+    example:
+      "Cứ thấy máy có cuộn sợi nhựa và đầu phun nóng thì gần như chắc chắn đó là máy FDM!",
+    hintImage: "media/q84.svg",
+    hintAlt: "Bốn biểu tượng: sợi nhựa và đầu phun, bể nhựa lỏng, bột với tia laser, dao phay",
+    hintCaption: "Hình được khoanh có cuộn sợi và đầu phun nóng.",
+    hintAnim: "glue_nozzle",
+    videoSrc: "",
+    youtubeSearch: "FDM vs SLA vs SLS 3d printing explained"
+  },
+  {
+    id: 85,
+    category: "Công nghệ in",
+    difficulty: "Thử thách",
+    question: "Công nghệ in 3D SLS tạo ra đồ vật bằng cách nào?",
+    options: [
+      "Đùn sợi nhựa nóng chảy qua một đầu phun nhỏ",
+      "Chiếu tia cực tím làm cứng lớp nhựa lỏng",
+      "Dùng dao quay gọt bớt một khối nhựa đặc",
+      "Dùng tia laser làm dính các hạt bột từng lớp"
+    ],
+    correctIndex: 3,
+    explanation:
+      "Máy SLS trải một lớp bột mỏng, laser nung cho các hạt dính vào nhau, rồi lại trải lớp bột mới. Bột xung quanh tự đỡ vật nên thường không cần cột chống.",
+    example:
+      "Giống như vẽ bằng keo lên đĩa kim tuyến: chỗ nào có keo thì hạt dính lại, chỗ khác vẫn rời!",
+    hintImage: "media/q85.svg",
+    hintAlt: "Tia laser đỏ chiếu xuống mặt bột trắng, vẽ thành hình ngôi sao",
+    hintCaption: "Vật liệu trong khay ở dạng hạt mịn và có một tia sáng đỏ chiếu xuống.",
+    hintAnim: "sls_laser",
+    videoSrc: "",
+    youtubeSearch: "SLS 3d printing laser powder explained"
+  },
+  {
+    id: 86,
+    category: "Mẹo in 3D",
+    difficulty: "Thử thách",
+    question: "Phần nhô ra của mẫu in nghiêng quá khoảng bao nhiêu độ so với phương thẳng đứng thì thường cần cột chống đỡ?",
+    options: [
+      "Khoảng 5°",
+      "Khoảng 15°",
+      "Khoảng 45°",
+      "Khoảng 85°"
+    ],
+    correctIndex: 2,
+    explanation:
+      "Khi nghiêng tới khoảng 45°, mỗi lớp mới vẫn còn tựa được một phần lên lớp dưới. Nghiêng hơn nữa thì nhựa bị hẫng và võng xuống.",
+    example:
+      "Chữ Y có hai nhánh nghiêng vừa phải nên dễ in, còn chữ T có hai cánh nằm ngang thì cần cột chống!",
+    hintImage: "media/q86.svg",
+    hintAlt: "Ba thanh nhựa nghiêng dần ra ngoài kèm thước đo góc",
+    hintCaption: "Góc cần tìm bằng đúng một nửa góc vuông.",
+    hintAnim: "overhang_angle",
+    videoSrc: "",
+    youtubeSearch: "45 degree rule 3d printing overhang"
+  },
+  {
+    id: 87,
+    category: "Mẹo in 3D",
+    difficulty: "Thử thách",
+    question: "Tính năng 'rút sợi' (Retraction) giúp giảm lỗi kéo tơ bằng cách nào?",
+    options: [
+      "Tăng nhiệt độ đầu phun lên thật cao khi đổi chỗ",
+      "Kéo ngược sợi nhựa lên một chút khi đổi chỗ",
+      "Hạ thấp bàn in xuống sau mỗi lớp nhựa",
+      "Cuộn lại toàn bộ sợi nhựa sau khi in xong"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Kéo ngược sợi nhựa làm giảm sức ép trong đầu phun, nên nhựa không rỉ ra trên đường đi. Tới chỗ mới, máy lại đẩy sợi xuống và in tiếp.",
+    example:
+      "Giống như em hút nhẹ ống hút trước khi nhấc ra khỏi cốc để nước không nhỏ xuống bàn!",
+    hintImage: "media/q87.svg",
+    hintAlt: "Đầu phun có mũi tên hướng lên khi di chuyển giữa hai tòa tháp sạch sẽ",
+    hintCaption: "Để ý hướng mũi tên của sợi nhựa lúc đầu phun bay qua khoảng trống.",
+    hintAnim: "retraction",
+    videoSrc: "",
+    youtubeSearch: "3d printer retraction explained"
+  },
+  {
+    id: 88,
+    category: "Toán & In 3D",
+    difficulty: "Thử thách",
+    question: "Em phóng to một khối lập phương in đặc lên gấp 2 lần ở cả ba chiều. Lượng nhựa cần dùng tăng lên mấy lần?",
+    options: [
+      "8 lần",
+      "2 lần",
+      "4 lần",
+      "6 lần"
+    ],
+    correctIndex: 0,
+    explanation:
+      "Thể tích bằng dài × rộng × cao. Mỗi chiều gấp 2 thì thể tích gấp 2 × 2 × 2 = 8 lần.",
+    example:
+      "Muốn xếp khối rubik to gấp đôi mỗi cạnh, em cần tới 8 khối nhỏ!",
+    hintImage: "media/q88.svg",
+    hintAlt: "Một khối lập phương nhỏ cạnh khối lập phương to gấp đôi mỗi cạnh",
+    hintCaption: "Thử đếm xem cần bao nhiêu khối nhỏ để xếp thành khối to, nhớ cả các khối bị che khuất.",
+    hintAnim: "cube_scale",
+    videoSrc: "",
+    youtubeSearch: "volume scaling cube doubled"
+  },
+  {
+    id: 89,
+    category: "Độ bền",
+    difficulty: "Thử thách",
+    question: "Một chiếc móc in bằng máy FDM khi bị kéo mạnh thường dễ gãy nhất ở đâu?",
+    options: [
+      "Ở giữa một sợi nhựa liền mạch",
+      "Ở chỗ nối giữa hai lớp nhựa",
+      "Ở chỗ có màu đậm nhất",
+      "Ở mọi chỗ đều bền như nhau"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Nhựa trong cùng một lớp rất chắc, nhưng chỗ hai lớp dính vào nhau thì yếu hơn. Vì vậy nên xoay mẫu để lực kéo không tách các lớp ra.",
+    example:
+      "Giống như thanh gỗ: chẻ dọc theo thớ thì dễ, chặt ngang thớ thì khó hơn nhiều!",
+    hintImage: "media/q89.svg",
+    hintAlt: "Hai chiếc móc: một chiếc bị tách theo đường lớp, một chiếc in nằm nên còn nguyên",
+    hintCaption: "Vết nứt chạy theo hướng nào so với các đường vân lớp?",
+    hintAnim: "layer_split",
+    videoSrc: "",
+    youtubeSearch: "3d print layer adhesion strength orientation"
+  },
+  {
+    id: 90,
+    category: "Cấu tạo máy",
+    difficulty: "Thử thách",
+    question: "Có hai kiểu đẩy sợi nhựa: Direct Drive và Bowden. Kiểu Bowden có đặc điểm gì?",
+    options: [
+      "Bộ đùn gắn ngay sát phía trên đầu phun",
+      "Đầu phun không cần nung nóng sợi nhựa",
+      "Máy dùng nhựa lỏng thay cho sợi nhựa",
+      "Bộ đùn đặt xa, đẩy sợi qua một ống dài"
+    ],
+    correctIndex: 3,
+    explanation:
+      "Bowden giúp đầu phun nhẹ và chạy nhanh. Direct Drive có bộ đùn nằm ngay trên đầu phun nên in nhựa dẻo TPU dễ hơn.",
+    example:
+      "Đẩy sợi mì mềm qua một ống dài sẽ khó hơn đẩy qua ống ngắn, nên nhựa dẻo hợp với Direct Drive!",
+    hintImage: "media/q90.svg",
+    hintAlt: "Bộ đùn gắn trên khung máy nối với đầu phun bằng một ống trắng cong dài",
+    hintCaption: "Ống trắng dài nối hai bộ phận nào với nhau?",
+    hintAnim: "bowden_tube",
+    videoSrc: "",
+    youtubeSearch: "bowden vs direct drive extruder explained"
+  },
+  {
+    id: 91,
+    category: "Toán & In 3D",
+    difficulty: "Thử thách",
+    question: "Đầu phun chạy với tốc độ 60 mm/giây. Nó cần bao lâu để vẽ một đường thẳng dài 30 cm?",
+    options: [
+      "5 giây",
+      "2 giây",
+      "0,5 giây",
+      "50 giây"
+    ],
+    correctIndex: 0,
+    explanation:
+      "Đổi 30 cm = 300 mm. Thời gian = quãng đường : vận tốc = 300 : 60 = 5 giây.",
+    example:
+      "Đây chính là công thức t = s : v trong môn Khoa học tự nhiên!",
+    hintImage: "media/q91.svg",
+    hintAlt: "Đầu phun bắt đầu vẽ một đường thẳng dài 30 cm, bên trên ghi 60 mm mỗi giây",
+    hintCaption: "Nhớ đổi 30 cm ra mi-li-mét trước khi tính nhé!",
+    hintAnim: "speed_line",
+    videoSrc: "",
+    youtubeSearch: "3d printer print speed mm/s explained"
+  },
+  {
+    id: 92,
+    category: "Vật liệu",
+    difficulty: "Thử thách",
+    question: "Nhựa PLA thường in ở khoảng 190–220°C. Còn nhựa PETG thường cần đầu phun nóng khoảng bao nhiêu?",
+    options: [
+      "Khoảng 60 – 80°C",
+      "Khoảng 100 – 120°C",
+      "Khoảng 230 – 250°C",
+      "Khoảng 500 – 600°C"
+    ],
+    correctIndex: 2,
+    explanation:
+      "PETG chịu nhiệt tốt hơn PLA nên cần nung nóng hơn một chút. Luôn xem nhãn trên cuộn nhựa để cài đúng nhiệt độ.",
+    example:
+      "Giống như sô-cô-la chảy ngay trên tay, còn đường thì phải đun trên bếp mới chảy!",
+    hintImage: "media/q92.svg",
+    hintAlt: "Hai nhiệt kế cạnh nhau: PLA ở mức 210°C và PETG có dấu hỏi",
+    hintCaption: "PETG cần nóng hơn PLA một chút, chứ không phải gấp đôi.",
+    hintAnim: "petg_temp",
+    videoSrc: "",
+    youtubeSearch: "PETG vs PLA printing temperature"
+  },
+  {
+    id: 93,
+    category: "Vật liệu",
+    difficulty: "Thử thách",
+    question: "Loại nhựa nào tan được trong nước nên hay dùng làm cột chống đỡ cho mẫu in phức tạp?",
+    options: [
+      "PLA",
+      "ABS",
+      "PVA",
+      "TPU"
+    ],
+    correctIndex: 2,
+    explanation:
+      "Máy có hai đầu phun hoặc bộ đổi sợi có thể in mẫu bằng PLA và cột chống bằng PVA. In xong ngâm nước, cột chống tan đi mà mẫu vẫn nguyên.",
+    example:
+      "Nhiều loại keo nước trong suốt của học sinh cũng chứa PVA, nên dính tay chỉ cần rửa nước là sạch!",
+    hintImage: "media/q93.svg",
+    hintAlt: "Mẫu in màu cam ngâm trong chậu nước, cột chống màu trắng đang tan dần",
+    hintCaption: "Phần màu trắng đang biến mất dần trong nước.",
+    hintAnim: "dissolve_support",
+    videoSrc: "",
+    youtubeSearch: "PVA dissolvable support 3d print timelapse"
+  },
+  {
+    id: 94,
+    category: "Lỗi hay gặp",
+    difficulty: "Thử thách",
+    question: "Vài lớp dưới cùng của mẫu bị phình to ra như bàn chân voi. Nguyên nhân nào hợp lý nhất?",
+    options: [
+      "Đầu phun quá sát bàn hoặc bàn quá nóng",
+      "Quạt thổi quá mạnh vào các lớp trên cùng",
+      "Sợi nhựa bị đứt giữa chừng khi đang in",
+      "Phần ruột ở bên trong mẫu in quá rỗng"
+    ],
+    correctIndex: 0,
+    explanation:
+      "Lớp đầu bị ép quá mạnh hoặc còn mềm do bàn nóng, lại phải đỡ sức nặng phía trên nên bè ra. Lỗi này tên là 'chân voi' (Elephant's foot).",
+    example:
+      "Giống như chiếc bánh kem đặt lên lớp kem còn mềm, phần kem dưới cùng bị ép phình ra!",
+    hintImage: "media/q94.svg",
+    hintAlt: "Khối trụ màu cam có phần chân phình rộng ra sát bàn in",
+    hintCaption: "Phần bị phình nằm ngay sát bàn in, vậy lỗi đến từ đâu?",
+    hintAnim: "elephant_foot",
+    videoSrc: "",
+    youtubeSearch: "elephant foot 3d print fix"
+  },
+  {
+    id: 95,
+    category: "Lỗi hay gặp",
+    difficulty: "Thử thách",
+    question: "Vì sao các góc của mẫu in lớn hay bị cong vênh lên khỏi bàn in?",
+    options: [
+      "Vì nhựa nở to ra khi nguội đi",
+      "Vì đầu phun hút ngược nhựa lên trên",
+      "Vì không khí trong phòng đẩy từ dưới lên",
+      "Vì nhựa co lại khi nguội và kéo các góc lên"
+    ],
+    correctIndex: 3,
+    explanation:
+      "Hầu hết nhựa co lại một chút khi nguội. Lớp trên co kéo lớp dưới, nên các góc bị nhấc lên. Bàn in ấm và viền Brim giúp giảm lỗi này.",
+    example:
+      "Giống như miếng khô mực trên bếp nướng: co lại là các mép tự cong lên!",
+    hintImage: "media/q95.svg",
+    hintAlt: "Tấm nhựa màu cam có hai góc cong lên, các mũi tên hướng vào giữa",
+    hintCaption: "Các mũi tên cho thấy nhựa đang co vào hay nở ra?",
+    hintAnim: "heated_bed",
+    videoSrc: "",
+    youtubeSearch: "3d print warping explained shrinkage"
+  },
+  {
+    id: 96,
+    category: "Ứng dụng đời thật",
+    difficulty: "Thử thách",
+    question: "Các hãng máy bay in 3D một số chi tiết kim loại của động cơ. Lợi ích lớn nhất là gì?",
+    options: [
+      "Chi tiết không bao giờ cần kiểm tra an toàn",
+      "Gộp nhiều mảnh thành một khối nhẹ hơn mà vẫn bền",
+      "Chi tiết tự liền lại khi bị nứt",
+      "Máy bay không cần dùng nhiên liệu nữa"
+    ],
+    correctIndex: 1,
+    explanation:
+      "Có vòi phun nhiên liệu trước đây ghép từ khoảng 20 mảnh, nay in thành một khối và nhẹ hơn khoảng 25%. Máy bay nhẹ hơn thì tốn ít nhiên liệu hơn.",
+    example:
+      "Giống như chiếc ghế nhựa đúc liền: không có ốc vít nên không lo bị lỏng!",
+    hintImage: "media/q96.svg",
+    hintAlt: "Nhiều mảnh kim loại rời bên trái và một chi tiết liền khối bên phải",
+    hintCaption: "So sánh số mảnh ở bên trái và bên phải.",
+    hintAnim: "merge_parts",
+    videoSrc: "",
+    youtubeSearch: "GE 3d printed fuel nozzle jet engine"
+  },
+  {
+    id: 97,
+    category: "Y học tương lai",
+    difficulty: "Thử thách",
+    question: "Các nhà khoa học đang nghiên cứu 'in sinh học' để tạo mô da, sụn. Loại 'mực' họ dùng là gì?",
+    options: [
+      "Sợi nhựa PLA có màu giống da",
+      "Bột kim loại được nghiền siêu mịn",
+      "Mực in giấy pha loãng với nước",
+      "Tế bào sống trộn trong gel mềm"
+    ],
+    correctIndex: 3,
+    explanation:
+      "Gel giữ cho tế bào nằm đúng chỗ và được nuôi sống. Hiện đã in được các mẫu mô nhỏ, còn cả một cơ quan hoàn chỉnh để ghép thì vẫn đang nghiên cứu.",
+    example:
+      "Giống như những hạt é nằm lơ lửng trong thạch rau câu, chỉ khác là mỗi 'hạt' là một tế bào sống!",
+    hintImage: "media/q97.svg",
+    hintAlt: "Đầu phun nhỏ đang vẽ lưới gel màu hồng có các chấm tròn tế bào bên trong",
+    hintCaption: "Trong lớp gel hồng có rất nhiều chấm tròn nhỏ. Chúng là gì?",
+    hintAnim: "bioprint_cells",
+    videoSrc: "",
+    youtubeSearch: "bioprinting explained living cells"
+  },
+  {
+    id: 98,
+    category: "Chất lượng in",
+    difficulty: "Thử thách",
+    question: "Máy đang gắn đầu phun lỗ 0,4 mm. Độ dày lớp nào dưới đây KHÔNG nên chọn?",
+    options: [
+      "0,28 mm",
+      "0,2 mm",
+      "0,6 mm",
+      "0,12 mm"
+    ],
+    correctIndex: 2,
+    explanation:
+      "Độ dày lớp nên nhỏ hơn đường kính lỗ phun, thường tối đa khoảng 75–80% (tức là cỡ 0,3 mm). Lớp dày 0,6 mm sẽ không ép dính được vào lớp dưới.",
+    example:
+      "Giống như bôi bơ bằng con dao nhỏ mà muốn lớp bơ dày cả đốt ngón tay, bơ sẽ rơi ra hết!",
+    hintImage: "media/q98.svg",
+    hintAlt: "Đầu phun lỗ 0,4 mm và bốn vạch độ dày lớp khác nhau",
+    hintCaption: "Lớp nhựa phải mỏng hơn lỗ phun thì mới được ép dính xuống dưới.",
+    hintAnim: "layer_height",
+    videoSrc: "",
+    youtubeSearch: "max layer height 0.4 nozzle"
+  },
+  {
+    id: 99,
+    category: "Phần mềm",
+    difficulty: "Thử thách",
+    question: "Trong G-code có dòng lệnh: G1 X50 Y20. Máy in sẽ làm gì khi đọc dòng này?",
+    options: [
+      "Nung đầu phun lên 50°C và bàn in lên 20°C",
+      "Đưa đầu phun tới vị trí X = 50 mm, Y = 20 mm",
+      "In 50 sản phẩm trong vòng 20 phút",
+      "Phóng to mẫu in 50 lần theo chiều cao"
+    ],
+    correctIndex: 1,
+    explanation:
+      "G1 là lệnh di chuyển theo đường thẳng. X50 và Y20 là tọa độ điểm đến, tính bằng mi-li-mét.",
+    example:
+      "Giống như tìm điểm A(50; 20) trên mặt phẳng tọa độ trong giờ Toán!",
+    hintImage: "media/q99.svg",
+    hintAlt: "Mặt phẳng tọa độ X Y với một điểm được đánh dấu ở X bằng 50, Y bằng 20",
+    hintCaption: "Hãy nghĩ đến mặt phẳng tọa độ trong môn Toán.",
+    hintAnim: "gcode_path",
+    videoSrc: "",
+    youtubeSearch: "read gcode G1 command explained"
+  },
+  {
+    id: 100,
+    category: "Mẹo in 3D",
+    difficulty: "Thử thách",
+    question: "Chế độ 'bình hoa' (Vase mode) trong phần mềm cắt lớp in sản phẩm theo cách nào?",
+    options: [
+      "Vỏ mỏng chạy xoắn ốc liền mạch, ruột rỗng",
+      "Ruột đặc 100% để bình đựng được nhiều nước",
+      "In từng cánh hoa rời rồi dán lại bằng keo",
+      "In ngược từ miệng bình xuống tới đáy bình"
+    ],
+    correctIndex: 0,
+    explanation:
+      "Đầu phun đi lên từ từ theo đường xoắn ốc, không dừng giữa các lớp. Bình in rất nhanh, nhẹ và không có vết nối dọc thân.",
+    example:
+      "Giống như gọt vỏ táo thành một dải dài không đứt, rồi cuộn dải vỏ đó lại thành hình quả táo!",
+    hintImage: "media/q100.svg",
+    hintAlt: "Chiếc bình hoa màu xanh có đường xoắn ốc liền mạch từ đáy lên miệng",
+    hintCaption: "Lần theo đường màu cam từ đáy lên miệng bình xem nó có bị đứt không.",
+    hintAnim: "vase_spiral",
+    videoSrc: "",
+    youtubeSearch: "3d printing vase mode timelapse"
   }
 ];

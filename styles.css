@@ -212,11 +212,18 @@ label {
   font-family: var(--font-display);
   font-size: 0.88rem;
   font-weight: 800;
+  line-height: 1.15;
   min-height: 38px;
-  padding: 6px 13px;
+  padding: 3px 12px;
   border-radius: 10px;
   cursor: pointer;
   transition: background 0.16s ease, color 0.16s ease, transform 0.12s ease;
+}
+
+.mode-btn small {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
 }
 
 .mode-btn.is-active {
@@ -1798,6 +1805,14 @@ label {
 @media (hover: none) and (pointer: coarse) {
   .kbd-hint {
     display: none !important;
+  }
+}
+
+/* Giữ thanh trên cùng gọn trên iPad ngang và điện thoại */
+@media (max-width: 1100px) {
+  .mode-btn {
+    font-size: 0.8rem;
+    padding: 3px 8px;
   }
 }
 
