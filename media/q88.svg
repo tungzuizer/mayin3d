@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg_88" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FAF9F4" /><stop offset="100%" stop-color="#EDE9DE" /></linearGradient>
+    <linearGradient id="org_88" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FB923C" /><stop offset="100%" stop-color="#EA580C" /></linearGradient>
+    <linearGradient id="teal_88" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2DD4BF" /><stop offset="100%" stop-color="#0F766E" /></linearGradient>
+    <linearGradient id="blue_88" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60A5FA" /><stop offset="100%" stop-color="#2563EB" /></linearGradient>
+    <filter id="sh_88" x="-15%" y="-15%" width="130%" height="135%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1E293B" flood-opacity="0.18" /></filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg_88)" />
+  <g stroke="#1E293B" stroke-opacity="0.045" stroke-width="1">
+    <path d="M96 0v540M192 0v540M288 0v540M384 0v540M480 0v540M576 0v540M672 0v540M768 0v540M864 0v540" />
+    <path d="M0 90h960M0 180h960M0 270h960M0 360h960M0 450h960" />
+  </g>
+  <g filter="url(#sh_88)">
+    <polygon points="210,310 297,260 210,210 123,260" fill="#FDBA74" /><polygon points="210,410 297,360 297,260 210,310" fill="#C2410C" /><polygon points="210,410 123,360 123,260 210,310" fill="#EA580C" /><polygon points="640,250 814,150 640,50 466,150" fill="#5EEAD4" /><polygon points="640,450 814,350 814,150 640,250" fill="#0F766E" /><polygon points="640,450 466,350 466,150 640,250" fill="#14B8A6" /><path d="M640 350L814 250M640 350L466 250M640 450V250M727 400V200M553 400V200M727 200L553 100M553 200L727 100" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".75"/><text x="210" y="470" font-family="'Be Vietnam Pro','Segoe UI',Arial,sans-serif" font-size="34" font-weight="800" fill="#C2410C" text-anchor="middle">cạnh × 1</text><text x="640" y="506" font-family="'Be Vietnam Pro','Segoe UI',Arial,sans-serif" font-size="34" font-weight="800" fill="#0F766E" text-anchor="middle">cạnh × 2</text>
+  </g>
+</svg>

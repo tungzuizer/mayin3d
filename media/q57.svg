@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg_57" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FAF9F4" /><stop offset="100%" stop-color="#EDE9DE" /></linearGradient>
+    <linearGradient id="org_57" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FB923C" /><stop offset="100%" stop-color="#EA580C" /></linearGradient>
+    <linearGradient id="teal_57" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2DD4BF" /><stop offset="100%" stop-color="#0F766E" /></linearGradient>
+    <linearGradient id="blue_57" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60A5FA" /><stop offset="100%" stop-color="#2563EB" /></linearGradient>
+    <filter id="sh_57" x="-15%" y="-15%" width="130%" height="135%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1E293B" flood-opacity="0.18" /></filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg_57)" />
+  <g stroke="#1E293B" stroke-opacity="0.045" stroke-width="1">
+    <path d="M96 0v540M192 0v540M288 0v540M384 0v540M480 0v540M576 0v540M672 0v540M768 0v540M864 0v540" />
+    <path d="M0 90h960M0 180h960M0 270h960M0 360h960M0 450h960" />
+  </g>
+  <g filter="url(#sh_57)">
+    <rect x="130" y="410" width="500" height="24" rx="8" fill="#1F232B" /><rect x="190" y="384" width="380" height="24" rx="8" fill="url(#org_57)" /><path d="M204 396h28" stroke="#FED7AA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" /><path d="M244 396h28" stroke="#FED7AA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" /><path d="M284 396h28" stroke="#FED7AA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" /><path d="M324 396h28" stroke="#FED7AA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" /><path d="M364 396h28" stroke="#FED7AA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" /><path d="M404 396h28" stroke="#FED7AA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" /><path d="M444 396h28" stroke="#FED7AA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" /><path d="M484 396h28" stroke="#FED7AA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" /><path d="M524 396h28" stroke="#FED7AA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" /><g transform="translate(560,384) scale(1.3)"><rect x="-38" y="-104" width="76" height="58" rx="12" fill="#1F232B" /><rect x="-22" y="-90" width="44" height="26" rx="6" fill="#EA580C" /><polygon points="-20,-46 20,-46 6,0 -6,0" fill="#D97706" /></g><path d="M680 220Q770 130 860 220Q770 310 680 220Z" fill="#FFFFFF" stroke="#1F232B" stroke-width="8"/><circle cx="770" cy="220" r="38" fill="url(#blue_57)" /><circle cx="770" cy="220" r="16" fill="#1F232B" /><text x="380" y="474" font-family="'Be Vietnam Pro','Segoe UI',Arial,sans-serif" font-size="32" font-weight="800" fill="#C2410C" text-anchor="middle">Lớp số 1</text>
+  </g>
+</svg>

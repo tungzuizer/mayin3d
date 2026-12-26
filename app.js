@@ -21,12 +21,22 @@
 
   const ALL_QUESTIONS = Array.isArray(window.QUIZ_QUESTIONS) ? window.QUIZ_QUESTIONS : [];
 
+  // 2 nhiệm vụ: mix là tỉ lệ độ khó trong mỗi lượt chơi
+  const MISSIONS = {
+    easy: { label: "Nhiệm vụ Dễ", count: 10, mix: { "Dễ": 1 } },
+    hard: { label: "Nhiệm vụ Khó", count: 20, mix: { "Vừa sức": 0.6, "Thử thách": 0.4 } }
+  };
+
+  function getMissionPool(mode) {
+    return ALL_QUESTIONS.filter((q) => q.difficulty in MISSIONS[mode].mix);
+  }
+
   const state = {
-    mode: "10", // "10" | "15" | "all"
+    mode: "easy", // "easy" | "hard"
     soundEnabled: true,
     hintVisible: true,
     activeHintTab: "image", // "image" | "video"
-    bankFilter: "all",
+    bankFilter: "all", // "all" | "easy" | "hard"
     seenIds: loadSeenIds(),
     questions: [],
     currentIndex: 0,
@@ -61,9 +71,8 @@
   const els = {
     confettiCanvas: document.getElementById("confettiCanvas"),
     brandPoolTag: document.getElementById("brandPoolTag"),
-    mode10Btn: document.getElementById("mode10Btn"),
-    mode15Btn: document.getElementById("mode15Btn"),
-    modeAllBtn: document.getElementById("modeAllBtn"),
+    modeEasyBtn: document.getElementById("modeEasyBtn"),
+    modeHardBtn: document.getElementById("modeHardBtn"),
     openBankBtn: document.getElementById("openBankBtn"),
     openLeaderboardBtn: document.getElementById("openLeaderboardBtn"),
     soundToggleBtn: document.getElementById("soundToggleBtn"),
@@ -243,18 +252,11 @@
     };
   }
 
-  function pickBalancedRandom(pool, count) {
+  function pickBalancedRandom(pool, count, mix) {
     if (pool.length <= count) return shuffleArray(pool);
-    // Phân bổ cân bằng độ khó cho học sinh cấp 2 (~50% Dễ, ~35% Vừa sức, ~15% Thử thách)
-    const easyQuota = Math.round(count * 0.5);
-    const midQuota = Math.round(count * 0.35);
-    const challengeQuota = Math.max(1, count - easyQuota - midQuota);
-
-    const easy = shuffleArray(pool.filter((q) => q.difficulty === "Dễ")).slice(0, easyQuota);
-    const mid = shuffleArray(pool.filter((q) => q.difficulty === "Vừa sức")).slice(0, midQuota);
-    const challenge = shuffleArray(pool.filter((q) => q.difficulty === "Thử thách")).slice(0, challengeQuota);
-
-    const picked = [...easy, ...mid, ...challenge];
+    const picked = Object.entries(mix).flatMap(([difficulty, ratio]) =>
+      shuffleArray(pool.filter((q) => q.difficulty === difficulty)).slice(0, Math.round(count * ratio))
+    );
     const pickedIds = new Set(picked.map((q) => q.id));
 
     if (picked.length < count) {
@@ -266,38 +268,27 @@
   }
 
   function buildSessionQuestions(mode) {
-    const totalAvailable = ALL_QUESTIONS.length;
-    if (totalAvailable === 0) return [];
-
-    // Chế độ toàn bộ kho 40 câu: luôn xáo ngẫu nhiên toàn bộ
-    if (mode === "all") {
-      const fullShuffled = shuffleArray(ALL_QUESTIONS);
-      state.seenIds = new Set(fullShuffled.map((q) => q.id));
-      saveSeenIds(state.seenIds);
-      return fullShuffled.map(prepareQuestion);
-    }
-
-    const targetCount = Math.min(mode === "15" ? 15 : 10, totalAvailable);
-    const unseen = ALL_QUESTIONS.filter((q) => !state.seenIds.has(q.id));
+    const { count, mix } = MISSIONS[mode];
+    const pool = getMissionPool(mode);
+    const targetCount = Math.min(count, pool.length);
+    const unseen = pool.filter((q) => !state.seenIds.has(q.id));
     let selected = [];
 
     if (unseen.length >= targetCount) {
-      selected = pickBalancedRandom(unseen, targetCount);
+      selected = pickBalancedRandom(unseen, targetCount, mix);
     } else {
       // Lấy hết câu chưa gặp rồi quay vòng bộ câu còn lại (ưu tiên tránh trùng ngay lượt trước)
       const prevRoundIds = new Set(state.questions.map((q) => q.id));
-      selected = shuffleArray(unseen);
-      const selectedIds = new Set(selected.map((q) => q.id));
-      const needed = targetCount - selected.length;
+      const selectedIds = new Set(unseen.map((q) => q.id));
+      const needed = targetCount - unseen.length;
 
-      let refillPool = ALL_QUESTIONS.filter((q) => !selectedIds.has(q.id) && !prevRoundIds.has(q.id));
+      let refillPool = pool.filter((q) => !selectedIds.has(q.id) && !prevRoundIds.has(q.id));
       if (refillPool.length < needed) {
-        refillPool = ALL_QUESTIONS.filter((q) => !selectedIds.has(q.id));
+        refillPool = pool.filter((q) => !selectedIds.has(q.id));
       }
-      const extras = pickBalancedRandom(refillPool, needed);
-      selected = shuffleArray([...selected, ...extras]);
-      // Làm mới bộ nhớ đã gặp sau khi xoay vòng hết kho
-      state.seenIds = new Set();
+      selected = shuffleArray([...unseen, ...pickBalancedRandom(refillPool, needed, mix)]);
+      // Hết kho của nhiệm vụ này: chỉ làm mới các câu thuộc nhiệm vụ này
+      pool.forEach((q) => state.seenIds.delete(q.id));
     }
 
     selected.forEach((q) => state.seenIds.add(q.id));
@@ -469,7 +460,7 @@
     confettiRaf = requestAnimationFrame(step);
   }
 
-  // SVG 3D Printer Mini Layer Renderer (Tháp nhựa cầu vồng tự co giãn cho 10, 15 và 40 câu)
+  // SVG 3D Printer Mini Layer Renderer (Tháp nhựa cầu vồng tự co giãn theo số câu)
   function renderMiniPrinter() {
     const total = state.questions.length || 1;
     const completed = state.history.length;
@@ -774,12 +765,14 @@
     els.saveScoreBtn.textContent = "Lưu điểm";
     els.saveScoreHint.textContent = "Nhập tên của em để ghi danh trên máy này.";
 
-    const remainingNew = ALL_QUESTIONS.filter((q) => !state.seenIds.has(q.id)).length;
+    const pool = getMissionPool(state.mode);
+    const missionLabel = MISSIONS[state.mode].label;
+    const remainingNew = pool.filter((q) => !state.seenIds.has(q.id)).length;
     if (els.poolStatusBanner) {
       els.poolStatusBanner.textContent =
         remainingNew > 0
-          ? `Kho ${ALL_QUESTIONS.length} câu hỏi · Còn ${remainingNew} câu mới chưa gặp — bấm "Chơi lượt mới" để bốc ngẫu nhiên bộ câu hỏi khác!`
-          : `Em đã khám phá trọn bộ ${ALL_QUESTIONS.length}/${ALL_QUESTIONS.length} câu! Bấm "Chơi lượt mới" để hệ thống xáo trộn ngẫu nhiên lại toàn kho.`;
+          ? `${missionLabel} có ${pool.length} câu hỏi · Còn ${remainingNew} câu mới chưa gặp — bấm "Chơi lượt mới" để bốc ngẫu nhiên bộ câu hỏi khác!`
+          : `Em đã khám phá trọn bộ ${pool.length}/${pool.length} câu của ${missionLabel}! Bấm "Chơi lượt mới" để hệ thống xáo trộn ngẫu nhiên lại từ đầu.`;
     }
 
     els.reviewList.classList.add("hidden");
@@ -866,10 +859,8 @@
       const row = document.createElement("div");
       row.className = `lb-row ${idx === 0 ? "is-top-1" : ""}`;
       const rankDisplay = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : String(idx + 1);
-      const modeLabel =
-        entry.mode === "all"
-          ? `${entry.total} câu toàn kho`
-          : `${entry.total} câu ngẫu nhiên`;
+      // Điểm lưu từ phiên bản cũ (10/15/40 câu) không có nhiệm vụ
+      const modeLabel = `${MISSIONS[entry.mode]?.label ?? "Ngẫu nhiên"} · ${entry.total} câu`;
       row.innerHTML = `
         <div class="lb-rank">${rankDisplay}</div>
         <div>
@@ -889,10 +880,7 @@
   // Question Bank / Host Sheet Modal
   function renderBankModal() {
     const showAnswers = els.showBankAnswersToggle.checked;
-    const filtered =
-      state.bankFilter === "all"
-        ? ALL_QUESTIONS
-        : ALL_QUESTIONS.filter((q) => q.difficulty === state.bankFilter);
+    const filtered = state.bankFilter === "all" ? ALL_QUESTIONS : getMissionPool(state.bankFilter);
 
     if (els.bankTitle) {
       els.bankTitle.textContent = `Kho ${ALL_QUESTIONS.length} Câu Hỏi & Ví Dụ Máy In 3D (Đang xem ${filtered.length} câu)`;
@@ -987,20 +975,15 @@
     if (els.brandPoolTag) {
       els.brandPoolTag.textContent = `KHO ${ALL_QUESTIONS.length} CÂU NGẪU NHIÊN · CẤP 2`;
     }
-    if (els.modeAllBtn) {
-      els.modeAllBtn.textContent = `${ALL_QUESTIONS.length} câu`;
-    }
-    els.mode10Btn.classList.toggle("is-active", mode === "10");
-    els.mode15Btn.classList.toggle("is-active", mode === "15");
-    els.modeAllBtn.classList.toggle("is-active", mode === "all");
+    els.modeEasyBtn.classList.toggle("is-active", mode === "easy");
+    els.modeHardBtn.classList.toggle("is-active", mode === "hard");
 
     renderQuestion();
   }
 
   // Event Listeners
-  els.mode10Btn.addEventListener("click", () => startNewGame({ mode: "10" }));
-  els.mode15Btn.addEventListener("click", () => startNewGame({ mode: "15" }));
-  els.modeAllBtn.addEventListener("click", () => startNewGame({ mode: "all" }));
+  els.modeEasyBtn.addEventListener("click", () => startNewGame({ mode: "easy" }));
+  els.modeHardBtn.addEventListener("click", () => startNewGame({ mode: "hard" }));
 
   els.restartTopBtn.addEventListener("click", () => {
     startNewGame({ mode: state.mode });
@@ -1170,6 +1153,6 @@
     }
   });
 
-  // Init — Mặc định 10 câu ngẫu nhiên từ kho 40 câu (bấm Đổi câu mới hoặc Chơi lại sẽ bốc bộ mới!)
-  startNewGame({ mode: "10" });
+  // Init — Mặc định vào Nhiệm vụ Dễ (bấm Đổi câu mới hoặc Chơi lại sẽ bốc bộ mới!)
+  startNewGame({ mode: "easy" });
 })();

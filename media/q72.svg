@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg_72" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FAF9F4" /><stop offset="100%" stop-color="#EDE9DE" /></linearGradient>
+    <linearGradient id="org_72" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FB923C" /><stop offset="100%" stop-color="#EA580C" /></linearGradient>
+    <linearGradient id="teal_72" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2DD4BF" /><stop offset="100%" stop-color="#0F766E" /></linearGradient>
+    <linearGradient id="blue_72" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60A5FA" /><stop offset="100%" stop-color="#2563EB" /></linearGradient>
+    <filter id="sh_72" x="-15%" y="-15%" width="130%" height="135%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1E293B" flood-opacity="0.18" /></filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg_72)" />
+  <g stroke="#1E293B" stroke-opacity="0.045" stroke-width="1">
+    <path d="M96 0v540M192 0v540M288 0v540M384 0v540M480 0v540M576 0v540M672 0v540M768 0v540M864 0v540" />
+    <path d="M0 90h960M0 180h960M0 270h960M0 360h960M0 450h960" />
+  </g>
+  <g filter="url(#sh_72)">
+    <rect x="130" y="440" width="340" height="24" rx="8" fill="#1F232B" /><rect x="190.0" y="420" width="220.0" height="17" rx="5" fill="#EA580C" /><rect x="190.0" y="400" width="220.0" height="17" rx="5" fill="#FB923C" /><rect x="190.0" y="380" width="220.0" height="17" rx="5" fill="#EA580C" /><rect x="190.0" y="360" width="220.0" height="17" rx="5" fill="#FB923C" /><rect x="190.0" y="340" width="220.0" height="17" rx="5" fill="#EA580C" /><rect x="190.0" y="320" width="220.0" height="17" rx="5" fill="#FB923C" /><rect x="190.0" y="300" width="220.0" height="17" rx="5" fill="#EA580C" /><rect x="190.0" y="280" width="220.0" height="17" rx="5" fill="#FB923C" /><rect x="190.0" y="260" width="220.0" height="17" rx="5" fill="#EA580C" /><rect x="190.0" y="240" width="220.0" height="17" rx="5" fill="#FB923C" /><rect x="190.0" y="220" width="220.0" height="17" rx="5" fill="#EA580C" /><rect x="190.0" y="200" width="220.0" height="17" rx="5" fill="#FB923C" /><rect x="190.0" y="180" width="220.0" height="17" rx="5" fill="#EA580C" /><rect x="190.0" y="160" width="220.0" height="17" rx="5" fill="#FB923C" /><rect x="190.0" y="140" width="220.0" height="17" rx="5" fill="#EA580C" /><rect x="190.0" y="120" width="220.0" height="17" rx="5" fill="#FB923C" /><path d="M150 122V438M132 122h36M132 438h36" stroke="#2563EB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" /><text x="80" y="290" font-family="'Be Vietnam Pro','Segoe UI',Arial,sans-serif" font-size="30" font-weight="800" fill="#2563EB" text-anchor="middle">20 mm</text><circle cx="680" cy="270" r="150" fill="#FFF7ED" stroke="#475569" stroke-width="12"/><rect x="570" y="196" width="220" height="40" rx="20" fill="#FB923C" /><rect x="550" y="240" width="260" height="64" rx="30" fill="url(#org_72)" /><rect x="570" y="308" width="220" height="40" rx="20" fill="#FB923C" /><path d="M410 240L532 254" stroke="#475569" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="8 10"/><text x="680" y="284" font-family="'Be Vietnam Pro','Segoe UI',Arial,sans-serif" font-size="34" font-weight="800" fill="#FFFFFF" text-anchor="middle">0,2 mm</text>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg_95" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FAF9F4" /><stop offset="100%" stop-color="#EDE9DE" /></linearGradient>
+    <linearGradient id="org_95" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FB923C" /><stop offset="100%" stop-color="#EA580C" /></linearGradient>
+    <linearGradient id="teal_95" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2DD4BF" /><stop offset="100%" stop-color="#0F766E" /></linearGradient>
+    <linearGradient id="blue_95" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60A5FA" /><stop offset="100%" stop-color="#2563EB" /></linearGradient>
+    <filter id="sh_95" x="-15%" y="-15%" width="130%" height="135%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1E293B" flood-opacity="0.18" /></filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg_95)" />
+  <g stroke="#1E293B" stroke-opacity="0.045" stroke-width="1">
+    <path d="M96 0v540M192 0v540M288 0v540M384 0v540M480 0v540M576 0v540M672 0v540M768 0v540M864 0v540" />
+    <path d="M0 90h960M0 180h960M0 270h960M0 360h960M0 450h960" />
+  </g>
+  <g filter="url(#sh_95)">
+    <rect x="150" y="420" width="660" height="24" rx="8" fill="#1F232B" /><path d="M190 340Q480 470 770 340L758 250Q480 340 202 250Z" fill="url(#org_95)" /><path d="M230 210L341.5 227.2" stroke="#2563EB" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none" /><polygon points="360,230 335.2,211.1 330.7,240.6" fill="#2563EB" /><path d="M730 210L618.5 227.2" stroke="#2563EB" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none" /><polygon points="600,230 629.3,240.6 624.8,211.1" fill="#2563EB" /><path d="M196 356V410M764 356V410" stroke="#DC2626" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" /><text x="480" y="190" font-family="'Be Vietnam Pro','Segoe UI',Arial,sans-serif" font-size="38" font-weight="800" fill="#2563EB" text-anchor="middle">nguội dần</text>
+  </g>
+</svg>

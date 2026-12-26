@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg_81" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FAF9F4" /><stop offset="100%" stop-color="#EDE9DE" /></linearGradient>
+    <linearGradient id="org_81" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FB923C" /><stop offset="100%" stop-color="#EA580C" /></linearGradient>
+    <linearGradient id="teal_81" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2DD4BF" /><stop offset="100%" stop-color="#0F766E" /></linearGradient>
+    <linearGradient id="blue_81" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60A5FA" /><stop offset="100%" stop-color="#2563EB" /></linearGradient>
+    <filter id="sh_81" x="-15%" y="-15%" width="130%" height="135%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1E293B" flood-opacity="0.18" /></filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg_81)" />
+  <g stroke="#1E293B" stroke-opacity="0.045" stroke-width="1">
+    <path d="M96 0v540M192 0v540M288 0v540M384 0v540M480 0v540M576 0v540M672 0v540M768 0v540M864 0v540" />
+    <path d="M0 90h960M0 180h960M0 270h960M0 360h960M0 450h960" />
+  </g>
+  <g filter="url(#sh_81)">
+    <rect x="140" y="60" width="680" height="420" rx="24" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="5"/><rect x="140" y="60" width="680" height="54" rx="24" fill="#2563EB" /><circle cx="176" cy="87" r="9" fill="#FFFFFF" /><circle cx="204" cy="87" r="9" fill="#FFFFFF" /><circle cx="232" cy="87" r="9" fill="#FFFFFF" /><rect x="180" y="150" width="280" height="290" rx="16" fill="#FFF7ED" /><polygon points="320,190 420,250 420,350 320,410 220,350 220,250" fill="url(#org_81)" /><circle cx="530" cy="200" r="32" fill="url(#teal_81)" /><text x="576" y="211" font-family="'Be Vietnam Pro','Segoe UI',Arial,sans-serif" font-size="28" font-weight="800" fill="#334155" text-anchor="start">Tác giả: Minh</text><rect x="500" y="280" width="270" height="80" rx="16" fill="#F3E8FF" stroke="#7C3AED" stroke-width="5"/><text x="635" y="332" font-family="'Be Vietnam Pro','Segoe UI',Arial,sans-serif" font-size="34" font-weight="800" fill="#7C3AED" text-anchor="middle">Giấy phép</text><rect x="500" y="384" width="180" height="40" rx="10" fill="#E2E8F0" /><ellipse cx="636" cy="262" rx="186" ry="130" stroke="#DC2626" stroke-width="8" stroke-dasharray="16 12" fill="none"/>
+  </g>
+</svg>

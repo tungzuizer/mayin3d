@@ -42,20 +42,17 @@
         </div>
         <div class="brand-text">
           <h1>Trải Nghiệm Máy In 3D</h1>
-          <span class="brand-tag" id="brandPoolTag">KHO 40 CÂU NGẪU NHIÊN · CẤP 2</span>
+          <span class="brand-tag" id="brandPoolTag">KHO 100 CÂU NGẪU NHIÊN · CẤP 2</span>
         </div>
       </div>
 
       <nav class="topbar-actions" aria-label="Điều khiển trò chơi">
-        <div class="mode-switch" role="group" aria-label="Chọn số lượng câu hỏi ngẫu nhiên">
-          <button type="button" class="mode-btn is-active" data-mode="10" id="mode10Btn">
-            10 câu
+        <div class="mode-switch" role="group" aria-label="Chọn nhiệm vụ">
+          <button type="button" class="mode-btn is-active" id="modeEasyBtn">
+            Nhiệm vụ Dễ<small>10 câu</small>
           </button>
-          <button type="button" class="mode-btn" data-mode="15" id="mode15Btn">
-            15 câu
-          </button>
-          <button type="button" class="mode-btn" data-mode="all" id="modeAllBtn">
-            40 câu
+          <button type="button" class="mode-btn" id="modeHardBtn">
+            Nhiệm vụ Khó<small>20 câu</small>
           </button>
         </div>
 
@@ -116,7 +113,7 @@
             </g>
           </svg>
           <div class="printer-caption">
-            <span class="mono-label" id="layerCounterText">LỚP 01/15</span>
+            <span class="mono-label" id="layerCounterText">LỚP 01/10</span>
             <span class="temp-pill">210°C</span>
           </div>
         </div>
@@ -125,7 +122,7 @@
           <div class="metric-block metric-progress">
             <div class="metric-head">
               <span class="metric-label">Tiến độ</span>
-              <span class="metric-value mono" id="progressText">Câu 1 / 15</span>
+              <span class="metric-value mono" id="progressText">Câu 1 / 10</span>
             </div>
             <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarWrap">
               <div class="progress-fill" id="progressFill"></div>
@@ -372,7 +369,7 @@
     <div class="modal-card modal-wide">
       <div class="modal-header">
         <div>
-          <h3 id="bankTitle">Kho 40 Câu Hỏi &amp; Ví Dụ Máy In 3D (Cấp 2)</h3>
+          <h3 id="bankTitle">Kho 100 Câu Hỏi &amp; Ví Dụ Máy In 3D (Cấp 2)</h3>
           <p class="modal-desc">Câu hỏi đơn giản kèm hình ảnh, video mô phỏng &amp; ví dụ gần gũi cho học sinh THCS. Sửa trong <code>questions.js</code> hoặc bấm in phiếu.</p>
         </div>
         <button type="button" class="close-btn" data-close-modal="bankModal" aria-label="Đóng">✕</button>
@@ -383,11 +380,10 @@
             <input type="checkbox" id="showBankAnswersToggle" checked />
             <span>Hiện đáp án &amp; ví dụ</span>
           </label>
-          <div class="bank-filter-group" id="bankFilterGroup" role="group" aria-label="Lọc độ khó">
+          <div class="bank-filter-group" id="bankFilterGroup" role="group" aria-label="Lọc theo nhiệm vụ">
             <button type="button" class="bank-filter-btn is-active" data-filter="all">Tất cả</button>
-            <button type="button" class="bank-filter-btn" data-filter="Dễ">Dễ</button>
-            <button type="button" class="bank-filter-btn" data-filter="Vừa sức">Vừa sức</button>
-            <button type="button" class="bank-filter-btn" data-filter="Thử thách">Thử thách</button>
+            <button type="button" class="bank-filter-btn" data-filter="easy">Nhiệm vụ Dễ</button>
+            <button type="button" class="bank-filter-btn" data-filter="hard">Nhiệm vụ Khó</button>
           </div>
         </div>
         <button type="button" class="secondary-btn small-btn" id="printBankBtn">In bộ câu hỏi</button>

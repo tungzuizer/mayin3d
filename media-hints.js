@@ -76,6 +76,108 @@
     ctx.restore();
   }
 
+  // --- Hàm vẽ dùng chung cho các cảnh 41–100 ---
+  const clamp01 = (t) => Math.max(0, Math.min(1, t));
+
+  function fillBox(ctx, x, y, w, h, r, color) {
+    roundRect(ctx, x, y, w, h, r);
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+
+  function drawPoly(ctx, points, color) {
+    ctx.beginPath();
+    points.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+
+  function drawPath(ctx, points, color, width = 3, dash = []) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.setLineDash(dash);
+    ctx.beginPath();
+    points.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawDot(ctx, x, y, r, color) {
+    ctx.beginPath();
+    ctx.arc(x, y, Math.max(0, r), 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+
+  function drawArrow(ctx, x1, y1, x2, y2, color, width = 4) {
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    const s = 5 + width * 1.6;
+    drawPath(ctx, [[x1, y1], [x2 - Math.cos(a) * s * 0.7, y2 - Math.sin(a) * s * 0.7]], color, width);
+    drawPoly(
+      ctx,
+      [
+        [x2, y2],
+        [x2 - Math.cos(a - 0.5) * s, y2 - Math.sin(a - 0.5) * s],
+        [x2 - Math.cos(a + 0.5) * s, y2 - Math.sin(a + 0.5) * s]
+      ],
+      color
+    );
+  }
+
+  function drawText(ctx, text, x, y, size = 13, color = "#334155", align = "center") {
+    ctx.save();
+    ctx.font = `700 ${size}px 'Be Vietnam Pro', 'Segoe UI', sans-serif`;
+    ctx.fillStyle = color;
+    ctx.textAlign = align;
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, x, y);
+    ctx.restore();
+  }
+
+  function drawGear(ctx, cx, cy, r, angle, color, hole = "#FAF9F5") {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(angle);
+    ctx.fillStyle = color;
+    for (let i = 0; i < 10; i++) {
+      ctx.rotate(Math.PI / 5);
+      ctx.fillRect(-r * 0.14, -r * 1.18, r * 0.28, r * 0.4);
+    }
+    ctx.restore();
+    drawDot(ctx, cx, cy, r, color);
+    drawDot(ctx, cx, cy, r * 0.34, hole);
+  }
+
+  function drawDivider(ctx, w, h) {
+    drawPath(ctx, [[w / 2, 46], [w / 2, h - 22]], "#D6D3C9", 1.5, [5, 6]);
+  }
+
+  // Cảnh dạng thẻ: các bước hiện lần lượt (dùng cho câu tính toán, quy tắc)
+  function stepCards(title, titleColor, cards) {
+    return (ctx, w, h, p) => {
+      drawGridBg(ctx, w, h);
+      const gap = 14;
+      const cw = (w - 40 - gap * (cards.length - 1)) / cards.length;
+      cards.forEach((card, i) => {
+        const t = clamp01(p * (cards.length + 1.2) - i);
+        ctx.save();
+        ctx.globalAlpha = 0.18 + 0.82 * t;
+        const x = 20 + i * (cw + gap);
+        const y = 66 + (1 - t) * 10;
+        fillBox(ctx, x, y, cw, 132, 14, "#FFFFFF");
+        fillBox(ctx, x, y, cw, 8, 4, card.color);
+        drawText(ctx, card.big, x + cw / 2, y + 56, card.size || 24, card.color);
+        drawText(ctx, card.small, x + cw / 2, y + 98, 12.5, "#475569");
+        ctx.restore();
+      });
+      drawBadge(ctx, title, 16, 14, titleColor);
+    };
+  }
+
   const SCENES = {
     // 1. Xây chồng từng lớp nhựa từ dưới lên
     layers(ctx, w, h, p) {
@@ -1897,6 +1999,804 @@
       ctx.restore();
 
       drawBadge(ctx, `1 chiếc máy nhỏ · Đổi bản vẽ → In ngay: ${items[phase]}!`, 16, 14, colors[phase]);
+    },
+
+    // ===== Cảnh mô phỏng cho câu 41–100 =====
+
+    // 43. So sánh độ to của sợi nhựa và que tăm
+    filament_size(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const close = clamp01(p * 2.2);
+      const rows = [
+        { y: 98, t: 20, c: "#D6B98C", label: "Que tăm: khoảng 2 mm" },
+        { y: 178, t: 17.5, c: "#EA580C", label: "Sợi nhựa in 3D: ? mm" }
+      ];
+      rows.forEach((r) => {
+        fillBox(ctx, 30, r.y - r.t / 2, 250, r.t, r.t / 2, r.c);
+        const gap = r.t / 2 + (1 - close) * 18;
+        fillBox(ctx, 210, r.y - gap - 9, 34, 9, 2, "#475569");
+        fillBox(ctx, 210, r.y + gap, 34, 9, 2, "#475569");
+        drawText(ctx, r.label, 300, r.y, 13, "#334155", "left");
+      });
+      drawBadge(ctx, "Kẹp thước đo để so sánh độ to (đã phóng to 10 lần)", 16, 14);
+    },
+
+    // 44. Gửi file từ máy tính sang máy in
+    send_file(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      fillBox(ctx, 34, 92, 116, 78, 8, "#1F232B");
+      fillBox(ctx, 41, 99, 102, 64, 4, "#DBEAFE");
+      fillBox(ctx, 22, 172, 140, 9, 4, "#64748B");
+      fillBox(ctx, 340, 72, 108, 118, 12, "#1F232B");
+      fillBox(ctx, 351, 86, 86, 84, 8, "#FAF9F5");
+      fillBox(ctx, 358, 156, 72, 8, 3, "#334155");
+      const t = (p * 2) % 1;
+      const wifi = p < 0.5;
+      const x = 160 + t * 172;
+      const y = wifi ? 116 - Math.sin(t * Math.PI) * 42 : 166;
+      if (!wifi) drawPath(ctx, [[162, 176], [338, 176]], "#CBD5E1", 4);
+      fillBox(ctx, x - 13, y - 17, 26, 32, 4, wifi ? "#2563EB" : "#EA580C");
+      drawText(ctx, wifi ? "3D" : "USB", x, y, wifi ? 11 : 10, "#FFFFFF");
+      const done = clamp01((t - 0.8) * 5);
+      if (done > 0) drawPoly(ctx, [[394, 150 - done * 34], [416, 155], [372, 155]], "#EA580C");
+      drawBadge(ctx, wifi ? "Cách 1: gửi không dây" : "Cách 2: cắm thiết bị lưu trữ", 16, 14, wifi ? "#2563EB" : "#C2410C");
+    },
+
+    // 45. Hơi nhựa bay ra cửa sổ
+    vent_air(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      fillBox(ctx, 330, 54, 122, 132, 6, "#94A3B8");
+      fillBox(ctx, 338, 62, 106, 116, 4, "#BAE6FD");
+      drawPath(ctx, [[391, 62], [391, 178]], "#94A3B8", 5);
+      drawDot(ctx, 424, 84, 11, "#FACC15");
+      fillBox(ctx, 46, 128, 104, 82, 10, "#1F232B");
+      fillBox(ctx, 57, 140, 82, 56, 6, "#FAF9F5");
+      fillBox(ctx, 82, 168, 32, 24, 4, "#EA580C");
+      for (let i = 0; i < 9; i++) {
+        const t = (p * 1.6 + i / 9) % 1;
+        ctx.globalAlpha = 0.55 * (1 - t * 0.6);
+        drawDot(ctx, 98 + t * 300, 124 - Math.sin(t * Math.PI) * 46 + Math.sin(i * 2 + t * 9) * 7, 6 + t * 7, "#94A3B8");
+      }
+      ctx.globalAlpha = 1;
+      drawArrow(ctx, 214, 118, 304, 118, "#0EA5E9", 5);
+      drawBadge(ctx, "Phòng thoáng: hơi nhựa nóng bay ra ngoài", 16, 14, "#0F766E");
+    },
+
+    // 46. Máy bốc khói: giữ khoảng cách và ngắt điện
+    stop_unplug(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      fillBox(ctx, 60, 112, 116, 98, 12, "#1F232B");
+      fillBox(ctx, 72, 126, 92, 66, 6, "#FAF9F5");
+      const off = clamp01((p - 0.45) * 4);
+      for (let i = 0; i < 6; i++) {
+        const t = (p * 2 + i / 6) % 1;
+        ctx.globalAlpha = (1 - t) * (1 - off * 0.9) * 0.8;
+        drawDot(ctx, 118 + Math.sin(i + t * 7) * 15, 108 - t * 62, 8 + t * 12, "#64748B");
+      }
+      ctx.globalAlpha = 1;
+      const px = 330 - off * 46;
+      drawPath(ctx, [[176, 186], [236, 200], [px - 22, 150]], "#334155", 5);
+      fillBox(ctx, px - 24, 134, 36, 32, 7, "#EA580C");
+      fillBox(ctx, px + 12, 141, 14, 5, 1, "#475569");
+      fillBox(ctx, px + 12, 154, 14, 5, 1, "#475569");
+      fillBox(ctx, 356, 112, 62, 76, 10, "#E2E8F0");
+      drawDot(ctx, 376, 144, 4, "#334155");
+      drawDot(ctx, 376, 157, 4, "#334155");
+      drawBadge(ctx, off < 0.5 ? "Nguy hiểm! Không chạm vào máy" : "Người lớn ngắt điện, khói tan dần", 16, 14, off < 0.5 ? "#DC2626" : "#0F766E");
+    },
+
+    // 47 & 65. Động cơ quay từng nấc, kéo dây đai
+    belt_drive(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const steps = 24;
+      const raw = (0.5 - 0.5 * Math.cos(p * Math.PI * 2)) * steps;
+      const s = Math.floor(raw) / steps;
+      const ang = s * Math.PI * 4;
+      drawPath(ctx, [[96, 100], [384, 100]], "#1F232B", 6, [6, 4]);
+      drawPath(ctx, [[96, 160], [384, 160]], "#1F232B", 6, [6, 4]);
+      fillBox(ctx, 52, 86, 88, 88, 12, "#CBD5E1");
+      drawGear(ctx, 96, 130, 27, ang, "#2563EB");
+      drawGear(ctx, 384, 130, 27, ang, "#0D9488");
+      const x = 160 + s * 150;
+      fillBox(ctx, x, 84, 52, 34, 8, "#EA580C");
+      drawPoly(ctx, [[x + 18, 118], [x + 34, 118], [x + 28, 132], [x + 24, 132]], "#D97706");
+      drawText(ctx, `Nấc ${Math.floor(raw)}`, 96, 194, 13, "#1D4ED8");
+      drawBadge(ctx, "Động cơ quay từng nấc nhỏ, kéo dây đai chạy", 16, 14, "#2563EB");
+    },
+
+    // 51. Thước đo chiều dài món đồ
+    ruler_mm(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      fillBox(ctx, 34, 150, 412, 54, 8, "#FDE68A");
+      for (let i = 0; i <= 40; i++) {
+        const big = i % 10 === 0;
+        drawPath(ctx, [[48 + i * 9.6, 150], [48 + i * 9.6, big ? 172 : i % 5 === 0 ? 166 : 161]], "#92400E", big ? 2.2 : 1.2);
+        if (big) drawText(ctx, String(i / 10), 48 + i * 9.6, 186, 13, "#92400E");
+      }
+      const n = Math.round(clamp01(p * 1.4) * 25);
+      fillBox(ctx, 48, 100, Math.max(6, n * 9.6), 46, 5, "#EA580C");
+      drawText(ctx, `${n} vạch nhỏ`, 60 + n * 9.6, 122, 15, "#C2410C", "left");
+      drawBadge(ctx, "Đếm từng vạch nhỏ nhất trên cây thước", 16, 14, "#B45309");
+    },
+
+    // 52. So chiều dài đồ vật với cạnh bàn in
+    bed_fit(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const k = 3.1;
+      fillBox(ctx, 34, 56, 22 * k + 6, 158, 6, "#1F232B");
+      drawPath(ctx, [[34 + 22 * k + 6, 50], [34 + 22 * k + 6, 220]], "#DC2626", 2, [6, 5]);
+      drawText(ctx, "Cạnh bàn in: 22 cm", 114, 212, 11.5, "#DC2626", "left");
+      const items = [["Hộp bút 20 cm", 20, "#0D9488"], ["Thước 50 cm", 50, "#D97706"], ["Cây chổi 100 cm", 100, "#7C3AED"], ["Mặt bàn 120 cm", 120, "#64748B"]];
+      items.forEach(([name, len, c], i) => {
+        const t = clamp01(p * 5.5 - i);
+        const y = 68 + i * 34;
+        fillBox(ctx, 37, y, Math.max(4, len * k * t), 18, 5, c);
+        if (t > 0.6) drawText(ctx, name, len > 60 ? 48 : 46 + len * k, y + 9, 11.5, len > 60 ? "#FFFFFF" : c, "left");
+      });
+      drawBadge(ctx, "Vật nào không vượt qua vạch đỏ?", 16, 14);
+    },
+
+    // 59. Chà nhám làm mịn bề mặt
+    sanding(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const smooth = clamp01(p * 1.25);
+      const base = 150;
+      const pts = [[70, 206], [70, base]];
+      for (let x = 70; x <= 410; x += 10) {
+        const amp = 9 * (1 - smooth);
+        pts.push([x, base - ((x / 10) % 2 === 0 ? amp : 0)]);
+      }
+      pts.push([410, 206]);
+      drawPoly(ctx, pts, smooth > 0.95 ? "#0EA5E9" : "#F97316");
+      const x = 240 + Math.sin(p * Math.PI * 14) * 120;
+      if (smooth < 1) {
+        fillBox(ctx, x - 40, base - 44, 80, 26, 6, "#B45309");
+        fillBox(ctx, x - 40, base - 20, 80, 8, 2, "#78350F");
+        for (let i = 0; i < 5; i++) drawDot(ctx, x - 34 + i * 17, base - 4 + ((p * 90 + i * 7) % 22), 2, "#FDBA74");
+      }
+      drawBadge(ctx, smooth < 1 ? "Chà nhẹ: các gợn vân mòn dần" : "Mịn rồi! Giờ tô màu được", 16, 14, "#B45309");
+    },
+
+    // 60. Khối trụ rỗng khoét lỗ
+    hole_tool(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const drop = clamp01(p * 2.4);
+      const cut = p > 0.62;
+      fillBox(ctx, 120, 112, 240, 86, 34, "#EA580C");
+      drawText(ctx, "TÊN EM", 272, 155, 26, "#FFF7ED");
+      const y = 54 + drop * 101;
+      if (cut) {
+        drawDot(ctx, 168, 155, 20, "#C2410C");
+        drawDot(ctx, 168, 157, 18, "#FAF9F5");
+      } else {
+        ctx.globalAlpha = 0.75;
+        drawDot(ctx, 168, y, 20, "#CBD5E1");
+        ctx.globalAlpha = 1;
+        for (let i = -1; i <= 1; i++) drawPath(ctx, [[168 + i * 10 - 7, y + 9], [168 + i * 10 + 7, y - 9]], "#64748B", 2);
+      }
+      drawBadge(ctx, cut ? "Bước 2: gộp hai khối lại, xem kết quả!" : "Bước 1: đặt khối trụ kẻ sọc lên móc khóa", 16, 14, cut ? "#0F766E" : "#475569");
+    },
+
+    // 61 & 99. Đầu phun chạy theo từng dòng lệnh tọa độ
+    gcode_path(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const ox = 236;
+      const oy = 208;
+      const k = 3;
+      const route = [[10, 10], [60, 10], [60, 40], [35, 40], [10, 25], [10, 10]];
+      fillBox(ctx, 18, 50, 168, 170, 10, "#1F232B");
+      const prog = clamp01(p * 1.08) * (route.length - 1);
+      const seg = Math.min(route.length - 2, Math.floor(prog));
+      const t = prog - seg;
+      route.slice(1).forEach(([x, y], i) => {
+        if (i === seg) fillBox(ctx, 24, 62 + i * 30, 156, 24, 5, "#EA580C");
+        drawText(ctx, `X${x} Y${y}`, 40, 74 + i * 30, 15, i === seg ? "#FFFFFF" : "#94A3B8", "left");
+      });
+      drawArrow(ctx, ox, oy, 462, oy, "#DC2626", 3);
+      drawArrow(ctx, ox, oy, ox, 54, "#0D9488", 3);
+      drawText(ctx, "X", 456, oy + 14, 13, "#DC2626");
+      drawText(ctx, "Y", ox - 14, 60, 13, "#0D9488");
+      const P = ([x, y]) => [ox + x * k, oy - y * k];
+      const cur = [route[seg][0] + (route[seg + 1][0] - route[seg][0]) * t, route[seg][1] + (route[seg + 1][1] - route[seg][1]) * t];
+      drawPath(ctx, [...route.slice(0, seg + 1), cur].map(P), "#F97316", 6);
+      const [nx, ny] = P(cur);
+      drawDot(ctx, nx, ny, 8, "#1F232B");
+      drawDot(ctx, nx, ny, 4, "#FACC15");
+      drawBadge(ctx, "Máy đọc từng dòng và đi tới đúng tọa độ", 16, 14);
+    },
+
+    // 62 & 63. Ruột thưa → ruột đặc
+    infill_percent(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      [10, 20, 50].forEach((pct, i) => {
+        const x = 40 + i * 142;
+        const t = clamp01(p * 3.8 - i);
+        fillBox(ctx, x, 66, 116, 116, 8, "#EA580C");
+        fillBox(ctx, x + 9, 75, 98, 98, 3, "#FFF7ED");
+        const n = [2, 4, 9][i];
+        for (let k = 1; k <= n; k++) {
+          const o = (98 / (n + 1)) * k;
+          drawPath(ctx, [[x + 9 + o, 75], [x + 9 + o, 75 + 98 * t]], "#FB923C", 3.4);
+          drawPath(ctx, [[x + 9, 75 + o], [x + 9 + 98 * t, 75 + o]], "#FB923C", 3.4);
+        }
+        drawText(ctx, `${pct}%`, x + 58, 204, 17, "#C2410C");
+      });
+      drawBadge(ctx, "Cắt đôi để nhìn phần ruột bên trong", 16, 14, "#C2410C");
+    },
+
+    // 64. Bánh răng kẹp và đẩy sợi nhựa
+    extruder_gear(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      fillBox(ctx, 233, 40, 14, 142, 3, "#EA580C");
+      for (let i = 0; i < 8; i++) {
+        const y = 44 + ((i * 18 + p * 144) % 136);
+        drawPath(ctx, [[235, y], [245, y]], "#7C2D12", 2);
+      }
+      drawGear(ctx, 196, 110, 33, p * Math.PI * 4, "#475569");
+      drawGear(ctx, 284, 110, 33, -p * Math.PI * 4, "#64748B");
+      fillBox(ctx, 212, 168, 56, 18, 4, "#1F232B");
+      drawPoly(ctx, [[226, 186], [254, 186], [244, 202], [236, 202]], "#D97706");
+      drawPath(ctx, [[240, 203], [240, 216]], "#FB923C", 5);
+      drawArrow(ctx, 356, 70, 356, 160, "#0D9488", 6);
+      drawText(ctx, "đẩy xuống", 372, 116, 13, "#0F766E", "left");
+      drawBadge(ctx, "Hai bánh răng cắn vào sợi nhựa rồi quay đều", 16, 14);
+    },
+
+    // 66. Giữ nhiệt độ quanh mức đã cài
+    thermo_sensor(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const temp = (t) => (t < 0.35 ? 25 + (t / 0.35) * 180 : 200 + Math.sin((t - 0.35) * 40) * 7 * (1 - (t - 0.35)));
+      const X = (t) => 60 + t * 280;
+      const Y = (v) => 206 - (v / 230) * 142;
+      drawPath(ctx, [[60, 60], [60, 206], [344, 206]], "#64748B", 2.5);
+      drawPath(ctx, [[60, Y(200)], [344, Y(200)]], "#0D9488", 2, [6, 5]);
+      drawText(ctx, "mức đã cài", 300, Y(200) - 13, 11.5, "#0F766E");
+      const pts = [];
+      for (let t = 0; t <= p; t += 0.01) pts.push([X(t), Y(temp(t))]);
+      if (pts.length > 1) drawPath(ctx, pts, "#EA580C", 4);
+      const v = temp(p);
+      fillBox(ctx, 370, 74, 88, 104, 14, "#1F232B");
+      drawText(ctx, `${Math.round(v)}°C`, 414, 112, 21, "#FACC15");
+      drawText(ctx, p < 0.33 ? "nung thêm" : v > 200 ? "giảm bớt" : "tăng nhẹ", 414, 146, 12, "#E2E8F0");
+      drawBadge(ctx, "Cảm biến báo nhiệt độ, máy tự điều chỉnh", 16, 14, "#C2410C");
+    },
+
+    // 67. Đầu phun bị nghẹt
+    nozzle_clog(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      fillBox(ctx, 40, 200, 400, 10, 4, "#1F232B");
+      const x = 70 + p * 330;
+      for (let sx = 70; sx < x; sx += 6) {
+        const ok = sx < 180 || (sx > 226 && sx < 246) || (sx > 306 && sx < 316);
+        if (ok) fillBox(ctx, sx, 190, 7, 9, 2, "#F97316");
+      }
+      fillBox(ctx, x - 26, 92, 52, 52, 8, "#475569");
+      fillBox(ctx, x - 7, 70, 14, 76, 2, "#FB923C");
+      drawPoly(ctx, [[x - 22, 144], [x + 22, 144], [x + 6, 186], [x - 6, 186]], "#D97706");
+      drawPoly(ctx, [[x - 9, 144], [x + 9, 144], [x + 3, 184], [x - 3, 184]], "#FDBA74");
+      if (x > 180) drawDot(ctx, x, 168, 6, "#111827");
+      drawBadge(ctx, x < 180 ? "Ban đầu: vệt nhựa liền mạch" : "Có cặn kẹt trong lỗ phun!", 16, 14, x < 180 ? "#0F766E" : "#DC2626");
+    },
+
+    // 68. Kéo tơ giữa hai tháp
+    stringing(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      fillBox(ctx, 60, 208, 360, 10, 4, "#1F232B");
+      const layers = 8;
+      const cur = p * layers;
+      const n = Math.floor(cur);
+      for (let i = 0; i <= Math.min(n, layers - 1); i++) {
+        const y = 196 - i * 14;
+        fillBox(ctx, 96, y, 72, 12, 3, "#EA580C");
+        fillBox(ctx, 312, y, 72, 12, 3, "#EA580C");
+        if (i < n) {
+          ctx.save();
+          ctx.strokeStyle = "#FB923C";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(168, y + 3);
+          ctx.quadraticCurveTo(240, y + 12 + (i % 3) * 5, 312, y + 3);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+      const f = cur - n;
+      const nx = 132 + (n % 2 === 0 ? f : 1 - f) * 216;
+      drawNozzle(ctx, nx, 194 - Math.min(n, layers - 1) * 14);
+      drawBadge(ctx, "Đầu phun bay qua chỗ trống, nhựa nhỏ thành sợi", 16, 14, "#DC2626");
+    },
+
+    // 87. Rút sợi trước khi bay qua khoảng trống
+    retraction(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      fillBox(ctx, 60, 208, 360, 10, 4, "#1F232B");
+      for (let i = 0; i < 4; i++) {
+        fillBox(ctx, 90, 194 - i * 14, 84, 12, 3, "#0D9488");
+        fillBox(ctx, 306, 194 - i * 14, 84, 12, 3, "#0D9488");
+      }
+      const move = clamp01((p - 0.28) / 0.44);
+      const lift = Math.min(clamp01((p - 0.12) / 0.14), 1 - clamp01((p - 0.76) / 0.14));
+      const x = 132 + move * 216;
+      fillBox(ctx, x - 20, 84, 40, 38, 7, "#475569");
+      drawPoly(ctx, [[x - 16, 122], [x + 16, 122], [x + 5, 148], [x - 5, 148]], "#D97706");
+      fillBox(ctx, x - 5, 56, 10, 88 - lift * 34, 3, "#FB923C");
+      if (lift > 0.1 && lift < 1 && p < 0.5) drawArrow(ctx, x + 38, 120, x + 38, 70, "#2563EB", 5);
+      if (lift > 0.1 && lift < 1 && p > 0.5) drawArrow(ctx, x + 38, 70, x + 38, 120, "#EA580C", 5);
+      const msg = p < 0.28 ? "1. Sợi nhựa nhích ngược lên" : p < 0.74 ? "2. Bay qua chỗ trống: không rỉ nhựa" : "3. Đẩy sợi xuống và in tiếp";
+      drawBadge(ctx, msg, 16, 14, "#2563EB");
+    },
+
+    // 69. Lệch lớp giữa chừng
+    layer_shift(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      fillBox(ctx, 90, 208, 300, 10, 4, "#1F232B");
+      const total = 12;
+      const n = Math.min(total, Math.floor(p * (total + 2)));
+      const bump = n >= 6;
+      for (let i = 0; i < n; i++) {
+        const dx = i >= 6 ? 34 : 0;
+        fillBox(ctx, 176 + dx, 197 - i * 11, 108, 10, 3, i >= 6 ? "#DC2626" : "#EA580C");
+      }
+      if (n < total) drawNozzle(ctx, 230 + (bump ? 34 : 0) + Math.sin(p * 60) * 34, 205 - n * 11);
+      if (bump && n < 9) drawText(ctx, "Trượt!", 356, 128, 20, "#DC2626");
+      drawBadge(ctx, bump ? "Dây đai trượt răng: các lớp sau lệch hết" : "Đang in bình thường...", 16, 14, bump ? "#DC2626" : "#0F766E");
+    },
+
+    // 70. Nhựa mềm ra dưới nắng nóng
+    heat_bend(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const heat = clamp01(p * 1.25);
+      drawDot(ctx, 92, 92, 24 + heat * 5, "#FACC15");
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2 + p * 2;
+        drawPath(ctx, [[92 + Math.cos(a) * 36, 92 + Math.sin(a) * 36], [92 + Math.cos(a) * 46, 92 + Math.sin(a) * 46]], "#F59E0B", 4);
+      }
+      fillBox(ctx, 170, 176, 24, 34, 3, "#475569");
+      fillBox(ctx, 376, 176, 24, 34, 3, "#475569");
+      const sag = clamp01((heat - 0.55) * 2.2) * 34;
+      ctx.save();
+      ctx.strokeStyle = "#EA580C";
+      ctx.lineWidth = 15;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(174, 168);
+      ctx.quadraticCurveTo(285, 168 + sag * 2, 396, 168);
+      ctx.stroke();
+      ctx.restore();
+      drawText(ctx, `${Math.round(28 + heat * 40)}°C`, 285, 100, 30, heat > 0.6 ? "#DC2626" : "#334155");
+      drawBadge(ctx, "Thanh nhựa PLA trong xe phơi nắng", 16, 14, "#B45309");
+    },
+
+    // 71. Thả rơi hai viên gạch nhựa
+    brick_drop(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      drawDivider(ctx, w, h);
+      fillBox(ctx, 30, 206, 420, 10, 4, "#1F232B");
+      const t = (p * 2) % 1;
+      const fall = clamp01(t * 2.4);
+      const land = t > 0.42;
+      const y = 62 + fall * fall * 104;
+      const bounce = land ? Math.abs(Math.sin((t - 0.42) * 11)) * 34 * (1 - t) : 0;
+      const brick = (x, yy, c) => {
+        fillBox(ctx, x, yy, 84, 40, 5, c);
+        fillBox(ctx, x + 12, yy - 9, 22, 11, 3, c);
+        fillBox(ctx, x + 50, yy - 9, 22, 11, 3, c);
+      };
+      brick(78, y, "#F59E0B");
+      if (land) drawPath(ctx, [[112, y], [122, y + 14], [110, y + 25], [124, y + 40]], "#7C2D12", 4);
+      brick(318, y - bounce, "#DC2626");
+      drawText(ctx, "PLA", 120, 226, 14, "#B45309");
+      drawText(ctx, "ABS", 360, 226, 14, "#B91C1C");
+      drawBadge(ctx, "Cùng thả rơi: viên nào chịu va đập tốt hơn?", 16, 14);
+    },
+
+    // 72. 1 mm gồm bao nhiêu lớp 0,2 mm
+    layer_count(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const n = Math.min(5, Math.floor(p * 6.5));
+      fillBox(ctx, 90, 206, 210, 8, 3, "#1F232B");
+      for (let i = 0; i < n; i++) {
+        fillBox(ctx, 110, 180 - i * 25, 170, 23, 6, i % 2 ? "#FB923C" : "#EA580C");
+        drawText(ctx, "0,2 mm", 195, 192 - i * 25, 12, "#FFFFFF");
+      }
+      drawArrow(ctx, 316, 205, 316, 78, "#0D9488", 4);
+      drawText(ctx, `${(n * 0.2).toFixed(1).replace(".", ",")} mm`, 334, 138, 24, "#0F766E", "left");
+      drawText(ctx, `${n} lớp`, 334, 166, 15, "#C2410C", "left");
+      drawBadge(ctx, "Phóng to: đếm số lớp trong 1 mm chiều cao", 16, 14, "#0F766E");
+    },
+
+    // 73, 74, 81, 92. Cảnh dạng thẻ từng bước
+    weigh_math: stepCards("Tính số móc khóa từ một cuộn nhựa", "#C2410C", [
+      { big: "1 kg", small: "đổi ra gam", color: "#2563EB" },
+      { big: "÷ 10 g", small: "mỗi chiếc móc khóa", color: "#EA580C" },
+      { big: "= ?", small: "số chiếc in được", color: "#0D9488", size: 32 }
+    ]),
+    scale_ratio: stepCards("Thu nhỏ theo tỉ lệ 1 : 1000", "#2563EB", [
+      { big: "100 m", small: "tòa tháp thật", color: "#2563EB" },
+      { big: "10 000 cm", small: "đổi ra xăng-ti-mét", color: "#7C3AED", size: 20 },
+      { big: "÷ 1000 = ?", small: "chiều cao mô hình", color: "#0D9488", size: 20 }
+    ]),
+    license_card: stepCards("Trước khi dùng mô hình của người khác", "#7C3AED", [
+      { big: "Ai làm?", small: "tìm tên người vẽ", color: "#2563EB", size: 20 },
+      { big: "Cho phép gì?", small: "đọc phần quy định", color: "#7C3AED", size: 18 },
+      { big: "Tôn trọng", small: "công sức của họ", color: "#0D9488", size: 20 }
+    ]),
+    petg_temp: stepCards("Mỗi loại nhựa cần một nhiệt độ riêng", "#C2410C", [
+      { big: "PLA", small: "190 – 220°C", color: "#0D9488", size: 28 },
+      { big: "nóng hơn một chút", small: "vì chịu nhiệt tốt hơn", color: "#D97706", size: 13 },
+      { big: "PETG", small: "? °C", color: "#DC2626", size: 28 }
+    ]),
+
+    // 75. Nắp hộp cần khe hở nhỏ
+    fit_gap(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const phase = Math.floor(p * 3) % 3;
+      const t = clamp01(((p * 3) % 1) * 1.6);
+      const gap = [0, 5, 26][phase];
+      const stop = phase === 0 ? 34 : 0;
+      fillBox(ctx, 170, 122, 140, 90, 6, "#EA580C");
+      fillBox(ctx, 182, 122, 116, 78, 3, "#FFF7ED");
+      const y = 60 + t * (62 - stop);
+      fillBox(ctx, 156, y - 14, 168, 14, 4, "#0D9488");
+      fillBox(ctx, 182 + gap, y, 12, 40, 2, "#0F766E");
+      fillBox(ctx, 286 - gap, y, 12, 40, 2, "#0F766E");
+      const msg = ["Không có khe hở: kẹt, không đậy được!", "Khe hở nhỏ xíu: đậy vừa khít", "Khe hở quá rộng: nắp lung lay"][phase];
+      drawBadge(ctx, msg, 16, 14, ["#DC2626", "#0F766E", "#B45309"][phase]);
+    },
+
+    // 76. Hai cách đặt kim tự tháp
+    orient_pyramid(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      drawDivider(ctx, w, h);
+      fillBox(ctx, 34, 204, 180, 10, 4, "#1F232B");
+      fillBox(ctx, 266, 204, 180, 10, 4, "#1F232B");
+      drawPoly(ctx, [[124, 104], [186, 203], [62, 203]], "#0D9488");
+      const tip = clamp01((p - 0.3) * 2.2);
+      ctx.save();
+      ctx.translate(356, 203);
+      ctx.rotate(Math.sin(p * 40) * 0.03 * (1 - tip) + tip * tip * 1.03);
+      drawPoly(ctx, [[0, 0], [62, -99], [-62, -99]], "#EA580C");
+      ctx.restore();
+      drawBadge(ctx, "Cách đặt 1", 84, 50, "#0F766E");
+      drawBadge(ctx, "Cách đặt 2", 316, 50, "#C2410C");
+      drawBadge(ctx, "Cách nào đứng vững hơn?", 16, 14);
+    },
+
+    // 77. Bàn in chạy tới lui, đầu phun chạy trái phải
+    bed_slinger(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const by = Math.sin(p * Math.PI * 4) * 20;
+      const hx = Math.sin(p * Math.PI * 6) * 74;
+      drawPoly(ctx, [[150, 150 + by], [330, 150 + by], [372, 196 + by], [108, 196 + by]], "#1F232B");
+      drawPoly(ctx, [[208, 160 + by], [272, 160 + by], [280, 180 + by], [200, 180 + by]], "#EA580C");
+      fillBox(ctx, 82, 60, 12, 136, 4, "#94A3B8");
+      fillBox(ctx, 386, 60, 12, 136, 4, "#94A3B8");
+      fillBox(ctx, 82, 92, 316, 10, 4, "#64748B");
+      drawNozzle(ctx, 240 + hx, 138);
+      drawArrow(ctx, 240, 76, 330, 76, "#DC2626", 4);
+      drawArrow(ctx, 240, 76, 150, 76, "#DC2626", 4);
+      drawText(ctx, "X", 344, 76, 16, "#DC2626");
+      drawArrow(ctx, 426, 176, 442, 208, "#2563EB", 4);
+      drawArrow(ctx, 426, 176, 410, 144, "#2563EB", 4);
+      drawText(ctx, "?", 450, 176, 20, "#2563EB");
+      drawBadge(ctx, "Đầu phun: trái – phải · Bàn in: tới – lui", 16, 14, "#2563EB");
+    },
+
+    // 78. Lau sạch dấu tay trên bàn in
+    wipe_bed(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      fillBox(ctx, 60, 62, 360, 146, 12, "#1F232B");
+      const x = 60 + clamp01(p * 1.2) * 330;
+      [[120, 104], [196, 160], [262, 98], [330, 168], [384, 112]].forEach(([sx, sy]) => {
+        if (sx < x) return;
+        for (let r = 5; r <= 15; r += 5) {
+          ctx.strokeStyle = "rgba(251, 191, 36, 0.75)";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.ellipse(sx, sy, r * 0.75, r, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      });
+      if (p < 0.85) fillBox(ctx, x - 22, 68, 46, 134, 10, "#E0F2FE");
+      else drawText(ctx, "✨ Sạch bong!", 240, 135, 24, "#FACC15");
+      drawBadge(ctx, "Lau hết vết dầu từ dấu vân tay", 16, 14, "#0369A1");
+    },
+
+    // 79. Bàn nghiêng và bàn đã cân
+    bed_level(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const tilt = (1 - clamp01((p - 0.4) * 3)) * 0.13;
+      const x = 240 + Math.sin(p * Math.PI * 6) * 130;
+      ctx.save();
+      ctx.translate(240, 186);
+      ctx.rotate(tilt);
+      fillBox(ctx, -170, 0, 340, 14, 5, "#1F232B");
+      ctx.restore();
+      const top = 186 + Math.tan(tilt) * (x - 240);
+      drawNozzle(ctx, x, 158);
+      drawPath(ctx, [[x + 24, 160], [x + 24, top]], "#DC2626", 3);
+      drawText(ctx, "khe hở", x + 32, 172, 12, "#DC2626", "left");
+      drawBadge(ctx, tilt > 0.02 ? "Bàn nghiêng: khe hở chỗ to, chỗ nhỏ" : "Đã cân: khe hở chỗ nào cũng như nhau", 16, 14, tilt > 0.02 ? "#DC2626" : "#0F766E");
+    },
+
+    // 80. Gửi file lên trạm vũ trụ
+    space_iss(ctx, w, h, p) {
+      ctx.fillStyle = "#0F172A";
+      ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 40; i++) drawDot(ctx, (i * 97) % w, (i * 53) % 170, i % 4 === 0 ? 1.8 : 1, "#CBD5E1");
+      drawDot(ctx, 90, 330, 160, "#2563EB");
+      drawDot(ctx, 60, 226, 34, "#22C55E");
+      fillBox(ctx, 304, 92, 100, 34, 10, "#E2E8F0");
+      fillBox(ctx, 246, 84, 50, 50, 3, "#3B82F6");
+      fillBox(ctx, 412, 84, 50, 50, 3, "#3B82F6");
+      const t = clamp01(p * 2);
+      if (t < 1) {
+        const fx = 116 + t * 224;
+        const fy = 178 - t * 68;
+        fillBox(ctx, fx - 13, fy - 15, 26, 30, 4, "#FACC15");
+        drawText(ctx, "3D", fx, fy, 11, "#1F232B");
+      } else {
+        const q = clamp01((p - 0.5) * 3);
+        ctx.save();
+        ctx.translate(354, 178);
+        ctx.rotate(Math.sin(p * 9) * 0.3);
+        ctx.scale(q, q);
+        fillBox(ctx, -34, -6, 60, 12, 5, "#F97316");
+        drawDot(ctx, 32, 0, 14, "#F97316");
+        drawDot(ctx, 37, 0, 6, "#0F172A");
+        ctx.restore();
+      }
+      drawBadge(ctx, t < 1 ? "Trái Đất gửi lên một file nhỏ..." : "...và món đồ xuất hiện trên trạm!", 16, 14, "#C2410C");
+    },
+
+    // 82. Đục bỏ bớt và đắp thêm
+    add_vs_cut(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      drawDivider(ctx, w, h);
+      const t = clamp01(p * 1.2);
+      const top = 78 + t * 62;
+      fillBox(ctx, 70, 78, 100, 124, 4, "#E7D3B1");
+      drawPoly(ctx, [[70, 78], [170, 78], [170, 78 + t * 124], [120, 78 + t * 20], [70, 78 + t * 124]], "#FAF9F5");
+      drawPoly(ctx, [[120, 78 + t * 20], [170, 78 + t * 124], [170, 202], [70, 202], [70, 78 + t * 124]], "#B45309");
+      for (let i = 0; i < Math.floor(t * 26); i++) {
+        drawPoly(ctx, [[34 + ((i * 41) % 172), 206 - (i % 3) * 6], [42 + ((i * 41) % 172), 202 - (i % 3) * 6], [40 + ((i * 41) % 172), 212 - (i % 3) * 6]], "#D6A766");
+      }
+      const n = Math.floor(t * 12);
+      for (let i = 0; i < n; i++) {
+        const lw = 100 - i * 7.6;
+        fillBox(ctx, 360 - lw / 2, 192 - i * 9, lw, 8, 2, i % 2 ? "#14B8A6" : "#0D9488");
+      }
+      if (t < 1) drawPath(ctx, [[126, top - 24], [138, top - 44]], "#475569", 7);
+      drawText(ctx, "Đục bỏ bớt", 120, 226, 13, "#92400E");
+      drawText(ctx, "Đắp thêm vào", 360, 226, 13, "#0F766E");
+      drawBadge(ctx, "Bên nào để lại nhiều vụn thừa hơn?", 16, 14);
+    },
+
+    // 85. Laser quét trên mặt bột
+    sls_laser(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      fillBox(ctx, 80, 128, 320, 88, 6, "#CBD5E1");
+      fillBox(ctx, 90, 128, 300, 78, 2, "#F8FAFC");
+      for (let i = 0; i < 90; i++) drawDot(ctx, 94 + ((i * 37) % 292), 134 + ((i * 23) % 68), 1.8, "#94A3B8");
+      const layers = 5;
+      const cur = p * layers;
+      const n = Math.floor(cur);
+      const f = cur - n;
+      for (let i = 0; i < n; i++) fillBox(ctx, 180, 194 - i * 13, 120, 12, 2, "#7C3AED");
+      const x = 180 + f * 120;
+      const y = 194 - n * 13;
+      fillBox(ctx, 180, y, f * 120, 12, 2, "#A78BFA");
+      fillBox(ctx, 216, 48, 48, 24, 6, "#1F232B");
+      drawPath(ctx, [[240, 72], [x, y + 4]], "#EF4444", 3);
+      drawDot(ctx, x, y + 4, 6, "#FCA5A5");
+      drawBadge(ctx, "Tia sáng nung nóng, các hạt dính lại với nhau", 16, 14, "#7C3AED");
+    },
+
+    // 86. Góc nghiêng và độ võng
+    overhang_angle(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      fillBox(ctx, 120, 208, 240, 10, 4, "#1F232B");
+      const sweep = 0.5 - 0.5 * Math.cos(p * Math.PI * 2);
+      const a = sweep * (Math.PI / 2) * 0.96;
+      const ok = a <= Math.PI / 4;
+      const n = 13;
+      for (let i = 0; i < n; i++) {
+        const d = i * 10;
+        const sag = ok ? 0 : (a - Math.PI / 4) * i * i * 0.34;
+        fillBox(ctx, 180 + Math.sin(a) * d, 198 - Math.cos(a) * d + sag, 42, 9, 3, ok ? "#0D9488" : "#DC2626");
+      }
+      drawPath(ctx, [[180, 204], [180, 60]], "#94A3B8", 2, [5, 5]);
+      ctx.strokeStyle = "#2563EB";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(180, 204, 46, -Math.PI / 2, -Math.PI / 2 + a);
+      ctx.stroke();
+      drawText(ctx, "thẳng đứng", 172, 72, 11.5, "#64748B", "right");
+      drawBadge(ctx, ok ? "Nghiêng ít: lớp trên vẫn tựa lên lớp dưới" : "Nghiêng quá nửa góc vuông: nhựa bị võng!", 16, 14, ok ? "#0F766E" : "#DC2626");
+    },
+
+    // 88. Xếp khối nhỏ thành khối to gấp đôi mỗi cạnh
+    cube_scale(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const cube = (cx, cy, s, c) => {
+        const dx = s * 0.87;
+        const dy = s * 0.5;
+        drawPoly(ctx, [[cx, cy - s], [cx + dx, cy - s - dy], [cx, cy - s - 2 * dy], [cx - dx, cy - s - dy]], c[0]);
+        drawPoly(ctx, [[cx, cy], [cx + dx, cy - dy], [cx + dx, cy - dy - s], [cx, cy - s]], c[1]);
+        drawPoly(ctx, [[cx, cy], [cx - dx, cy - dy], [cx - dx, cy - dy - s], [cx, cy - s]], c[2]);
+      };
+      const s = 38;
+      cube(100, 190, s, ["#FDBA74", "#C2410C", "#EA580C"]);
+      drawText(ctx, "cạnh × 1", 100, 212, 13, "#C2410C");
+      const n = Math.floor(clamp01(p * 1.2) * 8.01);
+      const spots = [];
+      for (let z = 0; z < 2; z++) [[0, 1], [-1, 0], [1, 0], [0, -1]].forEach(([u, v]) => spots.push([u, v, z]));
+      spots.slice(0, n).forEach(([u, v, z]) => cube(320 + u * s * 0.87, 172 - v * s * 0.5 - z * s, s - 1.5, ["#5EEAD4", "#0F766E", "#14B8A6"]));
+      drawText(ctx, "cạnh × 2", 320, 212, 13, "#0F766E");
+      drawBadge(ctx, "Đếm số khối nhỏ cần để xếp khối to", 16, 14);
+    },
+
+    // 89. Móc bị tách theo đường lớp
+    layer_split(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const pull = clamp01(p * 1.6);
+      const broke = pull > 0.7 ? (pull - 0.7) * 110 : 0;
+      for (let i = 0; i < 12; i++) {
+        const off = i < 6 ? broke : -broke * 0.3;
+        fillBox(ctx, 176, 190 - i * 11 + off * 0.5, 74, 10, 3, i % 2 ? "#FB923C" : "#EA580C");
+      }
+      drawArrow(ctx, 213, 70, 213, 48, "#2563EB", 5);
+      drawArrow(ctx, 213, 206, 213, 230, "#2563EB", 5);
+      drawText(ctx, "Kéo", 236, 58, 13, "#1D4ED8", "left");
+      if (broke > 0) drawArrow(ctx, 340, 138, 264, 138, "#DC2626", 5);
+      if (broke > 0) drawText(ctx, "gãy ở đây", 350, 138, 14, "#DC2626", "left");
+      drawBadge(ctx, "Các lớp nằm ngang, lực kéo theo chiều dọc", 16, 14, "#C2410C");
+    },
+
+    // 90. Sợi nhựa đi trong ống dài tới đầu phun
+    bowden_tube(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const x = 320 + Math.sin(p * Math.PI * 4) * 60;
+      const curve = (t) => {
+        const u = 1 - t;
+        return [u * u * u * 100 + 3 * u * u * t * 120 + 3 * u * t * t * x + t * t * t * x, u * u * u * 128 + 3 * u * u * t * 30 + 3 * u * t * t * 30 + t * t * t * 136];
+      };
+      const pts = [];
+      for (let t = 0; t <= 1.001; t += 0.05) pts.push(curve(t));
+      drawPath(ctx, pts, "#CBD5E1", 13);
+      drawPath(ctx, pts, "#FFFFFF", 8);
+      for (let i = 0; i < 9; i++) {
+        const [dx, dy] = curve((p * 2 + i / 9) % 1);
+        drawDot(ctx, dx, dy, 4, "#F97316");
+      }
+      fillBox(ctx, 52, 128, 96, 58, 10, "#475569");
+      drawGear(ctx, 84, 157, 16, p * 14, "#94A3B8", "#475569");
+      drawGear(ctx, 118, 157, 16, -p * 14, "#94A3B8", "#475569");
+      fillBox(ctx, 240, 208, 210, 10, 4, "#1F232B");
+      drawNozzle(ctx, x, 172);
+      drawText(ctx, "bộ đùn", 100, 202, 13, "#334155");
+      drawText(ctx, "đầu phun", x + 24, 156, 13, "#334155", "left");
+      drawBadge(ctx, "Kiểu Bowden: xem sợi nhựa đi đường nào", 16, 14);
+    },
+
+    // 91. Mỗi giây đi được 60 mm
+    speed_line(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const y = 158;
+      drawPath(ctx, [[50, y], [430, y]], "#CBD5E1", 8);
+      const t = clamp01(p * 1.15);
+      const x = 50 + t * 380;
+      drawPath(ctx, [[50, y], [x, y]], "#EA580C", 8);
+      for (let i = 0; i <= 5; i++) {
+        const tx = 50 + i * 76;
+        drawPath(ctx, [[tx, y + 12], [tx, y + 24]], "#475569", 2);
+        drawText(ctx, `${i * 60}`, tx, y + 38, 12, "#475569");
+      }
+      drawNozzle(ctx, x, y - 6);
+      drawText(ctx, "mm", 456, y + 38, 12, "#475569");
+      drawBadge(ctx, "Cứ 1 giây, đầu phun đi được 60 mm (một vạch)", 16, 14, "#2563EB");
+    },
+
+    // 93. Cột chống tan trong nước
+    dissolve_support(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      fillBox(ctx, 110, 62, 260, 156, 12, "#7DD3FC");
+      fillBox(ctx, 118, 58, 244, 18, 2, "#FAF9F5");
+      const left = 1 - clamp01((p - 0.1) * 1.3);
+      ctx.globalAlpha = left;
+      for (let i = 0; i < 3; i++) {
+        fillBox(ctx, 156 + i * 18, 140, 10, 66, 2, "#FFFFFF");
+        fillBox(ctx, 278 + i * 18, 140, 10, 66, 2, "#FFFFFF");
+      }
+      ctx.globalAlpha = 1;
+      for (let i = 0; i < 14; i++) {
+        const t = (p * 2 + i / 14) % 1;
+        ctx.globalAlpha = (1 - t) * (left > 0 ? 0.9 : 0);
+        drawDot(ctx, (i % 2 ? 176 : 298) + Math.sin(i * 3) * 24, 196 - t * 96, 3, "#FFFFFF");
+      }
+      ctx.globalAlpha = 1;
+      fillBox(ctx, 222, 112, 36, 94, 4, "#EA580C");
+      fillBox(ctx, 146, 112, 188, 28, 6, "#EA580C");
+      drawBadge(ctx, left > 0.05 ? "Ngâm nước: phần màu trắng đang tan..." : "Chỉ còn lại mẫu in màu cam!", 16, 14, "#0369A1");
+    },
+
+    // 94. Chân mẫu bị ép phình ra
+    elephant_foot(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const t = clamp01(p * 1.3);
+      fillBox(ctx, 90, 206, 300, 12, 4, "#DC2626");
+      const n = Math.max(1, Math.floor(t * 11));
+      for (let i = 0; i < n; i++) {
+        const press = i < 3 ? (3 - i) * 9 * t : 0;
+        const lw = 110 + press * 2;
+        fillBox(ctx, 240 - lw / 2, 194 - i * 12, lw, 11, 4, i < 3 ? "#C2410C" : "#F97316");
+      }
+      if (t < 1) drawNozzle(ctx, 240 + Math.sin(p * 50) * 44, 204 - n * 12);
+      if (t > 0.5) {
+        drawArrow(ctx, 150, 180, 118, 180, "#2563EB", 4);
+        drawArrow(ctx, 330, 180, 362, 180, "#2563EB", 4);
+      }
+      drawBadge(ctx, "Các lớp sát bàn bị ép và bè ra hai bên", 16, 14, "#DC2626");
+    },
+
+    // 96. Nhiều mảnh rời gộp thành một khối
+    merge_parts(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      const t = clamp01((p - 0.15) * 2);
+      const e = t * t * (3 - 2 * t);
+      if (t < 1) {
+        for (let i = 0; i < 20; i++) {
+          const a = i * 2.4;
+          const d = (1 - e) * (54 + (i % 4) * 26);
+          fillBox(ctx, 240 + Math.cos(a) * d * 1.7 - 11, 132 + Math.sin(a) * d * 0.5 - 9, 22, 18, 4, ["#64748B", "#94A3B8", "#475569"][i % 3]);
+        }
+      } else {
+        drawPoly(ctx, [[196, 88], [284, 88], [264, 156], [284, 196], [196, 196], [216, 156]], "#0D9488");
+        drawDot(ctx, 240, 122, 13, "#CCFBF1");
+      }
+      drawText(ctx, t < 1 ? "20 mảnh ghép" : "1 khối liền, nhẹ hơn", 240, 222, 15, t < 1 ? "#475569" : "#0F766E");
+      drawBadge(ctx, "Vòi phun nhiên liệu của động cơ máy bay", 16, 14);
+    },
+
+    // 97. In lưới gel chứa các chấm nhỏ
+    bioprint_cells(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      fillBox(ctx, 90, 190, 300, 24, 12, "#BAE6FD");
+      const rows = 5;
+      const cur = clamp01(p * 1.1) * rows;
+      const n = Math.min(rows - 1, Math.floor(cur));
+      for (let i = 0; i <= n; i++) {
+        const f = i < n ? 1 : clamp01(cur - n);
+        const y = 176 - i * 18;
+        fillBox(ctx, 140, y, 200 * f, 16, 8, "#F9A8D4");
+        for (let k = 0; k < 10 * f - 0.5; k++) {
+          const cx = 150 + k * 20;
+          drawDot(ctx, cx, y + 8 + Math.sin(p * 20 + k + i) * 1.5, 5, "#DB2777");
+          drawDot(ctx, cx, y + 8 + Math.sin(p * 20 + k + i) * 1.5, 2, "#FDF2F8");
+        }
+      }
+      drawNozzle(ctx, 140 + clamp01(cur - n) * 200, 174 - n * 18);
+      drawBadge(ctx, "Các chấm nhỏ trong gel vẫn đang cử động!", 16, 14, "#BE185D");
+    },
+
+    // 100. Bình hoa in theo đường xoắn ốc
+    vase_spiral(ctx, w, h, p) {
+      drawGridBg(ctx, w, h);
+      fillBox(ctx, 130, 212, 220, 10, 4, "#1F232B");
+      const R = (t) => 46 + Math.sin(t * Math.PI * 1.5) * 24;
+      const turns = 13;
+      const end = clamp01(p * 1.12);
+      const pts = [];
+      let x = 240;
+      let y = 208;
+      for (let t = 0; t <= end; t += 0.004) {
+        x = 240 + Math.cos(t * turns * Math.PI * 2) * R(t);
+        y = 206 - t * 136 + Math.sin(t * turns * Math.PI * 2) * 6;
+        pts.push([x, y]);
+      }
+      if (pts.length > 1) drawPath(ctx, pts, "#0EA5E9", 5);
+      if (end < 1) drawNozzle(ctx, x, y - 2);
+      drawBadge(ctx, "Một đường nhựa liền mạch từ đáy lên miệng", 16, 14, "#0369A1");
     }
   };
 

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg_61" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FAF9F4" /><stop offset="100%" stop-color="#EDE9DE" /></linearGradient>
+    <linearGradient id="org_61" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FB923C" /><stop offset="100%" stop-color="#EA580C" /></linearGradient>
+    <linearGradient id="teal_61" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2DD4BF" /><stop offset="100%" stop-color="#0F766E" /></linearGradient>
+    <linearGradient id="blue_61" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60A5FA" /><stop offset="100%" stop-color="#2563EB" /></linearGradient>
+    <filter id="sh_61" x="-15%" y="-15%" width="130%" height="135%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1E293B" flood-opacity="0.18" /></filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg_61)" />
+  <g stroke="#1E293B" stroke-opacity="0.045" stroke-width="1">
+    <path d="M96 0v540M192 0v540M288 0v540M384 0v540M480 0v540M576 0v540M672 0v540M768 0v540M864 0v540" />
+    <path d="M0 90h960M0 180h960M0 270h960M0 360h960M0 450h960" />
+  </g>
+  <g filter="url(#sh_61)">
+    <rect x="70" y="90" width="370" height="360" rx="20" fill="#1F232B" /><rect x="94" y="124" width="322" height="58" rx="10" fill="#334155" /><text x="120" y="164" font-family="'Be Vietnam Pro','Segoe UI',Arial,sans-serif" font-size="30" font-weight="800" fill="#FFFFFF" text-anchor="start">đi tới  X10 Y10</text><rect x="94" y="202" width="322" height="58" rx="10" fill="#334155" /><text x="120" y="242" font-family="'Be Vietnam Pro','Segoe UI',Arial,sans-serif" font-size="30" font-weight="800" fill="#FFFFFF" text-anchor="start">đi tới  X60 Y10</text><rect x="94" y="280" width="322" height="58" rx="10" fill="#EA580C" /><text x="120" y="320" font-family="'Be Vietnam Pro','Segoe UI',Arial,sans-serif" font-size="30" font-weight="800" fill="#FFFFFF" text-anchor="start">đi tới  X60 Y40</text><rect x="94" y="358" width="322" height="58" rx="10" fill="#334155" /><text x="120" y="398" font-family="'Be Vietnam Pro','Segoe UI',Arial,sans-serif" font-size="30" font-weight="800" fill="#FFFFFF" text-anchor="start">đi tới  X10 Y40</text><rect x="520" y="90" width="370" height="360" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="4"/><path d="M590 380H820V180" stroke="#EA580C" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none" /><path d="M820 180H590V380" stroke="#FDBA74" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4 18"/><g transform="translate(820,176) scale(0.8)"><rect x="-38" y="-104" width="76" height="58" rx="12" fill="#1F232B" /><rect x="-22" y="-90" width="44" height="26" rx="6" fill="#EA580C" /><polygon points="-20,-46 20,-46 6,0 -6,0" fill="#D97706" /></g><circle cx="590" cy="380" r="14" fill="#2563EB" />
+  </g>
+</svg>

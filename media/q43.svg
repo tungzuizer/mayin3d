@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg_43" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FAF9F4" /><stop offset="100%" stop-color="#EDE9DE" /></linearGradient>
+    <linearGradient id="org_43" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FB923C" /><stop offset="100%" stop-color="#EA580C" /></linearGradient>
+    <linearGradient id="teal_43" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2DD4BF" /><stop offset="100%" stop-color="#0F766E" /></linearGradient>
+    <linearGradient id="blue_43" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60A5FA" /><stop offset="100%" stop-color="#2563EB" /></linearGradient>
+    <filter id="sh_43" x="-15%" y="-15%" width="130%" height="135%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1E293B" flood-opacity="0.18" /></filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg_43)" />
+  <g stroke="#1E293B" stroke-opacity="0.045" stroke-width="1">
+    <path d="M96 0v540M192 0v540M288 0v540M384 0v540M480 0v540M576 0v540M672 0v540M768 0v540M864 0v540" />
+    <path d="M0 90h960M0 180h960M0 270h960M0 360h960M0 450h960" />
+  </g>
+  <g filter="url(#sh_43)">
+    <rect x="90" y="150" width="620" height="60" rx="30" fill="#D6B98C" /><polygon points="700,152 800,180 700,208" fill="#C9A56F" /><rect x="90" y="320" width="700" height="52" rx="26" fill="url(#org_43)" /><rect x="110" y="330" width="640" height="10" rx="5" fill="#FED7AA" /><text x="400" y="122" font-family="'Be Vietnam Pro','Segoe UI',Arial,sans-serif" font-size="30" font-weight="800" fill="#92400E" text-anchor="middle">Que tăm: khoảng 2 mm</text><text x="400" y="430" font-family="'Be Vietnam Pro','Segoe UI',Arial,sans-serif" font-size="30" font-weight="800" fill="#C2410C" text-anchor="middle">Sợi nhựa in 3D: ?</text>
+  </g>
+</svg>

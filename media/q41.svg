@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg_41" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FAF9F4" /><stop offset="100%" stop-color="#EDE9DE" /></linearGradient>
+    <linearGradient id="org_41" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FB923C" /><stop offset="100%" stop-color="#EA580C" /></linearGradient>
+    <linearGradient id="teal_41" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2DD4BF" /><stop offset="100%" stop-color="#0F766E" /></linearGradient>
+    <linearGradient id="blue_41" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60A5FA" /><stop offset="100%" stop-color="#2563EB" /></linearGradient>
+    <filter id="sh_41" x="-15%" y="-15%" width="130%" height="135%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1E293B" flood-opacity="0.18" /></filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg_41)" />
+  <g stroke="#1E293B" stroke-opacity="0.045" stroke-width="1">
+    <path d="M96 0v540M192 0v540M288 0v540M384 0v540M480 0v540M576 0v540M672 0v540M768 0v540M864 0v540" />
+    <path d="M0 90h960M0 180h960M0 270h960M0 360h960M0 450h960" />
+  </g>
+  <g filter="url(#sh_41)">
+    <rect x="270" y="70" width="420" height="400" rx="24" fill="#1F232B" /><rect x="292" y="94" width="376" height="336" rx="12" fill="#FAF9F4" /><rect x="304" y="412" width="352" height="12" rx="5" fill="#334155" /><rect x="292" y="170" width="376" height="14" rx="2" fill="#64748B" /><g transform="translate(480,268) scale(0.8)"><rect x="-38" y="-104" width="76" height="58" rx="12" fill="#1F232B" /><rect x="-22" y="-90" width="44" height="26" rx="6" fill="#EA580C" /><polygon points="-20,-46 20,-46 6,0 -6,0" fill="#D97706" /></g><rect x="405.0" y="384" width="150.0" height="25" rx="5" fill="#EA580C" /><rect x="405.0" y="356" width="150.0" height="25" rx="5" fill="#FB923C" /><rect x="405.0" y="328" width="150.0" height="25" rx="5" fill="#EA580C" /><rect x="405.0" y="300" width="150.0" height="25" rx="5" fill="#FB923C" /><rect x="405.0" y="272" width="150.0" height="25" rx="5" fill="#EA580C" /><path d="M820 310L677.6 403.7" stroke="#DC2626" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none" /><polygon points="662,414 693.1,411.4 676.6,386.5" fill="#DC2626" /><text x="850" y="300" font-family="'Be Vietnam Pro','Segoe UI',Arial,sans-serif" font-size="90" font-weight="800" fill="#DC2626" text-anchor="middle">?</text>
+  </g>
+</svg>

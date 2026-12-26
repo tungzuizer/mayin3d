@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg_48" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FAF9F4" /><stop offset="100%" stop-color="#EDE9DE" /></linearGradient>
+    <linearGradient id="org_48" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FB923C" /><stop offset="100%" stop-color="#EA580C" /></linearGradient>
+    <linearGradient id="teal_48" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2DD4BF" /><stop offset="100%" stop-color="#0F766E" /></linearGradient>
+    <linearGradient id="blue_48" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60A5FA" /><stop offset="100%" stop-color="#2563EB" /></linearGradient>
+    <filter id="sh_48" x="-15%" y="-15%" width="130%" height="135%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1E293B" flood-opacity="0.18" /></filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg_48)" />
+  <g stroke="#1E293B" stroke-opacity="0.045" stroke-width="1">
+    <path d="M96 0v540M192 0v540M288 0v540M384 0v540M480 0v540M576 0v540M672 0v540M768 0v540M864 0v540" />
+    <path d="M0 90h960M0 180h960M0 270h960M0 360h960M0 450h960" />
+  </g>
+  <g filter="url(#sh_48)">
+    <line x1="480" y1="60" x2="480" y2="480" stroke="#C8C2B4" stroke-width="2" stroke-dasharray="10 10" /><path d="M250 420C90 310 110 150 200 150C236 150 250 182 250 196C250 182 270 146 318 154C410 170 390 320 250 420Z" fill="#DC2626" /><path d="M262 170C262 110 300 90 330 92M226 160C220 110 190 96 170 100" stroke="#991B1B" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" fill="none" /><path d="M190 220q30 40 0 90" stroke="#FCA5A5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none" /><g transform="translate(710,280) rotate(28)"><rect x="-26" y="-120" width="52" height="240" rx="24" fill="#FEF3C7" /><circle cx="-24" cy="-124" r="36" fill="#FEF3C7" /><circle cx="24" cy="-124" r="36" fill="#FEF3C7" /><circle cx="-24" cy="124" r="36" fill="#FEF3C7" /><circle cx="24" cy="124" r="36" fill="#FEF3C7" /></g><rect x="560" y="456" width="300" height="18" rx="8" fill="#94A3B8" /><rect x="110" y="456" width="300" height="18" rx="8" fill="#94A3B8" />
+  </g>
+</svg>

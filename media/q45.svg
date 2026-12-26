@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg_45" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FAF9F4" /><stop offset="100%" stop-color="#EDE9DE" /></linearGradient>
+    <linearGradient id="org_45" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FB923C" /><stop offset="100%" stop-color="#EA580C" /></linearGradient>
+    <linearGradient id="teal_45" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2DD4BF" /><stop offset="100%" stop-color="#0F766E" /></linearGradient>
+    <linearGradient id="blue_45" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60A5FA" /><stop offset="100%" stop-color="#2563EB" /></linearGradient>
+    <filter id="sh_45" x="-15%" y="-15%" width="130%" height="135%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1E293B" flood-opacity="0.18" /></filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg_45)" />
+  <g stroke="#1E293B" stroke-opacity="0.045" stroke-width="1">
+    <path d="M96 0v540M192 0v540M288 0v540M384 0v540M480 0v540M576 0v540M672 0v540M768 0v540M864 0v540" />
+    <path d="M0 90h960M0 180h960M0 270h960M0 360h960M0 450h960" />
+  </g>
+  <g filter="url(#sh_45)">
+    <rect x="560" y="80" width="310" height="320" rx="14" fill="#94A3B8" /><rect x="578" y="98" width="274" height="284" rx="8" fill="#BAE6FD" /><rect x="708" y="98" width="14" height="284" rx="0" fill="#94A3B8" /><circle cx="800" cy="150" r="32" fill="#FACC15" /><path d="M578 382v-60q70-50 137 0t137-10v70z" fill="#4ADE80" /><rect x="100" y="210" width="260" height="250" rx="24" fill="#1F232B" /><rect x="122" y="234" width="216" height="186" rx="12" fill="#FAF9F4" /><rect x="134" y="402" width="192" height="12" rx="5" fill="#334155" /><rect x="180.0" y="378" width="100.0" height="19" rx="5" fill="#EA580C" /><rect x="180.0" y="356" width="100.0" height="19" rx="5" fill="#FB923C" /><rect x="180.0" y="334" width="100.0" height="19" rx="5" fill="#EA580C" /><rect x="180.0" y="312" width="100.0" height="19" rx="5" fill="#FB923C" /><circle cx="270" cy="190" r="26" fill="#94A3B8" opacity=".5"/><circle cx="340" cy="160" r="32" fill="#94A3B8" opacity=".5"/><circle cx="420" cy="176" r="28" fill="#94A3B8" opacity=".5"/><circle cx="500" cy="150" r="34" fill="#94A3B8" opacity=".5"/><circle cx="590" cy="170" r="26" fill="#94A3B8" opacity=".5"/><circle cx="670" cy="148" r="22" fill="#94A3B8" opacity=".5"/><path d="M400 250L511.3 250.0" stroke="#0EA5E9" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none" /><polygon points="530,250 502.6,235.0 502.6,265.0" fill="#0EA5E9" />
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg_98" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FAF9F4" /><stop offset="100%" stop-color="#EDE9DE" /></linearGradient>
+    <linearGradient id="org_98" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FB923C" /><stop offset="100%" stop-color="#EA580C" /></linearGradient>
+    <linearGradient id="teal_98" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2DD4BF" /><stop offset="100%" stop-color="#0F766E" /></linearGradient>
+    <linearGradient id="blue_98" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60A5FA" /><stop offset="100%" stop-color="#2563EB" /></linearGradient>
+    <filter id="sh_98" x="-15%" y="-15%" width="130%" height="135%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1E293B" flood-opacity="0.18" /></filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg_98)" />
+  <g stroke="#1E293B" stroke-opacity="0.045" stroke-width="1">
+    <path d="M96 0v540M192 0v540M288 0v540M384 0v540M480 0v540M576 0v540M672 0v540M768 0v540M864 0v540" />
+    <path d="M0 90h960M0 180h960M0 270h960M0 360h960M0 450h960" />
+  </g>
+  <g filter="url(#sh_98)">
+    <rect x="150" y="70" width="150" height="120" rx="18" fill="#1F232B" /><polygon points="160,190 290,190 246,330 204,330" fill="#D97706" /><path d="M190 356H260M190 344v24M260 344v24" stroke="#2563EB" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" /><text x="225" y="410" font-family="'Be Vietnam Pro','Segoe UI',Arial,sans-serif" font-size="36" font-weight="800" fill="#2563EB" text-anchor="middle">0,4 mm</text><rect x="410" y="412" width="96" height="18" rx="9" fill="url(#org_98)" /><text x="458" y="478" font-family="'Be Vietnam Pro','Segoe UI',Arial,sans-serif" font-size="30" font-weight="800" fill="#334155" text-anchor="middle">0,12</text><rect x="532" y="400" width="96" height="30" rx="14" fill="url(#teal_98)" /><text x="580" y="478" font-family="'Be Vietnam Pro','Segoe UI',Arial,sans-serif" font-size="30" font-weight="800" fill="#334155" text-anchor="middle">0,2</text><rect x="654" y="388" width="96" height="42" rx="14" fill="url(#org_98)" /><text x="702" y="478" font-family="'Be Vietnam Pro','Segoe UI',Arial,sans-serif" font-size="30" font-weight="800" fill="#334155" text-anchor="middle">0,28</text><rect x="776" y="340" width="96" height="90" rx="14" fill="url(#teal_98)" /><text x="824" y="478" font-family="'Be Vietnam Pro','Segoe UI',Arial,sans-serif" font-size="30" font-weight="800" fill="#334155" text-anchor="middle">0,6</text><path d="M390 370H890" stroke="#2563EB" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="12 12"/><rect x="390" y="430" width="500" height="10" rx="4" fill="#1F232B" />
+  </g>
+</svg>
